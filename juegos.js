@@ -1,0 +1,292 @@
+// Los minijuegos. jugar(p, js) devuelve un puntaje de 0 a 1 por jugador, en el mismo orden.
+
+const EMOJIS = [..."🍎🍌🍇🍉🍓🍍🥑🌽🍕🍔🌭🍩🍪🎂🍿🚗🚲🚀🚁⛵🎸🎺🥁🎨🎯⚽🏀🎾🌵🌻🍄🌈⚡🔥🐶🐱🐸🐵🐧🐙🦋🐝🐢🦖"];
+
+// En cada tabla sale un `no` entre cinco `si`.
+const INTRUSOS = [
+  ["Aves", "Cóndor,Pingüino,Avestruz,Gaviota,Colibrí,Búho", "Murciélago,Abeja,Mariposa"],
+  ["Mamíferos", "Ballena,Delfín,Murciélago,Ornitorrinco,Elefante,Canguro", "Tiburón,Pingüino,Cocodrilo"],
+  ["Países de Sudamérica", "Perú,Bolivia,Ecuador,Uruguay,Colombia,Paraguay", "Costa Rica,Panamá,Honduras"],
+  ["Capitales", "Lima,Quito,Bogotá,París,Roma,Ottawa", "Sídney,Estambul,Nueva York,Río de Janeiro"],
+  ["Instrumentos de cuerda", "Guitarra,Violín,Arpa,Charango,Contrabajo,Ukelele", "Flauta,Trompeta,Saxofón"],
+  ["Planetas", "Marte,Venus,Júpiter,Saturno,Urano,Neptuno", "Luna,Plutón,Sol"],
+  ["Ciudades de Chile", "Arica,Temuco,Valdivia,La Serena,Rancagua,Iquique", "Mendoza,Tacna,Bariloche"],
+  ["Cítricos", "Limón,Naranja,Pomelo,Mandarina,Lima", "Manzana,Plátano,Sandía"],
+  ["Insectos", "Abeja,Hormiga,Mosca,Grillo,Mariposa,Escarabajo", "Araña,Escorpión,Ciempiés"],
+  ["Deportes con pelota", "Fútbol,Tenis,Básquetbol,Vóleibol,Rugby,Golf", "Judo,Natación,Esgrima"],
+  ["Metales", "Oro,Plata,Cobre,Hierro,Aluminio,Plomo", "Diamante,Vidrio,Carbón"],
+  ["Números primos", "2,3,5,7,11,13", "9,15,21"],
+  ["Múltiplos de 7", "14,21,28,35,42,49", "27,48,54"],
+  ["Personajes de Pixar", "Woody,Nemo,Rayo McQueen,Wall-E,Sulley,Buzz Lightyear", "Shrek,Gru,Pikachu"],
+  ["Países de Europa", "Portugal,Grecia,Suecia,Polonia,Austria,Irlanda", "Marruecos,Egipto,Australia"],
+  ["Huesos", "Fémur,Tibia,Cúbito,Húmero,Peroné,Costilla", "Bíceps,Hígado,Tráquea"],
+  ["Vehículos con ruedas", "Bicicleta,Auto,Camión,Moto,Bus,Tractor", "Lancha,Submarino,Trineo"],
+].map(([regla, si, no]) => ({ regla, si: si.split(","), no: no.split(",") }));
+
+// Puntaje de los juegos de rapidez: acertar vale la mitad, el resto lo da el tiempo que sobro.
+const rapidez = (queda, total) => 0.5 + 0.5 * Math.max(0, Math.min(1, queda / total));
+
+async function pregunta(p, js) {
+  const MS = 25000;
+  const q = p.banco.pregunta(p);
+  const alts = p.baraja(q.alternativas.map((t, i) => ({ t, ok: i === q.correcta })));
+  const fin = Date.now() + MS;
+  const estados = {};
+  const base = { titulo: q.pregunta, cols: 3, estados };
+  const pinta = () => p.io.escena({ ...base, fin, celdas: alts.map((a) => ({ t: a.t })) });
+  pinta();
+  const elegidas = await Promise.all(js.map(async (j) => {
+    const v = await p.pedir(j, { titulo: q.pregunta, cols: 1, botones: alts.map((a, i) => ({ v: i, t: a.t })) }, MS);
+    const queda = fin - Date.now();
+    estados[j.id] = "✋";
+    pinta();
+    return { v, queda };
+  }));
+  js.forEach((j, i) => (estados[j.id] = alts[elegidas[i].v]?.ok ? "✅" : "❌"));
+  p.io.escena({
+    ...base, texto: q.dato,
+    celdas: alts.map((a, i) => ({ t: a.t, c: a.ok ? "bien" : elegidas.some((e) => e.v === i) ? "mal" : "" })),
+  });
+  await p.io.pausa(6500);
+  return elegidas.map((e) => (alts[e.v]?.ok ? rapidez(e.queda, MS) : 0));
+}
+
+async function ordenar(p, js) {
+  const MS = 60000, CUANTOS = 5;
+  const set = p.banco.ordenar(p);
+  // Los sets vienen con 10 elementos ya en orden: se sacan 5 sin alterarlo.
+  const van = new Set(p.baraja(set.items.map((_, i) => i)).slice(0, CUANTOS));
+  const bien = set.items.filter((_, i) => van.has(i));
+  const mezcla = p.baraja(bien);
+  const fin = Date.now() + MS;
+  const estados = {};
+  const pinta = () => p.io.escena({ titulo: set.criterio, cols: CUANTOS, fin, estados, celdas: mezcla.map((x) => ({ t: x.texto })) });
+  pinta();
+  const puntos = await Promise.all(js.map(async (j) => {
+    let puestos = [];
+    while (Date.now() < fin) {
+      const lleno = puestos.length === CUANTOS;
+      const v = await p.pedir(j, {
+        titulo: set.criterio, cols: 1,
+        ayuda: puestos.map((i, n) => `${n + 1}. ${mezcla[i].texto}`).join("\n") || "Toca primero el que va primero",
+        botones: [
+          ...(lleno ? [{ v: "listo", t: "✅ ¡Listo!", c: "principal" }] : []),
+          ...mezcla.flatMap((x, i) => (puestos.includes(i) ? [] : [{ v: i, t: x.texto }])),
+          ...(puestos.length ? [{ v: "deshacer", t: "↩️ Deshacer", c: "suave" }] : []),
+        ],
+      }, fin - Date.now());
+      if (v === null || v === "listo") break;
+      puestos = v === "deshacer" ? puestos.slice(0, -1) : [...puestos, v];
+    }
+    estados[j.id] = "✋";
+    pinta();
+    return puestos.filter((i, n) => mezcla[i] === bien[n]).length / CUANTOS;
+  }));
+  js.forEach((j, i) => (estados[j.id] = `${Math.round(puntos[i] * CUANTOS)} de ${CUANTOS}`));
+  p.io.escena({
+    titulo: set.criterio, cols: CUANTOS, estados, texto: `En ${set.unidad}`,
+    celdas: bien.map((x, i) => ({ t: `${i + 1}. ${x.texto}`, d: String(x.valor), c: "bien" })),
+  });
+  await p.io.pausa(8000);
+  return puntos;
+}
+
+// Tablas a ritmo propio: todos reciben las mismas y avanzan solos. `responder` devuelve
+// true si la resolvio bien, false si la fallo y null si se acabo el tiempo.
+async function carrera(p, js, { titulo, texto, tablas, ms, responder }) {
+  const fin = Date.now() + ms;
+  const estados = Object.fromEntries(js.map((j) => [j.id, `0 de ${tablas.length}`]));
+  const pinta = () => p.io.escena({ icono: "📱", titulo, texto: "¡Mira tu teléfono!", fin, estados });
+  pinta();
+  const puntos = await Promise.all(js.map(async (j) => {
+    let buenas = 0;
+    for (const [i, tabla] of tablas.entries()) {
+      const r = await responder(j, tabla, `${i + 1} de ${tablas.length}`, fin);
+      if (r === null) break;
+      if (r) buenas++;
+      estados[j.id] = `${buenas} de ${tablas.length}`;
+      pinta();
+    }
+    return (buenas / tablas.length) * rapidez(fin - Date.now(), ms);
+  }));
+  if (texto) {
+    p.io.escena({ titulo: "Los intrusos eran", texto, estados });
+    await p.io.pausa(6000);
+  }
+  return puntos;
+}
+
+function intruso(p, js) {
+  const tablas = p.baraja(INTRUSOS).slice(0, 3).map(({ regla, si, no }) => {
+    const malo = p.uno(no);
+    return { regla, malo, celdas: p.baraja([malo, ...p.baraja(si).slice(0, 5)]) };
+  });
+  return carrera(p, js, {
+    titulo: "El intruso", tablas, ms: 45000,
+    texto: tablas.map((t) => `${t.malo} (los demás: ${t.regla})`).join("\n"),
+    responder: async (j, t, cual, fin) => {
+      const v = await p.pedir(j, {
+        titulo: "¿Cuál no pertenece?", ayuda: cual, cols: 2, botones: t.celdas.map((x) => ({ v: x, t: x })),
+      }, fin - Date.now());
+      return v === null ? null : v === t.malo;
+    },
+  });
+}
+
+function iguales(p, js) {
+  const tablas = [0, 1, 2].map(() => {
+    const e = p.baraja(EMOJIS).slice(0, 15);
+    return p.baraja([...e, e[0]]);
+  });
+  return carrera(p, js, {
+    titulo: "Los iguales", tablas, ms: 60000,
+    responder: async (j, t, cual, fin) => {
+      let sel = null, ayuda = cual;
+      while (Date.now() < fin) {
+        const v = await p.pedir(j, {
+          titulo: "Toca los dos iguales", ayuda, cols: 4, botones: t.map((x, i) => ({ v: i, t: x, c: i === sel ? "sel" : "" })),
+        }, fin - Date.now());
+        if (v === null) return null;
+        if (sel === null) sel = v;
+        else if (sel === v) sel = null;
+        else if (t[sel] === t[v]) return true;
+        else { sel = null; ayuda = "Esos no eran iguales"; }
+      }
+      return null;
+    },
+  });
+}
+
+async function memorice(p, js) {
+  const PARES = 6;
+  const cartas = p.baraja(p.baraja(EMOJIS).slice(0, PARES).flatMap((e) => [e, e]));
+  const dueno = Array(cartas.length).fill(null);
+  const pares = js.map(() => 0);
+  let abiertas = [];
+  const visible = (i) => dueno[i] !== null || abiertas.includes(i);
+  const pinta = (j) => p.io.escena({
+    titulo: `Juega ${p.quien(j)}`, cols: 4, grande: true,
+    estados: Object.fromEntries(js.map((x, i) => [x.id, `Pares: ${pares[i]}`])),
+    celdas: cartas.map((e, i) => ({ t: visible(i) ? e : "❔", c: dueno[i] !== null ? "bien" : abiertas.includes(i) ? "sel" : "" })),
+  });
+  // El tope de turnos evita que quede pegado si todos sueltan el telefono.
+  for (let turno = 0, k = 0; k < 40 && dueno.includes(null); k++) {
+    const j = js[turno];
+    abiertas = [];
+    while (abiertas.length < 2) {
+      pinta(j);
+      const v = await p.pedir(j, {
+        titulo: "Busca un par", cols: 4,
+        botones: cartas.map((e, i) => ({ v: i, t: visible(i) ? e : "❔", off: visible(i), c: dueno[i] !== null ? "bien" : "" })),
+      }, 15000);
+      if (v === null) break;
+      abiertas.push(v);
+    }
+    pinta(j);
+    if (abiertas.length === 2 && cartas[abiertas[0]] === cartas[abiertas[1]]) {
+      abiertas.forEach((i) => (dueno[i] = j.id));
+      pares[turno]++;
+      pinta(j);
+      await p.io.pausa(900);
+    } else {
+      await p.io.pausa(1800);
+      turno = (turno + 1) % js.length;
+    }
+  }
+  return pares.map((n) => n / PARES);
+}
+
+async function vasos(p, js) {
+  const N = 4, MS = 15000;
+  const pos = Array.from({ length: N }, (_, i) => i); // pos[vaso] = lugar en la mesa
+  const bola = p.azar(0, N - 1);
+  const estados = {};
+  const pinta = (mas) => p.io.escena({ titulo: "¿Dónde quedó la moneda?", vasos: [...pos], bola, estados, ...mas });
+  pinta({ abre: true, texto: "Memoriza el vaso" });
+  await p.io.pausa(2500);
+  pinta({ texto: "¡Ojo!" });
+  await p.io.pausa(700);
+  for (let k = 0; k < 12; k++) {
+    const [a, b] = p.baraja(pos.keys());
+    [pos[a], pos[b]] = [pos[b], pos[a]];
+    const ms = 620 - k * 25;
+    pinta({ texto: "¡Ojo!", ms });
+    await p.io.pausa(ms + 40);
+  }
+  const fin = Date.now() + MS;
+  pinta({ fin, texto: "Elige en tu teléfono, contando de izquierda a derecha" });
+  const elegidos = await Promise.all(js.map(async (j) => {
+    const v = await p.pedir(j, {
+      titulo: "¿En qué vaso está?", cols: N, botones: pos.map((_, i) => ({ v: i, t: String(i + 1) })),
+    }, MS);
+    estados[j.id] = "✋";
+    pinta({ fin });
+    return v;
+  }));
+  js.forEach((j, i) => (estados[j.id] = `${elegidos[i] === null ? "–" : elegidos[i] + 1} ${elegidos[i] === pos[bola] ? "✅" : "❌"}`));
+  pinta({ abre: true });
+  await p.io.pausa(4000);
+  return elegidos.map((v) => (v === pos[bola] ? 1 : 0));
+}
+
+async function bomba(p, js) {
+  const CAJAS = 8;
+  const puntos = js.map(() => 1);
+  let vivos = js.map((_, i) => i);
+  let turno = 0;
+  while (vivos.length > 1) {
+    const mala = p.azar(0, CAJAS - 1);
+    const abiertas = new Set();
+    let perdio = null;
+    while (perdio === null) {
+      const i = vivos[turno % vivos.length], j = js[i];
+      const estados = Object.fromEntries(js.map((x, n) => [x.id, vivos.includes(n) ? "🙂" : "💥"]));
+      const celdas = Array.from({ length: CAJAS }, (_, n) => (abiertas.has(n) ? { t: "✔️", c: "bien" } : { t: "🎁" }));
+      p.io.escena({ titulo: `Abre ${p.quien(j)}`, cols: 4, grande: true, estados, celdas });
+      const libres = celdas.flatMap((_, n) => (abiertas.has(n) ? [] : [n]));
+      const v = (await p.pedir(j, {
+        titulo: "Abre una caja", ayuda: "Una tiene la bomba", cols: 4, botones: celdas.map((c, n) => ({ v: n, t: c.t, c: c.c, off: abiertas.has(n) })),
+      }, 12000)) ?? p.uno(libres);
+      abiertas.add(v);
+      if (v === mala) {
+        perdio = i;
+        celdas[v] = { t: "💣", c: "mal" };
+        p.io.escena({ titulo: `¡BUM! Quedó fuera ${p.quien(j)}`, cols: 4, grande: true, estados: { ...estados, [j.id]: "💥" }, celdas });
+        await p.io.pausa(2500);
+      } else turno++;
+    }
+    puntos[perdio] = (js.length - vivos.length) / js.length;
+    turno = turno % vivos.length;
+    vivos = vivos.filter((i) => i !== perdio);
+  }
+  return puntos;
+}
+
+export const JUEGOS = {
+  pregunta: { icono: "⚡", nombre: "Pregunta relámpago", que: "acierta y sé el más rápido", jugar: pregunta },
+  ordenar: { icono: "📏", nombre: "A ordenar", que: "pon los cinco en su lugar", jugar: ordenar },
+  intruso: { icono: "🕵️", nombre: "El intruso", que: "toca el que no pertenece", jugar: intruso },
+  iguales: { icono: "👯", nombre: "Los iguales", que: "encuentra los dos idénticos", jugar: iguales },
+  memorice: { icono: "🧠", nombre: "Memorice", que: "por turnos; si haces un par, sigues", jugar: memorice },
+  vasos: { icono: "🥤", nombre: "¿Dónde quedó?", que: "no pierdas de vista la moneda", jugar: vasos },
+  bomba: { icono: "💣", nombre: "La bomba", que: "abre cajas y no explotes", jugar: bomba },
+};
+export const PARA_TODOS = Object.keys(JUEGOS);
+export const PARA_UNO = ["pregunta", "ordenar", "intruso", "iguales", "vasos"];
+export const PARA_DUELO = ["pregunta", "intruso", "iguales", "bomba"];
+
+// `vistas` es un Set con los id ya usados; `guardar` lo deja en el navegador.
+export function crearBanco(preguntas, sets, vistas = new Set(), guardar = () => {}) {
+  const sacar = (lista) => (p) => {
+    let libres = lista.filter((x) => !vistas.has(x.id));
+    if (!libres.length) {
+      lista.forEach((x) => vistas.delete(x.id));
+      libres = lista;
+    }
+    const x = p.uno(libres);
+    vistas.add(x.id);
+    guardar(vistas);
+    return x;
+  };
+  return { pregunta: sacar(preguntas), ordenar: sacar(sets) };
+}

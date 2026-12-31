@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willy Party</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --tinta:#fff; --oro:#ffd45e; --carta:rgba(255,255,255,.07); --borde:rgba(255,255,255,.16);
+    --bien:#22c55e; --mal:#ef4444; --u:min(1vw,1.78vh);
+  }
+  [hidden]{ display:none !important; }
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--tinta);
+    background:linear-gradient(160deg,#0f0c29 0%,#302b63 45%,#24243e 100%) fixed;
+    height:100vh; overflow:hidden; font-size:calc(var(--u)*1.5);
+  }
+  h1{ color:var(--oro); font-size:3.4em; line-height:1.1; }
+  button,select{ font:inherit; font-weight:800; border-radius:.7em; padding:.7em 1.4em; border:0; cursor:pointer; }
+  button{ background:var(--oro); color:#241c00; }
+  button:disabled{ opacity:.35; cursor:default; }
+  select{ background:#3a356e; color:var(--tinta); border:1px solid var(--borde); }
+
+  #lobby{ height:100%; display:grid; grid-template-columns:auto 1fr; gap:5em; align-items:center; justify-content:center; padding:4em 6em; }
+  #qr{ background:#fff; border-radius:1.2em; padding:1em; width:calc(var(--u)*30); height:calc(var(--u)*30); }
+  #qr svg{ width:100%; height:100%; display:block; }
+  #direccion{ text-align:center; margin-top:.8em; opacity:.8; }
+  #direccion b{ color:var(--oro); font-size:1.6em; letter-spacing:.15em; }
+  #sala{ display:grid; grid-template-columns:1fr 1fr; gap:.7em; margin:1.6em 0; }
+  .silla{ border:1px dashed var(--borde); border-radius:1em; padding:.7em 1em; font-size:1.3em; min-height:3em; display:flex; align-items:center; gap:.6em; }
+  .silla.ocupada{ border:2px solid var(--c); background:var(--carta); font-weight:700; }
+  .fila{ display:flex; gap:1em; align-items:center; }
+  #estado-red{ margin-top:1em; min-height:1.5em; color:#ffb4b4; }
+
+  #juego{ height:100%; padding:.8em; }
+  #tablero{ position:relative; height:100%; display:grid; grid-template-columns:repeat(11,minmax(0,1fr)); grid-template-rows:repeat(6,minmax(0,1fr)); gap:.4em; }
+  .casilla{ position:relative; border-radius:.8em; border:1px solid var(--borde); background:var(--f); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:.45em; }
+  .casilla i{ font-style:normal; font-size:2em; line-height:1.15; }
+  .casilla span{ font-size:.82em; font-weight:700; opacity:.9; }
+  .casilla.estrella{ box-shadow:0 0 0 .22em var(--oro),0 0 1.6em var(--oro); }
+  .casilla.estrella::after{ content:"⭐"; position:absolute; top:-.25em; right:-.1em; font-size:2.1em; animation:late 1s infinite alternate; }
+  .casilla.cascara::before{ content:"🍌"; position:absolute; top:.1em; left:.15em; font-size:1.4em; }
+  @keyframes late{ to{ transform:scale(1.25) rotate(12deg); } }
+  .S{--f:#4b5563}.M{--f:#1d6fb8}.C{--f:#8a4fc7}.A{--f:#178a53}.R{--f:#b4561a}.T{--f:#99272f}.G{--f:#0e7f8c}.D{--f:#a02a6b}.Q{--f:#5a55c9}.B{--f:#8a6d14}
+  .token{
+    position:absolute; width:1.65em; height:1.65em; font-size:1.45em; border-radius:50%; background:#fff; border:.16em solid var(--c);
+    display:flex; align-items:center; justify-content:center; transform:translate(-50%,-50%); transition:left .28s,top .28s; z-index:3;
+    box-shadow:0 .15em .4em rgba(0,0,0,.5);
+  }
+  .token.turno{ z-index:4; box-shadow:0 0 0 .2em var(--oro),0 0 1em var(--oro); }
+
+  #centro{ grid-area:2/2/6/11; display:flex; flex-direction:column; gap:.7em; padding:.5em; min-width:0; min-height:0; }
+  #marcador{ display:flex; gap:.5em; }
+  .jugador{ flex:1; min-width:0; background:var(--carta); border:2px solid var(--c); border-radius:.9em; padding:.4em .6em; text-align:center; }
+  .jugador.turno{ box-shadow:0 0 0 .2em var(--oro); }
+  .jugador b{ display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .jugador .plata{ font-size:1.25em; font-weight:800; }
+  .jugador .mochila{ min-height:1.4em; }
+  #escena{ flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; justify-content:safe center; text-align:center; gap:.7em; }
+  #escena .icono{ font-size:5em; line-height:1.1; animation:salta .4s; }
+  #escena h2{ font-size:2.1em; line-height:1.2; }
+  #escena h2.largo{ font-size:1.65em; }
+  #escena p{ font-size:1.25em; opacity:.85; white-space:pre-line; line-height:1.35; }
+  @keyframes salta{ from{ transform:scale(.3); } }
+  .celdas{ display:grid; gap:.5em; width:92%; }
+  .celda{ background:var(--carta); border:1px solid var(--borde); border-radius:.8em; padding:.55em .7em; font-size:1.2em; font-weight:600; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow-wrap:anywhere; }
+  .celda small{ opacity:.85; }
+  .grande .celda{ font-size:2.5em; padding:.2em; }
+  .celdas.grande{ width:70%; }
+  .bien{ background:var(--bien); } .mal{ background:var(--mal); } .sel{ background:rgba(255,212,94,.35); border-color:var(--oro); }
+  .estados{ display:flex; gap:.6em; flex-wrap:wrap; justify-content:center; }
+  .estados span{ background:var(--carta); border:2px solid var(--c); border-radius:9em; padding:.25em .9em; font-size:1.1em; font-weight:700; }
+  .reloj{ font-size:1.7em; font-weight:800; color:var(--oro); font-variant-numeric:tabular-nums; }
+  .dado{ display:inline-flex; width:1.5em; height:1.5em; margin:0 .15em; border-radius:.25em; background:#fff; color:#241c00; font-size:5em; font-weight:800; align-items:center; justify-content:center; }
+  .filas{ font-size:1.6em; font-weight:700; display:grid; grid-template-columns:auto auto; gap:.3em 2em; text-align:left; }
+  .mesa{ position:relative; width:80%; height:8.5em; }
+  .vaso{ position:absolute; bottom:0; font-size:5.6em; line-height:1; transform:translateX(-50%); transition:left var(--ms) ease-in-out; }
+  .vaso .bola{ position:absolute; left:50%; top:-.55em; transform:translateX(-50%); font-size:.55em; }
+  @media (prefers-reduced-motion:reduce){ .icono,.casilla.estrella::after{ animation:none !important; } }
+</style>
+</head>
+<body>
+
+<div id="lobby">
+  <div>
+    <div id="qr" role="img" aria-label="Código QR para entrar con el teléfono"></div>
+    <p id="direccion"></p>
+  </div>
+  <div>
+    <h1>Willy Party</h1>
+    <p style="font-size:1.3em;margin-top:.4em">Escanea el código con tu teléfono para jugar</p>
+    <div id="sala"></div>
+    <div class="fila">
+      <select id="rondas" aria-label="Rondas">
+        <option value="5">5 rondas</option>
+        <option value="8" selected>8 rondas</option>
+        <option value="12">12 rondas</option>
+      </select>
+      <button id="empezar" disabled>Empezar</button>
+    </div>
+    <p id="estado-red" role="status"></p>
+  </div>
+</div>
+
+<div id="juego" hidden>
+  <div id="tablero">
+    <div id="centro"><div id="marcador"></div><div id="escena"></div></div>
+  </div>
+</div>
+
+<script src="lib/peerjs.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script type="module">
+import { Partida, CASILLAS, TIPOS, PREMIOS } from "./motor.js";
+import { crearBanco } from "./juegos.js";
+
+const MAX = 6, PREFIJO = "willyparty-";
+const FICHAS = [..."🐷🐢🦊🐸🐼🦁🐙🦄🐵🐧"];
+const COLORES = ["#ff6b6b", "#4dabf7", "#51cf66", "#ffa94d", "#e599f7", "#3bc9db"];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+const gente = new Map();      // id del telefono -> { id, nombre, ficha, color, conn }
+const pendientes = new Map(); // id -> { n, vista, fin, resolver, reloj }
+let partida = null, numero = 0, finEscena = null, terminada = false;
+
+// ---- telefonos ---------------------------------------------------------------
+
+const conectado = (g) => !!g?.conn?.open;
+
+function enviar(id) {
+  const g = gente.get(id);
+  if (!conectado(g)) return;
+  const j = partida?.js.find((x) => x.id === id);
+  const e = pendientes.get(id);
+  g.conn.send({
+    yo: {
+      nombre: g.nombre, ficha: g.ficha, color: g.color,
+      ...(j && { monedas: j.monedas, estrellas: j.estrellas, premios: j.premios.map((p) => PREMIOS[p].icono).join(" ") }),
+    },
+    espera: terminada ? "¡Se acabó! Mira el podio en la pantalla"
+      : partida?.turno && partida.turno.id !== id ? `Juega ${partida.turno.nombre}` : "Mira la pantalla",
+    vista: e ? { ...e.vista, n: e.n, ms: e.fin && Math.max(0, e.fin - Date.now()) } : null,
+  });
+}
+const enviarATodos = () => gente.forEach((_, id) => enviar(id));
+
+// Un telefono desconectado no frena la mesa: se le espera poco y juega solo.
+function pedir(id, vista, ms) {
+  return new Promise((ok) => {
+    clearTimeout(pendientes.get(id)?.reloj);
+    if (ms && !conectado(gente.get(id))) ms = Math.min(ms, 8000);
+    const resolver = (v) => {
+      clearTimeout(e.reloj);
+      if (pendientes.get(id) === e) pendientes.delete(id);
+      ok(v);
+      enviar(id);
+    };
+    const e = { n: ++numero, vista, fin: ms ? Date.now() + ms : null, resolver, reloj: ms ? setTimeout(() => resolver(null), ms) : 0 };
+    pendientes.set(id, e);
+    enviar(id);
+  });
+}
+
+function recibir(conn, m) {
+  if (typeof m !== "object" || !m) return;
+  if (m.ping) return conn.send({ pong: 1 });
+  if (m.hola) return entrar(conn, m.hola);
+  const e = pendientes.get(conn.jugador);
+  if (!e || e.n !== m.n || gente.get(conn.jugador)?.conn !== conn) return;
+  if (e.vista.botones.some((b) => b.v === m.v && !b.off)) e.resolver(m.v);
+}
+
+function entrar(conn, { id, nombre }) {
+  if (typeof id !== "string" || typeof nombre !== "string" || !nombre.trim()) return;
+  let g = gente.get(id);
+  if (!g) {
+    if (partida) return conn.send({ error: "La partida ya empezó. Espera la próxima." });
+    if (gente.size >= MAX) return conn.send({ error: `Ya están los ${MAX} jugadores.` });
+    const usados = [...gente.values()];
+    g = {
+      id, ficha: FICHAS.find((f) => !usados.some((u) => u.ficha === f)),
+      color: COLORES.find((c) => !usados.some((u) => u.color === c)),
+    };
+    gente.set(id, g);
+  }
+  if (!partida) g.nombre = nombre.trim().slice(0, 12);
+  const vieja = g.conn;
+  g.conn = conn;
+  conn.jugador = id;
+  if (vieja && vieja !== conn) vieja.close();
+  if (partida) { enviar(id); pintar(partida); } else dibujarSala();
+}
+
+function salir(conn) {
+  const g = gente.get(conn.jugador);
+  if (g?.conn !== conn) return; // ya volvio a entrar con otra conexion
+  if (partida) return pintar(partida);
+  pendientes.delete(g.id);
+  gente.delete(g.id);
+  dibujarSala();
+}
+
+// ---- sala --------------------------------------------------------------------
+
+function abrirSala() {
+  const letras = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const sala = Array.from({ length: 5 }, () => letras[Math.floor(Math.random() * letras.length)]).join("");
+  const peer = new Peer(PREFIJO + sala);
+  peer.on("open", () => {
+    $("estado-red").textContent = "";
+    const url = new URL("control.html", location.href);
+    url.search = "";
+    const corta = url.host + url.pathname;
+    url.hash = sala;
+    const qr = qrcode(0, "M");
+    qr.addData(url.href);
+    qr.make();
+    $("qr").innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
+    $("direccion").innerHTML = `${esc(corta)}<br>Sala <b>${sala}</b>`;
+  });
+  peer.on("connection", (conn) => {
+    conn.on("data", (m) => recibir(conn, m));
+    conn.on("close", () => salir(conn));
+    conn.on("error", () => salir(conn));
+  });
+  peer.on("disconnected", () => setTimeout(() => !peer.destroyed && peer.reconnect(), 2000));
+  peer.on("error", (e) => {
+    if (e.type === "unavailable-id") { peer.destroy(); abrirSala(); }
+    else if (e.type !== "peer-unavailable") $("estado-red").textContent = "Problema de conexión. Revisa internet; sigo intentando.";
+  });
+}
+
+function dibujarSala() {
+  const lista = [...gente.values()];
+  $("sala").innerHTML = Array.from({ length: MAX }, (_, i) => lista[i]
+    ? `<div class="silla ocupada" style="--c:${lista[i].color}">${lista[i].ficha} ${esc(lista[i].nombre)}</div>`
+    : `<div class="silla" style="opacity:.45">Libre</div>`).join("");
+  $("empezar").disabled = lista.length < 2;
+  for (const g of lista) {
+    const botones = FICHAS.map((f) => ({ v: f, t: f, c: f === g.ficha ? "sel" : "", off: lista.some((x) => x !== g && x.ficha === f) }));
+    pedir(g.id, { titulo: "Elige tu ficha", ayuda: "Cuando estén todos, aprieten Empezar en la pantalla", cols: 5, botones }).then((f) => {
+      if (partida || !f || !gente.has(g.id)) return;
+      g.ficha = f;
+      dibujarSala();
+    });
+  }
+}
+
+// ---- tablero -----------------------------------------------------------------
+
+// 30 casillas alrededor de una grilla de 11 x 6, en el sentido del reloj.
+const lugar = (i) => (i < 11 ? [i, 0] : i < 15 ? [10, i - 10] : i < 26 ? [25 - i, 5] : [0, 30 - i]);
+
+CASILLAS.forEach((c, i) => {
+  const [x, y] = lugar(i), d = document.createElement("div");
+  d.className = "casilla " + c;
+  d.id = "c" + i;
+  d.style.gridArea = `${y + 1}/${x + 1}`;
+  d.innerHTML = `<i>${TIPOS[c][0]}</i><span>${TIPOS[c][1]}</span>`;
+  $("tablero").append(d);
+});
+
+function pintar(p) {
+  CASILLAS.forEach((_, i) => {
+    $("c" + i).classList.toggle("estrella", i === p.estrella);
+    $("c" + i).classList.toggle("cascara", p.cascaras.has(i));
+  });
+  p.js.forEach((j) => {
+    let t = $("t-" + j.id);
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "t-" + j.id;
+      t.textContent = j.ficha;
+      t.style.setProperty("--c", j.color);
+      $("tablero").append(t);
+    }
+    t.className = "token" + (p.turno === j ? " turno" : "");
+    const [x, y] = lugar(j.pos), juntos = p.js.filter((o) => o.pos === j.pos), k = juntos.indexOf(j);
+    const corre = (k - (juntos.length - 1) / 2) * Math.min(0.32, 0.75 / juntos.length);
+    t.style.left = `${((x + 0.5 + corre) / 11) * 100}%`;
+    t.style.top = `${((y + 0.76) / 6) * 100}%`;
+  });
+  $("marcador").innerHTML = p.js.map((j) => `
+    <div class="jugador${p.turno === j ? " turno" : ""}" style="--c:${j.color}">
+      <b>${conectado(gente.get(j.id)) ? "" : "📵 "}${j.ficha} ${esc(j.nombre)}</b>
+      <div class="plata">⭐${j.estrellas} 🪙${j.monedas}</div>
+      <div class="mochila">${j.premios.map((x) => PREMIOS[x].icono).join(" ")}</div>
+    </div>`).join("");
+  enviarATodos();
+}
+
+function escena(e) {
+  finEscena = e.fin ?? null;
+  const caja = $("escena");
+  let h = "";
+  if (e.podio) {
+    terminada = true;
+    h = `<div class="icono">👑</div><h2>¡Ganó ${esc(e.podio[0].nombre)}!</h2><div class="filas">${e.podio.map((j, i) =>
+      `<span>${["🥇", "🥈", "🥉"][i] ?? i + 1 + "."} ${j.ficha} ${esc(j.nombre)}</span><span>⭐${j.estrellas} 🪙${j.monedas}</span>`).join("")}</div>
+      <button id="otra">Otra partida</button>`;
+    enviarATodos();
+  } else {
+    if (e.icono) h += `<div class="icono">${e.icono}</div>`;
+    if (e.titulo) h += `<h2 class="${e.titulo.length > 60 ? "largo" : ""}">${esc(e.titulo)}</h2>`;
+    if (e.dados) h += `<div>${e.dados.map((d) => `<span class="dado">${d}</span>`).join("")}</div>`;
+    if (e.vasos) h += `<div class="mesa"></div>`;
+    if (e.celdas) h += `<div class="celdas${e.grande ? " grande" : ""}" style="grid-template-columns:repeat(${e.cols},minmax(0,1fr))">${e.celdas.map((c) =>
+      `<div class="celda ${c.c ?? ""}">${esc(c.t)}${c.d ? `<small>${esc(c.d)}</small>` : ""}</div>`).join("")}</div>`;
+    if (e.filas) h += `<div class="filas">${e.filas.map((f) => f.map((x) => `<span>${esc(x)}</span>`).join("")).join("")}</div>`;
+    if (e.texto) h += `<p>${esc(e.texto)}</p>`;
+    if (e.estados) h += `<div class="estados">${partida.js.filter((j) => e.estados[j.id]).map((j) =>
+      `<span style="--c:${j.color}">${j.ficha} ${esc(e.estados[j.id])}</span>`).join("")}</div>`;
+    if (e.fin) h += `<div class="reloj" id="reloj"></div>`;
+  }
+  // La mesa de los vasos se conserva entre escenas para que el movimiento se vea.
+  const mesa = e.vasos && caja.querySelector(".mesa");
+  caja.innerHTML = h;
+  if (e.vasos) ponerVasos(e, mesa);
+  if (e.podio) $("otra").onclick = volverASala;
+  tic();
+  caja.style.fontSize = "";
+  for (let t = 0.95; t > 0.5 && caja.scrollHeight > caja.clientHeight; t -= 0.05) caja.style.fontSize = t + "em";
+}
+
+function ponerVasos(e, vieja) {
+  const mesa = vieja || $("escena").querySelector(".mesa");
+  if (vieja) $("escena").querySelector(".mesa").replaceWith(vieja);
+  else mesa.innerHTML = e.vasos.map(() => `<div class="vaso">🥤</div>`).join("");
+  mesa.style.setProperty("--ms", `${e.ms ?? 300}ms`);
+  mesa.offsetWidth; // al volver a insertarla hay que fijar el punto de partida
+  [...mesa.children].forEach((v, i) => {
+    v.style.left = `${((e.vasos[i] + 0.5) / e.vasos.length) * 100}%`;
+    v.innerHTML = "🥤" + (e.abre && i === e.bola ? `<span class="bola">🪙</span>` : "");
+  });
+}
+
+function tic() {
+  const r = $("reloj");
+  if (r && finEscena) r.textContent = "⏱️ " + Math.max(0, Math.ceil((finEscena - Date.now()) / 1000));
+}
+setInterval(tic, 250);
+
+// ---- partida -----------------------------------------------------------------
+
+const CLAVE = "willyparty-vistas";
+const leerVistas = () => { try { return new Set(JSON.parse(localStorage.getItem(CLAVE)) ?? []); } catch { return new Set(); } };
+const guardarVistas = (v) => { try { localStorage.setItem(CLAVE, JSON.stringify([...v])); } catch { /* sin memoria se puede jugar igual */ } };
+
+async function empezar() {
+  const jugadores = [...gente.values()].map(({ id, nombre, ficha, color }) => ({ id, nombre, ficha, color }));
+  if (jugadores.length < 2) return;
+  pendientes.clear();
+  partida = new Partida({
+    jugadores, rondas: Number($("rondas").value), banco: crearBanco(...datos, leerVistas(), guardarVistas),
+    io: { pedir, pintar, escena, pausa: (ms) => new Promise((ok) => setTimeout(ok, ms)) },
+  });
+  $("lobby").hidden = true;
+  $("juego").hidden = false;
+  despierta();
+  pintar(partida);
+  try { await partida.jugar(); } catch (e) {
+    console.error(e);
+    escena({ icono: "😵", titulo: "Algo falló", texto: "Recarga la página para empezar de nuevo" });
+  }
+}
+
+function volverASala() {
+  partida = null;
+  terminada = false;
+  pendientes.clear();
+  document.querySelectorAll(".token").forEach((t) => t.remove());
+  for (const g of [...gente.values()]) if (!conectado(g)) gente.delete(g.id);
+  $("juego").hidden = true;
+  $("lobby").hidden = false;
+  dibujarSala();
+}
+
+// Nadie toca el PC durante la partida: sin esto se apaga la pantalla.
+const despierta = () => navigator.wakeLock?.request("screen").catch(() => {});
+document.addEventListener("visibilitychange", () => { if (partida && !document.hidden) despierta(); });
+
+// shortcut: recargar la pantalla pierde la partida; guardar el estado si llega a pasar seguido.
+addEventListener("beforeunload", (e) => { if (partida && !terminada) e.preventDefault(); });
+
+let datos;
+try {
+  datos = await Promise.all(["datos/preguntas.json", "datos/ordenar.json"].map((f) => fetch(f).then((r) => {
+    if (!r.ok) throw new Error(f);
+    return r.json();
+  })));
+  $("empezar").onclick = empezar;
+  dibujarSala();
+  abrirSala();
+} catch (e) {
+  console.error(e);
+  $("estado-red").textContent = "No se pudieron cargar las preguntas. Recarga la página.";
+}
+</script>
+</body>
+</html>

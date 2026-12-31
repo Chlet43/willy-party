@@ -1,0 +1,962 @@
+[
+{
+"id": "bonus-0001",
+"criterio": "Ordena estos países de MAYOR a MENOR población",
+"direccion": "desc",
+"unidad": "millones de habitantes",
+"items": [
+{
+"texto": "India",
+"valor": 1450
+},
+{
+"texto": "China",
+"valor": 1410
+},
+{
+"texto": "Estados Unidos",
+"valor": 345
+},
+{
+"texto": "Indonesia",
+"valor": 283
+},
+{
+"texto": "Brasil",
+"valor": 212
+},
+{
+"texto": "México",
+"valor": 131
+},
+{
+"texto": "Alemania",
+"valor": 84
+},
+{
+"texto": "Argentina",
+"valor": 46
+},
+{
+"texto": "Perú",
+"valor": 34
+},
+{
+"texto": "Chile",
+"valor": 20
+}
+]
+},
+{
+"id": "bonus-0002",
+"criterio": "Ordena estos astros del sistema solar del MÁS GRANDE al MÁS CHICO",
+"direccion": "desc",
+"unidad": "miles de km de diámetro",
+"items": [
+{
+"texto": "El Sol",
+"valor": 1392
+},
+{
+"texto": "Júpiter",
+"valor": 143
+},
+{
+"texto": "Saturno",
+"valor": 120
+},
+{
+"texto": "Urano",
+"valor": 51
+},
+{
+"texto": "Neptuno",
+"valor": 49
+},
+{
+"texto": "La Tierra",
+"valor": 13
+},
+{
+"texto": "Marte",
+"valor": 6.8
+},
+{
+"texto": "Mercurio",
+"valor": 4.9
+},
+{
+"texto": "La Luna",
+"valor": 3.5
+},
+{
+"texto": "Plutón",
+"valor": 2.4
+}
+]
+},
+{
+"id": "bonus-0003",
+"criterio": "Ordena estos inventos del MÁS ANTIGUO al MÁS NUEVO",
+"direccion": "asc",
+"unidad": "año",
+"items": [
+{
+"texto": "La imprenta",
+"valor": 1440
+},
+{
+"texto": "El telescopio",
+"valor": 1608
+},
+{
+"texto": "La máquina de vapor",
+"valor": 1712
+},
+{
+"texto": "El pararrayos",
+"valor": 1752
+},
+{
+"texto": "El teléfono",
+"valor": 1876
+},
+{
+"texto": "La radio",
+"valor": 1895
+},
+{
+"texto": "El avión",
+"valor": 1903
+},
+{
+"texto": "La televisión",
+"valor": 1927
+},
+{
+"texto": "Internet",
+"valor": 1969
+},
+{
+"texto": "El teléfono celular",
+"valor": 1973
+}
+]
+},
+{
+"id": "bonus-0004",
+"criterio": "Ordena estos océanos y mares del MÁS EXTENSO al MÁS PEQUEÑO",
+"direccion": "desc",
+"unidad": "millones de km²",
+"items": [
+{
+"texto": "Pacífico",
+"valor": 165
+},
+{
+"texto": "Atlántico",
+"valor": 106
+},
+{
+"texto": "Índico",
+"valor": 70
+},
+{
+"texto": "Antártico",
+"valor": 20
+},
+{
+"texto": "Ártico",
+"valor": 14
+},
+{
+"texto": "Mar Mediterráneo",
+"valor": 2.5
+},
+{
+"texto": "Golfo de México",
+"valor": 1.6
+},
+{
+"texto": "Mar del Norte",
+"valor": 0.57
+},
+{
+"texto": "Mar Negro",
+"valor": 0.44
+},
+{
+"texto": "Mar Báltico",
+"valor": 0.38
+}
+]
+},
+{
+"id": "bonus-0005",
+"criterio": "Ordena estas películas del ESTRENO MÁS ANTIGUO al MÁS RECIENTE",
+"direccion": "asc",
+"unidad": "año de estreno",
+"items": [
+{
+"texto": "Lo que el viento se llevó",
+"valor": 1939
+},
+{
+"texto": "Psicosis",
+"valor": 1960
+},
+{
+"texto": "El Padrino",
+"valor": 1972
+},
+{
+"texto": "Star Wars",
+"valor": 1977
+},
+{
+"texto": "Volver al futuro",
+"valor": 1985
+},
+{
+"texto": "Jurassic Park",
+"valor": 1993
+},
+{
+"texto": "Titanic",
+"valor": 1997
+},
+{
+"texto": "Harry Potter y la piedra filosofal",
+"valor": 2001
+},
+{
+"texto": "Avatar",
+"valor": 2009
+},
+{
+"texto": "Parásitos",
+"valor": 2019
+}
+]
+},
+{
+"id": "bonus-0006",
+"criterio": "Ordena estos animales del MÁS RÁPIDO al MÁS LENTO",
+"direccion": "desc",
+"unidad": "km/h de velocidad máxima",
+"items": [
+{
+"texto": "Halcón peregrino",
+"valor": 320
+},
+{
+"texto": "Guepardo",
+"valor": 110
+},
+{
+"texto": "Caballo",
+"valor": 70
+},
+{
+"texto": "Jirafa",
+"valor": 60
+},
+{
+"texto": "Ser humano",
+"valor": 45
+},
+{
+"texto": "Elefante",
+"valor": 40
+},
+{
+"texto": "Hipopótamo",
+"valor": 30
+},
+{
+"texto": "Gallina",
+"valor": 14
+},
+{
+"texto": "Tortuga terrestre",
+"valor": 0.3
+},
+{
+"texto": "Caracol",
+"valor": 0.05
+}
+]
+},
+{
+"id": "bonus-0007",
+"criterio": "Ordena estas montañas de la MÁS ALTA a la MÁS BAJA",
+"direccion": "desc",
+"unidad": "metros sobre el nivel del mar",
+"items": [
+{
+"texto": "Everest",
+"valor": 8849
+},
+{
+"texto": "K2",
+"valor": 8611
+},
+{
+"texto": "Aconcagua",
+"valor": 6961
+},
+{
+"texto": "Ojos del Salado",
+"valor": 6893
+},
+{
+"texto": "Denali",
+"valor": 6190
+},
+{
+"texto": "Kilimanjaro",
+"valor": 5895
+},
+{
+"texto": "Elbrus",
+"valor": 5642
+},
+{
+"texto": "Mont Blanc",
+"valor": 4806
+},
+{
+"texto": "Monte Fuji",
+"valor": 3776
+},
+{
+"texto": "Volcán Villarrica",
+"valor": 2847
+}
+]
+},
+{
+"id": "bonus-0008",
+"criterio": "Ordena estos hechos históricos del MÁS ANTIGUO al MÁS RECIENTE",
+"direccion": "asc",
+"unidad": "año",
+"items": [
+{
+"texto": "Caída del Imperio Romano de Occidente",
+"valor": 476
+},
+{
+"texto": "Llegada de Colón a América",
+"valor": 1492
+},
+{
+"texto": "Fundación de Santiago",
+"valor": 1541
+},
+{
+"texto": "Independencia de Estados Unidos",
+"valor": 1776
+},
+{
+"texto": "Revolución Francesa",
+"valor": 1789
+},
+{
+"texto": "Primera Junta de Gobierno de Chile",
+"valor": 1810
+},
+{
+"texto": "Primera Guerra Mundial",
+"valor": 1914
+},
+{
+"texto": "Segunda Guerra Mundial",
+"valor": 1939
+},
+{
+"texto": "Llegada del hombre a la Luna",
+"valor": 1969
+},
+{
+"texto": "Caída del Muro de Berlín",
+"valor": 1989
+}
+]
+},
+{
+"id": "bonus-0009",
+"criterio": "Ordena estos ríos del MÁS LARGO al MÁS CORTO",
+"direccion": "desc",
+"unidad": "kilómetros",
+"items": [
+{
+"texto": "Amazonas",
+"valor": 6400
+},
+{
+"texto": "Paraná",
+"valor": 4880
+},
+{
+"texto": "Misisipi",
+"valor": 3766
+},
+{
+"texto": "Danubio",
+"valor": 2860
+},
+{
+"texto": "Orinoco",
+"valor": 2140
+},
+{
+"texto": "Rin",
+"valor": 1230
+},
+{
+"texto": "Sena",
+"valor": 777
+},
+{
+"texto": "Loa",
+"valor": 440
+},
+{
+"texto": "Bío-Bío",
+"valor": 380
+},
+{
+"texto": "Maipo",
+"valor": 250
+}
+]
+},
+{
+"id": "bonus-0010",
+"criterio": "Ordena estos presidentes de Chile del MÁS ANTIGUO al MÁS RECIENTE",
+"direccion": "asc",
+"unidad": "año en que asumió",
+"items": [
+{
+"texto": "Bernardo O'Higgins",
+"valor": 1817
+},
+{
+"texto": "Manuel Montt",
+"valor": 1851
+},
+{
+"texto": "José Manuel Balmaceda",
+"valor": 1886
+},
+{
+"texto": "Arturo Alessandri Palma",
+"valor": 1920
+},
+{
+"texto": "Pedro Aguirre Cerda",
+"valor": 1938
+},
+{
+"texto": "Eduardo Frei Montalva",
+"valor": 1964
+},
+{
+"texto": "Salvador Allende",
+"valor": 1970
+},
+{
+"texto": "Patricio Aylwin",
+"valor": 1990
+},
+{
+"texto": "Michelle Bachelet",
+"valor": 2006
+},
+{
+"texto": "Gabriel Boric",
+"valor": 2022
+}
+]
+},
+{
+"id": "bonus-0011",
+"criterio": "Ordena estas marcas de la FUNDADA HACE MÁS TIEMPO a la MÁS NUEVA",
+"direccion": "asc",
+"unidad": "año de fundación",
+"items": [
+{
+"texto": "Nestlé",
+"valor": 1866
+},
+{
+"texto": "Coca-Cola",
+"valor": 1886
+},
+{
+"texto": "Ford",
+"valor": 1903
+},
+{
+"texto": "Disney",
+"valor": 1923
+},
+{
+"texto": "LEGO",
+"valor": 1932
+},
+{
+"texto": "McDonald's",
+"valor": 1940
+},
+{
+"texto": "Adidas",
+"valor": 1949
+},
+{
+"texto": "Apple",
+"valor": 1976
+},
+{
+"texto": "Amazon",
+"valor": 1994
+},
+{
+"texto": "Google",
+"valor": 1998
+}
+]
+},
+{
+"id": "bonus-0012",
+"criterio": "Ordena estos deportes de MÁS a MENOS jugadores en cancha por equipo",
+"direccion": "desc",
+"unidad": "jugadores por equipo",
+"items": [
+{
+"texto": "Fútbol australiano",
+"valor": 18
+},
+{
+"texto": "Rugby",
+"valor": 15
+},
+{
+"texto": "Fútbol",
+"valor": 11
+},
+{
+"texto": "Béisbol",
+"valor": 9
+},
+{
+"texto": "Waterpolo",
+"valor": 7
+},
+{
+"texto": "Vóleibol",
+"valor": 6
+},
+{
+"texto": "Básquetbol",
+"valor": 5
+},
+{
+"texto": "Polo",
+"valor": 4
+},
+{
+"texto": "Básquetbol 3x3",
+"valor": 3
+},
+{
+"texto": "Vóleibol playa",
+"valor": 2
+}
+]
+},
+{
+"id": "bonus-0013",
+"criterio": "Ordena estos idiomas de MÁS a MENOS hablantes nativos",
+"direccion": "desc",
+"unidad": "millones de hablantes nativos",
+"items": [
+{
+"texto": "Chino mandarín",
+"valor": 940
+},
+{
+"texto": "Español",
+"valor": 485
+},
+{
+"texto": "Inglés",
+"valor": 380
+},
+{
+"texto": "Hindi",
+"valor": 345
+},
+{
+"texto": "Portugués",
+"valor": 236
+},
+{
+"texto": "Ruso",
+"valor": 147
+},
+{
+"texto": "Japonés",
+"valor": 123
+},
+{
+"texto": "Alemán",
+"valor": 76
+},
+{
+"texto": "Italiano",
+"valor": 64
+},
+{
+"texto": "Griego",
+"valor": 13
+}
+]
+},
+{
+"id": "bonus-0014",
+"criterio": "Ordena estos continentes y países del MÁS EXTENSO al MÁS PEQUEÑO",
+"direccion": "desc",
+"unidad": "millones de km²",
+"items": [
+{
+"texto": "Asia",
+"valor": 44
+},
+{
+"texto": "África",
+"valor": 30
+},
+{
+"texto": "América del Norte",
+"valor": 24
+},
+{
+"texto": "América del Sur",
+"valor": 18
+},
+{
+"texto": "Antártida",
+"valor": 14
+},
+{
+"texto": "Europa",
+"valor": 10
+},
+{
+"texto": "Oceanía",
+"valor": 8.5
+},
+{
+"texto": "India",
+"valor": 3.3
+},
+{
+"texto": "Argentina",
+"valor": 2.8
+},
+{
+"texto": "Chile",
+"valor": 0.76
+}
+]
+},
+{
+"id": "bonus-0015",
+"criterio": "Ordena estas regiones de Chile de NORTE a SUR",
+"direccion": "asc",
+"unidad": "grados de latitud sur",
+"items": [
+{
+"texto": "Arica y Parinacota",
+"valor": 18
+},
+{
+"texto": "Tarapacá",
+"valor": 20
+},
+{
+"texto": "Antofagasta",
+"valor": 23
+},
+{
+"texto": "Atacama",
+"valor": 27
+},
+{
+"texto": "Coquimbo",
+"valor": 30
+},
+{
+"texto": "Valparaíso",
+"valor": 33
+},
+{
+"texto": "Biobío",
+"valor": 37
+},
+{
+"texto": "La Araucanía",
+"valor": 39
+},
+{
+"texto": "Aysén",
+"valor": 46
+},
+{
+"texto": "Magallanes",
+"valor": 53
+}
+]
+},
+{
+"id": "bonus-0016",
+"criterio": "Ordena a estos personajes del NACIDO HACE MÁS TIEMPO al MÁS RECIENTE",
+"direccion": "asc",
+"unidad": "año de nacimiento",
+"items": [
+{
+"texto": "Aristóteles",
+"valor": -384
+},
+{
+"texto": "Julio César",
+"valor": -100
+},
+{
+"texto": "Leonardo da Vinci",
+"valor": 1452
+},
+{
+"texto": "William Shakespeare",
+"valor": 1564
+},
+{
+"texto": "Napoleón Bonaparte",
+"valor": 1769
+},
+{
+"texto": "Bernardo O'Higgins",
+"valor": 1778
+},
+{
+"texto": "Albert Einstein",
+"valor": 1879
+},
+{
+"texto": "Pablo Neruda",
+"valor": 1904
+},
+{
+"texto": "Neil Armstrong",
+"valor": 1930
+},
+{
+"texto": "Lionel Messi",
+"valor": 1987
+}
+]
+},
+{
+"id": "bonus-0017",
+"criterio": "Ordena estas redes sociales de la MÁS ANTIGUA a la MÁS NUEVA",
+"direccion": "asc",
+"unidad": "año de lanzamiento",
+"items": [
+{
+"texto": "Fotolog",
+"valor": 2002
+},
+{
+"texto": "LinkedIn",
+"valor": 2003
+},
+{
+"texto": "Facebook",
+"valor": 2004
+},
+{
+"texto": "YouTube",
+"valor": 2005
+},
+{
+"texto": "Twitter",
+"valor": 2006
+},
+{
+"texto": "WhatsApp",
+"valor": 2009
+},
+{
+"texto": "Instagram",
+"valor": 2010
+},
+{
+"texto": "Snapchat",
+"valor": 2011
+},
+{
+"texto": "TikTok",
+"valor": 2016
+},
+{
+"texto": "Threads",
+"valor": 2023
+}
+]
+},
+{
+"id": "bonus-0018",
+"criterio": "Ordena estos seres vivos del que VIVE MÁS al que VIVE MENOS",
+"direccion": "desc",
+"unidad": "años de vida promedio",
+"items": [
+{
+"texto": "Ballena de Groenlandia",
+"valor": 200
+},
+{
+"texto": "Tortuga gigante",
+"valor": 150
+},
+{
+"texto": "Ser humano",
+"valor": 80
+},
+{
+"texto": "Elefante",
+"valor": 70
+},
+{
+"texto": "Caballo",
+"valor": 30
+},
+{
+"texto": "Vaca",
+"valor": 20
+},
+{
+"texto": "Perro",
+"valor": 13
+},
+{
+"texto": "Conejo",
+"valor": 9
+},
+{
+"texto": "Hámster",
+"valor": 2
+},
+{
+"texto": "Mosca",
+"valor": 0.08
+}
+]
+},
+{
+"id": "bonus-0019",
+"criterio": "Ordena estas bebidas de MÁS a MENOS graduación alcohólica",
+"direccion": "desc",
+"unidad": "grados de alcohol",
+"items": [
+{
+"texto": "Absenta",
+"valor": 70
+},
+{
+"texto": "Whisky",
+"valor": 40
+},
+{
+"texto": "Pisco",
+"valor": 35
+},
+{
+"texto": "Amaretto",
+"valor": 28
+},
+{
+"texto": "Oporto",
+"valor": 20
+},
+{
+"texto": "Baileys",
+"valor": 17
+},
+{
+"texto": "Vino tinto",
+"valor": 13
+},
+{
+"texto": "Cerveza",
+"valor": 5
+},
+{
+"texto": "Cerveza sin alcohol",
+"valor": 0.5
+},
+{
+"texto": "Agua mineral",
+"valor": 0
+}
+]
+},
+{
+"id": "bonus-0020",
+"criterio": "Ordena estas ciudades chilenas de MÁS a MENOS habitantes",
+"direccion": "desc",
+"unidad": "miles de habitantes del área urbana",
+"items": [
+{
+"texto": "Gran Santiago",
+"valor": 7000
+},
+{
+"texto": "Gran Valparaíso",
+"valor": 1000
+},
+{
+"texto": "Antofagasta",
+"valor": 425
+},
+{
+"texto": "Gran Temuco",
+"valor": 340
+},
+{
+"texto": "Arica",
+"valor": 220
+},
+{
+"texto": "Iquique",
+"valor": 190
+},
+{
+"texto": "Punta Arenas",
+"valor": 125
+},
+{
+"texto": "Coyhaique",
+"valor": 55
+},
+{
+"texto": "Puerto Natales",
+"valor": 20
+},
+{
+"texto": "Puerto Williams",
+"valor": 2
+}
+]
+}
+]

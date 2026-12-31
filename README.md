@@ -1,0 +1,42 @@
+# Willy Party
+
+Juego de tablero con minijuegos para 2 a 6 jugadores. El tablero va en una pantalla grande
+y cada uno juega desde su teléfono.
+
+**Jugar:** https://chlet43.github.io/willy-party/
+
+## Cómo se juega
+
+1. Abrir el enlace en el computador o la tele. Dejar esa ventana siempre a la vista: si queda
+   oculta, el navegador la frena.
+2. Cada jugador escanea el QR, pone su nombre y elige su ficha.
+3. En cada ronda todos tiran el dado y al final juegan un minijuego juntos.
+4. Las monedas compran estrellas (20 cada una). **Gana quien tenga más estrellas**; si empatan,
+   deciden las monedas.
+
+Si un teléfono se corta, vuelve a entrar solo. Mientras tanto aparece 📵 y el juego sigue.
+Recargar la pantalla grande sí pierde la partida.
+
+## Qué hay adentro
+
+| Archivo | Para qué |
+|---|---|
+| `index.html` | La pantalla grande: sala, tablero y conexión con los teléfonos |
+| `control.html` | El teléfono. Solo muestra botones; no conoce las respuestas |
+| `motor.js` | Reglas: casillas, premios, estrellas, tienda y duelos |
+| `juegos.js` | Los siete minijuegos y las tablas de El intruso |
+| `datos/` | Preguntas y listas para ordenar, copiadas del Jeopardy |
+| `lib/` | PeerJS 1.5.5 y qrcode-generator 2.0.4, ambas con licencia MIT |
+
+Los teléfonos se conectan directo a la pantalla (WebRTC). El servidor público de PeerJS solo los
+presenta, y retransmite si la red no permite la conexión directa.
+
+Las preguntas ya usadas se guardan en el navegador de la pantalla grande. Cuando se acaban,
+vuelven a empezar.
+
+## Pruebas
+
+    node prueba.mjs
+
+Para probar en un solo computador: `python -m http.server 8790`, abrir `http://localhost:8790/`
+y entrar desde otras pestañas con `control.html?yo=1#SALA`, `?yo=2#SALA`, etc.

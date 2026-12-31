@@ -1,0 +1,4874 @@
+[
+{
+"id": "historia-chile-0006",
+"tema": "Historia de Chile",
+"pregunta": "¿Quién fundó la ciudad de Santiago?",
+"alternativas": [
+"Diego de Almagro",
+"Pedro de Valdivia",
+"Francisco Pizarro",
+"Hernán Cortés",
+"Diego Maradona"
+],
+"correcta": 1,
+"dato": "La fundó al pie del cerro Huelén, que hoy conocemos como Santa Lucía."
+},
+{
+"id": "historia-chile-0007",
+"tema": "Historia de Chile",
+"pregunta": "¿Cuál es el baile nacional de Chile?",
+"alternativas": [
+"La cueca",
+"El vals",
+"La zamba",
+"La marinera",
+"El perreo"
+],
+"correcta": 0,
+"dato": "Fue declarada baile nacional en 1979, aunque se bailaba desde el siglo XIX."
+},
+{
+"id": "historia-chile-0009",
+"tema": "Historia de Chile",
+"pregunta": "¿Qué héroe naval murió en el Combate Naval de Iquique?",
+"alternativas": [
+"Arturo Prat",
+"Bernardo O'Higgins",
+"Manuel Rodríguez",
+"Ignacio Carrera Pinto",
+"Pato Yáñez"
+],
+"correcta": 0,
+"dato": "Murió al abordar el Huáscar el 21 de mayo de 1879. Su barco, la Esmeralda, se hundió ese mismo día."
+},
+{
+"id": "historia-chile-0011",
+"tema": "Historia de Chile",
+"pregunta": "¿Qué pueblo originario habita principalmente el sur de Chile?",
+"alternativas": [
+"Mapuche",
+"Aymara",
+"Rapa Nui",
+"Diaguita",
+"Los vikingos"
+],
+"correcta": 0,
+"dato": "Su nombre significa gente de la tierra: mapu es tierra y che es gente."
+},
+{
+"id": "historia-chile-0012",
+"tema": "Historia de Chile",
+"pregunta": "¿En qué ciudad funciona el Congreso Nacional de Chile?",
+"alternativas": [
+"Santiago",
+"Valparaíso",
+"Viña del Mar",
+"Concepción",
+"Ciudad Gótica"
+],
+"correcta": 1,
+"dato": "Se trasladó a Valparaíso en 1990, tras funcionar más de un siglo en Santiago."
+},
+{
+"id": "historia-chile-0013",
+"tema": "Historia de Chile",
+"pregunta": "¿Qué isla chilena es famosa por sus estatuas moái?",
+"alternativas": [
+"Isla de Pascua",
+"Chiloé",
+"Isla Robinson Crusoe",
+"Isla Mocha",
+"La Isla del Tesoro"
+],
+"correcta": 0,
+"dato": "Su nombre en rapanui es Rapa Nui, y está a más de 3.500 kilómetros del continente."
+},
+{
+"id": "historia-chile-0015",
+"tema": "Historia de Chile",
+"pregunta": "¿Quién fue apodado el Húsar de la Muerte?",
+"alternativas": [
+"Manuel Rodríguez",
+"José Miguel Carrera",
+"Bernardo O'Higgins",
+"Diego Portales",
+"Darth Vader"
+],
+"correcta": 0,
+"dato": "Se hizo famoso por burlar a los realistas disfrazándose, incluso de arriero y de fraile."
+},
+{
+"id": "historia-chile-0017",
+"tema": "Historia de Chile",
+"pregunta": "¿Qué escritora chilena ganó el Premio Nobel de Literatura en 1945?",
+"alternativas": [
+"Gabriela Mistral",
+"Marta Brunet",
+"María Luisa Bombal",
+"Isabel Allende",
+"Mafalda"
+],
+"correcta": 0,
+"dato": "Fue la primera persona latinoamericana en ganar el Nobel de Literatura."
+},
+{
+"id": "historia-chile-0018",
+"tema": "Historia de Chile",
+"pregunta": "¿Cómo se conoce el terremoto de 1960, el más fuerte jamás registrado?",
+"alternativas": [
+"Terremoto de Valdivia",
+"Terremoto de Chillán",
+"Terremoto de Valparaíso",
+"Terremoto del Maule",
+"Terremoto de la fonda"
+],
+"correcta": 0,
+"dato": "Alcanzó magnitud 9,5 y provocó un tsunami que llegó hasta Japón."
+},
+{
+"id": "historia-chile-0020",
+"tema": "Historia de Chile",
+"pregunta": "¿Qué nombre recibe el período de la historia de Chile entre 1810 y 1814?",
+"alternativas": [
+"Patria Vieja",
+"Patria Nueva",
+"La Reconquista",
+"La Colonia",
+"La Era de Acuario"
+],
+"correcta": 0,
+"dato": "Terminó con el desastre de Rancagua, que devolvió el control a la corona española."
+},
+{
+"id": "historia-chile-0023",
+"tema": "Historia de Chile",
+"pregunta": "¿Quién compuso la canción Gracias a la vida?",
+"alternativas": [
+"Violeta Parra",
+"Víctor Jara",
+"Margot Loyola",
+"Gabriela Mistral",
+"Shakira"
+],
+"correcta": 0,
+"dato": "La grabó en 1966, un año antes de morir. La versionaron Mercedes Sosa y Joan Baez, entre muchos otros."
+},
+{
+"id": "historia-chile-0024",
+"tema": "Historia de Chile",
+"pregunta": "¿Qué región es la más extensa de Chile?",
+"alternativas": [
+"Magallanes",
+"Antofagasta",
+"Aysén",
+"Atacama",
+"La Región Metropolitana de Marte"
+],
+"correcta": 0,
+"dato": "Magallanes y la Antártica Chilena supera los 132 mil kilómetros cuadrados sin contar el territorio antártico."
+},
+{
+"id": "historia-chile-0028",
+"tema": "Historia de Chile",
+"pregunta": "¿Qué presidente chileno acuñó la frase Gobernar es educar?",
+"alternativas": [
+"Pedro Aguirre Cerda",
+"Eduardo Frei Montalva",
+"Salvador Allende",
+"Arturo Alessandri Palma",
+"Homero Simpson"
+],
+"correcta": 0,
+"dato": "Fue el primer presidente del Frente Popular y bajo su gobierno nació la CORFO."
+},
+{
+"id": "historia-chile-0029",
+"tema": "Historia de Chile",
+"pregunta": "¿En qué año se aprobó la ley que dio a las mujeres chilenas el voto en elecciones presidenciales?",
+"alternativas": [
+"1925",
+"1934",
+"1949",
+"1970",
+"Cuando por fin se les ocurrió"
+],
+"correcta": 2,
+"dato": "La ley es de 1949 y estrenaron el voto presidencial en 1952. Desde 1934 ya podían votar en municipales."
+},
+{
+"id": "historia-chile-0030",
+"tema": "Historia de Chile",
+"pregunta": "¿Cómo se llamó el proceso de ocupación militar del territorio mapuche en el siglo XIX?",
+"alternativas": [
+"La Pacificación de la Araucanía",
+"La Guerra de Arauco",
+"La Reconquista",
+"La Conquista del Desierto",
+"Operación Triunfo"
+],
+"correcta": 0,
+"dato": "El nombre es del Estado chileno de la época. Terminó en 1883 con la refundación de Villarrica."
+},
+{
+"id": "historia-chile-0031",
+"tema": "Historia de Chile",
+"pregunta": "¿Qué presidente chileno nacionalizó el cobre en 1971?",
+"alternativas": [
+"Salvador Allende",
+"Eduardo Frei Montalva",
+"Jorge Alessandri",
+"Carlos Ibáñez del Campo",
+"Tío Rico McPato"
+],
+"correcta": 0,
+"dato": "El Congreso la aprobó por unanimidad, algo insólito para la época."
+},
+{
+"id": "historia-chile-0032",
+"tema": "Historia de Chile",
+"pregunta": "¿Qué lago amenazó con inundar Valdivia después del terremoto de 1960?",
+"alternativas": [
+"El Riñihue",
+"El Llanquihue",
+"El Ranco",
+"El Villarrica",
+"El Lago de los Cisnes"
+],
+"correcta": 0,
+"dato": "Un derrumbe tapó su desagüe. Trabajadores y máquinas abrieron un canal para vaciarlo de a poco: la hazaña se conoce como el Riñihuazo."
+},
+{
+"id": "historia-chile-0034",
+"tema": "Historia de Chile",
+"pregunta": "¿Qué presidente fue derrocado en la Guerra Civil de 1891?",
+"alternativas": [
+"José Manuel Balmaceda",
+"Domingo Santa María",
+"Jorge Montt",
+"Federico Errázuriz",
+"Napoleón Bonaparte"
+],
+"correcta": 0,
+"dato": "Se refugió en la embajada argentina y se quitó la vida al terminar su mandato."
+},
+{
+"id": "cine-0012",
+"tema": "Cine",
+"pregunta": "¿Qué película de animación cuenta la historia de un ogro verde y un burro?",
+"alternativas": [
+"Shrek",
+"Monsters Inc",
+"Madagascar",
+"Kung Fu Panda",
+"El increíble Hulk"
+],
+"correcta": 0,
+"dato": "Ganó el primer Oscar a Mejor Película Animada que se entregó, en 2002."
+},
+{
+"id": "cine-0021",
+"tema": "Cine",
+"pregunta": "¿Qué personaje repite el mismo día una y otra vez en El Día de la Marmota?",
+"alternativas": [
+"Phil Connors",
+"Truman Burbank",
+"Marty McFly",
+"Neo",
+"Chavo del 8"
+],
+"correcta": 0,
+"dato": "Bill Murray lo interpreta. La película nunca dice cuánto tiempo pasa atrapado en el mismo día."
+},
+{
+"id": "cine-0030",
+"tema": "Cine",
+"pregunta": "¿Qué actriz tiene el récord de más premios Oscar de actuación?",
+"alternativas": [
+"Katharine Hepburn",
+"Meryl Streep",
+"Bette Davis",
+"Ingrid Bergman",
+"Doña Florinda"
+],
+"correcta": 0,
+"dato": "Ganó cuatro y no fue a recibir ninguno. Meryl Streep tiene más nominaciones, pero tres estatuillas."
+},
+{
+"id": "ciencia-0006",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Cuál es el planeta más cercano al Sol?",
+"alternativas": [
+"Mercurio",
+"Venus",
+"Marte",
+"Júpiter",
+"Tatooine"
+],
+"correcta": 0,
+"dato": "Un año en Mercurio dura 88 días terrestres, pero un día suyo dura más que su año."
+},
+{
+"id": "ciencia-0008",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Cuántas patas tiene una araña?",
+"alternativas": [
+"Seis",
+"Ocho",
+"Diez",
+"Doce",
+"Las que le queden"
+],
+"correcta": 1,
+"dato": "Por eso no son insectos: los insectos tienen seis. Las arañas son arácnidos."
+},
+{
+"id": "ciencia-0009",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Cuál es el animal más grande del planeta?",
+"alternativas": [
+"La ballena azul",
+"El elefante africano",
+"El tiburón ballena",
+"La jirafa",
+"Godzilla"
+],
+"correcta": 0,
+"dato": "Su corazón pesa cerca de 180 kilos y su lengua puede pesar tanto como un elefante."
+},
+{
+"id": "ciencia-0010",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Qué gas necesitamos los seres humanos para respirar?",
+"alternativas": [
+"Oxígeno",
+"Nitrógeno",
+"Helio",
+"Metano",
+"Bencina"
+],
+"correcta": 0,
+"dato": "Al exhalar todavía soltamos cerca de un 16 por ciento de oxígeno: el cuerpo aprovecha sólo una parte."
+},
+{
+"id": "ciencia-0011",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Cuál es el hueso más largo del cuerpo humano?",
+"alternativas": [
+"El fémur",
+"El húmero",
+"La tibia",
+"La clavícula",
+"El codo"
+],
+"correcta": 0,
+"dato": "Mide alrededor de un cuarto de la estatura de la persona."
+},
+{
+"id": "ciencia-0013",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Qué produce la abeja?",
+"alternativas": [
+"Miel",
+"Seda",
+"Lana",
+"Aceite",
+"Mermelada"
+],
+"correcta": 0,
+"dato": "Una abeja produce apenas una doceava parte de una cucharadita de miel en toda su vida."
+},
+{
+"id": "ciencia-0015",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Qué metal es líquido a temperatura ambiente?",
+"alternativas": [
+"Mercurio",
+"Plomo",
+"Zinc",
+"Estaño",
+"Vibranium"
+],
+"correcta": 0,
+"dato": "Es el único metal líquido en condiciones normales, y por eso servía para los termómetros."
+},
+{
+"id": "ciencia-0016",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Qué científico formuló la teoría de la relatividad?",
+"alternativas": [
+"Albert Einstein",
+"Isaac Newton",
+"Niels Bohr",
+"Max Planck",
+"Max Steel"
+],
+"correcta": 0,
+"dato": "Publicó la relatividad especial en 1905, el mismo año en que sacó otros tres artículos que cambiaron la física."
+},
+{
+"id": "ciencia-0017",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Cuántos planetas tiene el sistema solar?",
+"alternativas": [
+"Siete",
+"Ocho",
+"Nueve",
+"Diez",
+"Los que queden después de la próxima reunión"
+],
+"correcta": 1,
+"dato": "Eran nueve hasta 2006, cuando Plutón fue reclasificado como planeta enano."
+},
+{
+"id": "ciencia-0018",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Qué fuerza mantiene a los planetas girando en torno al Sol?",
+"alternativas": [
+"La gravedad",
+"El magnetismo",
+"La inercia",
+"La fricción",
+"La costumbre"
+],
+"correcta": 0,
+"dato": "Newton la describió en 1687 y Einstein la reinterpretó como una curvatura del espacio-tiempo."
+},
+{
+"id": "ciencia-0020",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Qué vitamina produce el cuerpo al exponerse al sol?",
+"alternativas": [
+"La vitamina D",
+"La vitamina A",
+"La vitamina C",
+"La vitamina B12",
+"La vitamina Ñ"
+],
+"correcta": 0,
+"dato": "Sin ella el cuerpo no absorbe bien el calcio, por eso su falta debilita los huesos."
+},
+{
+"id": "ciencia-0021",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Qué dos elementos componen el agua?",
+"alternativas": [
+"Hidrógeno y oxígeno",
+"Oxígeno y nitrógeno",
+"Hidrógeno y carbono",
+"Carbono y oxígeno",
+"Agua y sal"
+],
+"correcta": 0,
+"dato": "Dos átomos de hidrógeno por cada uno de oxígeno. De ahí el H2O."
+},
+{
+"id": "ciencia-0023",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Qué científico formuló las leyes del movimiento y la gravitación universal?",
+"alternativas": [
+"Isaac Newton",
+"Galileo Galilei",
+"Johannes Kepler",
+"Nicolás Copérnico",
+"Nicolás Massú"
+],
+"correcta": 0,
+"dato": "La historia de la manzana la contó él mismo de viejo. Nunca dijo que le cayera en la cabeza."
+},
+{
+"id": "ciencia-0025",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Qué grupo sanguíneo es donante universal?",
+"alternativas": [
+"O negativo",
+"AB positivo",
+"A positivo",
+"B negativo",
+"Tipo cabernet"
+],
+"correcta": 0,
+"dato": "El AB positivo es lo contrario: receptor universal, puede recibir de cualquiera."
+},
+{
+"id": "ciencia-0026",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Cómo se llama la división celular que produce dos células idénticas?",
+"alternativas": [
+"Mitosis",
+"Meiosis",
+"Ósmosis",
+"Fotosíntesis",
+"Hipnosis"
+],
+"correcta": 0,
+"dato": "La meiosis es la otra: produce cuatro células con la mitad de los cromosomas, para la reproducción."
+},
+{
+"id": "ciencia-0027",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Qué animal marino tiene tres corazones?",
+"alternativas": [
+"El pulpo",
+"La medusa",
+"La ballena",
+"El tiburón",
+"El enamorado"
+],
+"correcta": 0,
+"dato": "Dos bombean sangre a las branquias y uno al resto del cuerpo. Además su sangre es azul."
+},
+{
+"id": "ciencia-0029",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Cuál es el elemento más abundante del universo?",
+"alternativas": [
+"El hidrógeno",
+"El helio",
+"El oxígeno",
+"El carbono",
+"El aburrimiento"
+],
+"correcta": 0,
+"dato": "Representa cerca del 75 por ciento de la materia común del universo."
+},
+{
+"id": "ciencia-0030",
+"tema": "Ciencia y naturaleza",
+"pregunta": "¿Qué instrumento usó Galileo para observar las lunas de Júpiter?",
+"alternativas": [
+"El telescopio",
+"El microscopio",
+"El sextante",
+"El barómetro",
+"El Google Maps"
+],
+"correcta": 0,
+"dato": "No lo inventó, pero lo mejoró tanto que pasó de tres a treinta aumentos."
+},
+{
+"id": "deportes-0007",
+"tema": "Deportes",
+"pregunta": "¿Cada cuántos años se celebran los Juegos Olímpicos de verano?",
+"alternativas": [
+"Dos",
+"Tres",
+"Cuatro",
+"Seis",
+"Cuando hay presupuesto"
+],
+"correcta": 2,
+"dato": "Los de invierno también son cada cuatro años, pero desde 1994 van alternados con los de verano."
+},
+{
+"id": "deportes-0053",
+"tema": "Deportes",
+"pregunta": "¿Qué país domina históricamente el tenis de mesa en los Juegos Olímpicos?",
+"alternativas": [
+"China",
+"Japón",
+"Corea del Sur",
+"Alemania",
+"San Marino"
+],
+"correcta": 0,
+"dato": "Ha ganado la enorme mayoría de los oros desde que el deporte entró al programa olímpico en 1988."
+},
+{
+"id": "deportes-0028",
+"tema": "Deportes",
+"pregunta": "¿Qué piloto brasileño murió en el Gran Premio de San Marino de 1994?",
+"alternativas": [
+"Ayrton Senna",
+"Nelson Piquet",
+"Emerson Fittipaldi",
+"Rubens Barrichello",
+"Nelson Mandela"
+],
+"correcta": 0,
+"dato": "Su muerte cambió para siempre las normas de seguridad de la Fórmula 1."
+},
+{
+"id": "deportes-0032",
+"tema": "Deportes",
+"pregunta": "¿Qué tenista tiene el récord de más títulos de Grand Slam en individuales masculinos?",
+"alternativas": [
+"Novak Djokovic",
+"Rafael Nadal",
+"Roger Federer",
+"Pete Sampras",
+"Nicolás Massú"
+],
+"correcta": 0,
+"dato": "Superó a Nadal y Federer, que durante años se turnaron la cima."
+},
+{
+"id": "deportes-0056",
+"tema": "Deportes",
+"pregunta": "¿En qué deporte se usan guantes y se compite arriba de un ring?",
+"alternativas": [
+"El boxeo",
+"El judo",
+"El karate",
+"La esgrima",
+"La discusión familiar"
+],
+"correcta": 0,
+"dato": "El ring es cuadrado, pero el nombre viene de cuando las peleas se hacían en un círculo de público."
+},
+{
+"id": "deportes-0058",
+"tema": "Deportes",
+"pregunta": "¿Cuántos hoyos tiene un campo de golf completo?",
+"alternativas": [
+"Nueve",
+"Doce",
+"Dieciocho",
+"Veinticuatro",
+"Los que uno aguante"
+],
+"correcta": 2,
+"dato": "La cifra se fijó en St Andrews en 1764, y el resto del mundo la copió."
+},
+{
+"id": "deportes-0059",
+"tema": "Deportes",
+"pregunta": "¿En qué país nació el judo?",
+"alternativas": [
+"Japón",
+"China",
+"Corea del Sur",
+"Brasil",
+"Chile, en el barrio"
+],
+"correcta": 0,
+"dato": "Lo creó Jigoro Kano en 1882 quitándole al jiu-jitsu las técnicas más peligrosas."
+},
+{
+"id": "deportes-0061",
+"tema": "Deportes",
+"pregunta": "¿Qué país ha organizado más veces los Juegos Olímpicos?",
+"alternativas": [
+"Estados Unidos",
+"Francia",
+"Reino Unido",
+"Grecia",
+"La Atlántida"
+],
+"correcta": 0,
+"dato": "Contando verano e invierno suma ocho ediciones, más que ningún otro país, y Los Ángeles 2028 será la novena."
+},
+{
+"id": "deportes-0063",
+"tema": "Deportes",
+"pregunta": "¿Cuántos jugadores por equipo hay en el agua en un partido de waterpolo?",
+"alternativas": [
+"Cinco",
+"Seis",
+"Siete",
+"Ocho",
+"Los que sepan nadar"
+],
+"correcta": 2,
+"dato": "Seis de campo y un arquero. No pueden tocar el fondo en ningún momento."
+},
+{
+"id": "geografia-0006",
+"tema": "Geografia mundial",
+"pregunta": "¿Cuál es el océano más grande del mundo?",
+"alternativas": [
+"El Pacífico",
+"El Atlántico",
+"El Índico",
+"El Ártico",
+"El Mapocho"
+],
+"correcta": 0,
+"dato": "Cubre un tercio de la superficie del planeta, más que toda la tierra firme junta."
+},
+{
+"id": "geografia-0007",
+"tema": "Geografia mundial",
+"pregunta": "¿Cuál es la capital de Francia?",
+"alternativas": [
+"París",
+"Lyon",
+"Marsella",
+"Burdeos",
+"Villa Alemana"
+],
+"correcta": 0,
+"dato": "La Torre Eiffel se construyó como algo temporal para la Exposición Universal de 1889."
+},
+{
+"id": "geografia-0010",
+"tema": "Geografia mundial",
+"pregunta": "¿Qué país tiene forma de bota?",
+"alternativas": [
+"Italia",
+"Grecia",
+"Portugal",
+"Croacia",
+"Chile, si lo doblas"
+],
+"correcta": 0,
+"dato": "Y Sicilia, la isla grande frente a la punta, parece la pelota que la bota está pateando."
+},
+{
+"id": "geografia-0011",
+"tema": "Geografia mundial",
+"pregunta": "¿Cuál es el país más poblado del mundo?",
+"alternativas": [
+"India",
+"China",
+"Estados Unidos",
+"Indonesia",
+"El Vaticano"
+],
+"correcta": 0,
+"dato": "India superó a China en 2023, después de que esta última liderara por siglos."
+},
+{
+"id": "geografia-0012",
+"tema": "Geografia mundial",
+"pregunta": "¿Qué idioma se habla en Brasil?",
+"alternativas": [
+"Portugués",
+"Español",
+"Francés",
+"Inglés",
+"Brasileño"
+],
+"correcta": 0,
+"dato": "Es el único país de Sudamérica que habla portugués, herencia del Tratado de Tordesillas de 1494."
+},
+{
+"id": "geografia-0013",
+"tema": "Geografia mundial",
+"pregunta": "¿Cuál es el continente más frío del planeta?",
+"alternativas": [
+"La Antártica",
+"Europa",
+"Asia",
+"América",
+"Punta Arenas"
+],
+"correcta": 0,
+"dato": "Ahí se midió la temperatura más baja de la historia: 89 grados bajo cero, en la base Vostok."
+},
+{
+"id": "geografia-0015",
+"tema": "Geografia mundial",
+"pregunta": "¿Qué cordillera recorre Sudamérica de norte a sur?",
+"alternativas": [
+"Los Andes",
+"Las Rocosas",
+"Los Alpes",
+"El Himalaya",
+"Los Nevados de Ñuñoa"
+],
+"correcta": 0,
+"dato": "Con más de 7.000 kilómetros, es la cadena montañosa continental más larga del planeta."
+},
+{
+"id": "geografia-0016",
+"tema": "Geografia mundial",
+"pregunta": "¿Cuál es la capital de Japón?",
+"alternativas": [
+"Tokio",
+"Kioto",
+"Osaka",
+"Nagoya",
+"Nintendo"
+],
+"correcta": 0,
+"dato": "Se llamaba Edo hasta 1868, cuando el emperador se mudó desde Kioto y le cambió el nombre."
+},
+{
+"id": "geografia-0017",
+"tema": "Geografia mundial",
+"pregunta": "¿Qué canal une el Atlántico con el Pacífico en Centroamérica?",
+"alternativas": [
+"El canal de Panamá",
+"El canal de Suez",
+"El canal de la Mancha",
+"El estrecho de Bering",
+"El canal 13"
+],
+"correcta": 0,
+"dato": "Se inauguró en 1914 y le ahorra a un barco unos 13 mil kilómetros de viaje."
+},
+{
+"id": "geografia-0022",
+"tema": "Geografia mundial",
+"pregunta": "¿En qué país está la ciudad de Marrakech?",
+"alternativas": [
+"Marruecos",
+"Argelia",
+"Túnez",
+"Egipto",
+"Marte"
+],
+"correcta": 0,
+"dato": "Su plaza Jemaa el-Fna cambia por completo de día a noche: de mercado a feria de comida y espectáculos."
+},
+{
+"id": "geografia-0023",
+"tema": "Geografia mundial",
+"pregunta": "¿Cuál es la capital de Canadá?",
+"alternativas": [
+"Ottawa",
+"Toronto",
+"Montreal",
+"Vancouver",
+"Canadá City"
+],
+"correcta": 0,
+"dato": "La eligió la reina Victoria en 1857 como punto medio entre el Canadá inglés y el francés."
+},
+{
+"id": "geografia-0024",
+"tema": "Geografia mundial",
+"pregunta": "¿Qué país tiene más husos horarios que ningún otro?",
+"alternativas": [
+"Francia",
+"Rusia",
+"Estados Unidos",
+"China",
+"Chile, por Isla de Pascua"
+],
+"correcta": 0,
+"dato": "Doce, contando sus territorios de ultramar repartidos por todo el mundo."
+},
+{
+"id": "geografia-0027",
+"tema": "Geografia mundial",
+"pregunta": "¿Qué país ocupa toda una isla-continente?",
+"alternativas": [
+"Australia",
+"Groenlandia",
+"Madagascar",
+"Islandia",
+"Chiloé"
+],
+"correcta": 0,
+"dato": "Es el sexto país más grande del mundo y el único que ocupa un continente entero."
+},
+{
+"id": "geografia-0029",
+"tema": "Geografia mundial",
+"pregunta": "¿Qué estrecho separa Asia de América del Norte?",
+"alternativas": [
+"El estrecho de Bering",
+"El estrecho de Gibraltar",
+"El estrecho de Magallanes",
+"El Bósforo",
+"El estrecho de Chacao"
+],
+"correcta": 0,
+"dato": "Mide unos 82 kilómetros. Por ahí habría entrado el poblamiento humano de América."
+},
+{
+"id": "geografia-0030",
+"tema": "Geografia mundial",
+"pregunta": "¿Cuál es la capital de Nueva Zelanda?",
+"alternativas": [
+"Wellington",
+"Auckland",
+"Christchurch",
+"Hamilton",
+"La Comarca"
+],
+"correcta": 0,
+"dato": "Auckland es mucho más grande, pero la capital se mudó a Wellington en 1865 por estar más al centro."
+},
+{
+"id": "geografia-0049",
+"tema": "Geografia mundial",
+"pregunta": "¿Qué isla es la más grande del mundo?",
+"alternativas": [
+"Groenlandia",
+"Nueva Guinea",
+"Borneo",
+"Madagascar",
+"Isla Negra"
+],
+"correcta": 0,
+"dato": "Australia es más grande, pero se considera continente, no isla."
+},
+{
+"id": "moda-0002",
+"tema": "Moda y vestimenta",
+"pregunta": "¿De qué país es originaria la marca Zara?",
+"alternativas": [
+"España",
+"Italia",
+"Francia",
+"Suecia",
+"Zimbabue"
+],
+"correcta": 0,
+"dato": "Nació en La Coruña en 1975 y es la marca principal del grupo Inditex."
+},
+{
+"id": "moda-0004",
+"tema": "Moda y vestimenta",
+"pregunta": "¿Qué diseñadora francesa creó el vestido negro corto y el perfume N°5?",
+"alternativas": [
+"Coco Chanel",
+"Elsa Schiaparelli",
+"Jeanne Lanvin",
+"Madeleine Vionnet",
+"Elsa de Frozen"
+],
+"correcta": 0,
+"dato": "El vestido negro corto salió en Vogue en 1926 y la revista lo llamó el Ford de la moda."
+},
+{
+"id": "moda-0006",
+"tema": "Moda y vestimenta",
+"pregunta": "¿Qué marca de lujo tiene dos C entrelazadas como logo?",
+"alternativas": [
+"Chanel",
+"Gucci",
+"Dior",
+"Fendi",
+"Cachantún"
+],
+"correcta": 0,
+"dato": "Se atribuye a las iniciales de Coco Chanel, aunque hay quien lo remonta a unos vitrales de Aubazine."
+},
+{
+"id": "moda-0007",
+"tema": "Moda y vestimenta",
+"pregunta": "¿Qué fibra natural se obtiene de la oveja?",
+"alternativas": [
+"La lana",
+"El algodón",
+"El lino",
+"La seda",
+"El vellocino de oro"
+],
+"correcta": 0,
+"dato": "Una oveja merina puede dar más de cinco kilos de lana en una sola esquila."
+},
+{
+"id": "moda-0009",
+"tema": "Moda y vestimenta",
+"pregunta": "¿En qué ciudad italiana se realiza una de las cuatro grandes semanas de la moda?",
+"alternativas": [
+"Milán",
+"Roma",
+"Florencia",
+"Venecia",
+"Curicó"
+],
+"correcta": 0,
+"dato": "Las cuatro grandes son Nueva York, Londres, Milán y París, siempre en ese orden."
+},
+{
+"id": "moda-0012",
+"tema": "Moda y vestimenta",
+"pregunta": "¿Qué traje de baño de dos piezas se lanzó en 1946 con el nombre de un atolón?",
+"alternativas": [
+"El bikini",
+"El tankini",
+"El trikini",
+"El monokini",
+"El chiloé"
+],
+"correcta": 0,
+"dato": "Louis Réard lo bautizó por el atolón donde Estados Unidos hacía pruebas nucleares. Esperaba un efecto igual de explosivo."
+},
+{
+"id": "moda-0015",
+"tema": "Moda y vestimenta",
+"pregunta": "¿Cómo se llama la manta corta y con diseño que usa el huaso chileno?",
+"alternativas": [
+"El chamanto",
+"El poncho patagónico",
+"La ruana",
+"El sarape",
+"La capa de Batman"
+],
+"correcta": 0,
+"dato": "Los de Doñihue son los más valorados: son reversibles, con un lado de día y otro de noche."
+},
+{
+"id": "moda-0016",
+"tema": "Moda y vestimenta",
+"pregunta": "¿Qué material sintético de 1935 reemplazó a la seda en las medias femeninas?",
+"alternativas": [
+"El nylon",
+"El poliéster",
+"El rayón",
+"La lycra",
+"El plumavit"
+],
+"correcta": 0,
+"dato": "Al salir a la venta en 1940 se vendieron cuatro millones de pares en cuatro días."
+},
+{
+"id": "moda-0017",
+"tema": "Moda y vestimenta",
+"pregunta": "¿Qué revista de moda fundada en 1892 es la más influyente del mundo?",
+"alternativas": [
+"Vogue",
+"Elle",
+"Harper's Bazaar",
+"Marie Claire",
+"Condorito"
+],
+"correcta": 0,
+"dato": "Nació como un semanario social neoyorquino. Condé Nast la compró en 1909 y la convirtió en revista de moda."
+},
+{
+"id": "moda-0018",
+"tema": "Moda y vestimenta",
+"pregunta": "¿Qué diseñador español fue llamado el maestro por Christian Dior?",
+"alternativas": [
+"Cristóbal Balenciaga",
+"Paco Rabanne",
+"Manolo Blahnik",
+"Adolfo Domínguez",
+"Manolo Escobar"
+],
+"correcta": 0,
+"dato": "Sabía cortar, armar y coser una prenda entera con sus propias manos, algo raro incluso entre los grandes modistos."
+},
+{
+"id": "moda-0023",
+"tema": "Moda y vestimenta",
+"pregunta": "¿Qué modelo británica encarnó el look andrógino de los años sesenta?",
+"alternativas": [
+"Twiggy",
+"Jean Shrimpton",
+"Penelope Tree",
+"Veruschka",
+"Jean Valjean"
+],
+"correcta": 0,
+"dato": "Se llamaba Lesley Hornby y el apodo venía de lo delgada que era: twig es ramita en inglés."
+},
+{
+"id": "moda-0024",
+"tema": "Moda y vestimenta",
+"pregunta": "¿Qué marca de zapatos tiene la suela roja como sello registrado?",
+"alternativas": [
+"Christian Louboutin",
+"Jimmy Choo",
+"Manolo Blahnik",
+"Sergio Rossi",
+"Cenicienta"
+],
+"correcta": 0,
+"dato": "La idea se le ocurrió al tomarle el esmalte rojo a una asistente y pintar la suela de un prototipo."
+},
+{
+"id": "moda-0026",
+"tema": "Moda y vestimenta",
+"pregunta": "¿Qué diseñador estadounidense usa un jinete de polo como emblema?",
+"alternativas": [
+"Ralph Lauren",
+"Tommy Hilfiger",
+"Calvin Klein",
+"Michael Kors",
+"Tommy Rey"
+],
+"correcta": 0,
+"dato": "Nació como Ralph Lifshitz y empezó vendiendo corbatas anchas en 1967."
+},
+{
+"id": "moda-0029",
+"tema": "Moda y vestimenta",
+"pregunta": "¿Qué diseñador francés impuso el traje pantalón femenino con Le Smoking en 1966?",
+"alternativas": [
+"Yves Saint Laurent",
+"Pierre Cardin",
+"André Courrèges",
+"Paco Rabanne",
+"André Agassi"
+],
+"correcta": 0,
+"dato": "Varios restaurantes de Nueva York negaban la entrada a mujeres con pantalón. Algunas se lo sacaban y entraban sólo con la chaqueta."
+},
+{
+"id": "moda-0030",
+"tema": "Moda y vestimenta",
+"pregunta": "¿Cómo se llama el traje formal masculino de día, con chaqueta de faldones y pantalón a rayas?",
+"alternativas": [
+"El chaqué",
+"El smoking",
+"El frac",
+"El blazer cruzado",
+"El buzo de gimnasia"
+],
+"correcta": 0,
+"dato": "Es el traje de las bodas de mañana. El smoking y el frac son de noche."
+},
+{
+"id": "historia-universal-0001",
+"tema": "Historia universal",
+"pregunta": "¿Quién fue el primer ser humano en pisar la Luna?",
+"alternativas": [
+"Neil Armstrong",
+"Buzz Aldrin",
+"Yuri Gagarin",
+"Michael Collins",
+"Buzz Lightyear"
+],
+"correcta": 0,
+"dato": "Fue el 20 de julio de 1969. Collins se quedó orbitando y nunca bajó."
+},
+{
+"id": "historia-universal-0004",
+"tema": "Historia universal",
+"pregunta": "¿En qué año llegó Cristóbal Colón a América?",
+"alternativas": [
+"1392",
+"1492",
+"1592",
+"1620",
+"Cuando se perdió buscando la India"
+],
+"correcta": 1,
+"dato": "Murió creyendo que había llegado a Asia. Nunca supo que había topado con otro continente."
+},
+{
+"id": "historia-universal-0005",
+"tema": "Historia universal",
+"pregunta": "¿Qué reina egipcia se alió con Julio César y Marco Antonio?",
+"alternativas": [
+"Cleopatra",
+"Nefertiti",
+"Hatshepsut",
+"Nitocris",
+"La reina Isabel"
+],
+"correcta": 0,
+"dato": "Vivió más cerca en el tiempo del alunizaje que de la construcción de la Gran Pirámide."
+},
+{
+"id": "historia-universal-0007",
+"tema": "Historia universal",
+"pregunta": "¿Quién lideró la Revolución Rusa de 1917?",
+"alternativas": [
+"Lenin",
+"Stalin",
+"Trotski",
+"Kerenski",
+"Sylvester Stallone"
+],
+"correcta": 0,
+"dato": "Volvió a Rusia desde Suiza en un tren sellado que le facilitó Alemania para desestabilizar al zar."
+},
+{
+"id": "historia-universal-0008",
+"tema": "Historia universal",
+"pregunta": "¿Qué civilización construyó Machu Picchu?",
+"alternativas": [
+"Los incas",
+"Los mayas",
+"Los aztecas",
+"Los olmecas",
+"Los Picapiedras"
+],
+"correcta": 0,
+"dato": "Levantaron muros de piedras enormes encajadas sin mortero, tan justas que no entra ni una hoja de cuchillo."
+},
+{
+"id": "historia-universal-0010",
+"tema": "Historia universal",
+"pregunta": "¿Quién fue derrotado en la batalla de Waterloo en 1815?",
+"alternativas": [
+"Napoleón",
+"El duque de Wellington",
+"Bismarck",
+"Luis XVI",
+"ABBA"
+],
+"correcta": 0,
+"dato": "Fue su última batalla. Lo desterraron a Santa Elena, en medio del Atlántico, donde murió seis años después."
+},
+{
+"id": "historia-universal-0011",
+"tema": "Historia universal",
+"pregunta": "¿Qué emperador romano legalizó el cristianismo?",
+"alternativas": [
+"Constantino",
+"Nerón",
+"Augusto",
+"Trajano",
+"Don Augusto, el del kiosco"
+],
+"correcta": 0,
+"dato": "Con el Edicto de Milán, en el año 313. Él mismo se bautizó recién en su lecho de muerte."
+},
+{
+"id": "historia-universal-0021",
+"tema": "Historia universal",
+"pregunta": "¿Qué faraón egipcio fue hallado casi intacto en su tumba en 1922?",
+"alternativas": [
+"Tutankamón",
+"Ramsés II",
+"Keops",
+"Akenatón",
+"Mumm-Ra"
+],
+"correcta": 0,
+"dato": "Murió a los 19 años y fue un faraón menor. Se hizo famoso sólo porque su tumba no fue saqueada."
+},
+{
+"id": "historia-universal-0022",
+"tema": "Historia universal",
+"pregunta": "¿Qué civilización antigua celebró los primeros Juegos Olímpicos?",
+"alternativas": [
+"Grecia",
+"Roma",
+"Egipto",
+"Persia",
+"Los mapuches"
+],
+"correcta": 0,
+"dato": "Se celebraban en Olimpia desde el año 776 antes de Cristo, cada cuatro años."
+},
+{
+"id": "historia-universal-0023",
+"tema": "Historia universal",
+"pregunta": "¿Qué barco se hundió en 1912 tras chocar con un iceberg?",
+"alternativas": [
+"El Titanic",
+"El Lusitania",
+"El Britannic",
+"El Bismarck",
+"El Arca de Noé"
+],
+"correcta": 0,
+"dato": "Llevaba botes salvavidas para apenas la mitad de las personas a bordo, y aun así cumplía la ley de la época."
+},
+{
+"id": "historia-universal-0026",
+"tema": "Historia universal",
+"pregunta": "¿Qué imperio dominaba el centro de México cuando llegaron los españoles?",
+"alternativas": [
+"El azteca",
+"El inca",
+"El maya",
+"El guaraní",
+"El romano"
+],
+"correcta": 0,
+"dato": "Su capital, Tenochtitlán, estaba construida sobre un lago y tenía más habitantes que cualquier ciudad española de la época."
+},
+{
+"id": "historia-universal-0027",
+"tema": "Historia universal",
+"pregunta": "¿Qué muralla construyeron los romanos en el norte de Britania?",
+"alternativas": [
+"El muro de Adriano",
+"El limes germánico",
+"La muralla servia",
+"La muralla aureliana",
+"La muralla de Facebook"
+],
+"correcta": 0,
+"dato": "Cruzaba la isla de mar a mar y todavía se puede caminar buena parte de su trazado."
+},
+{
+"id": "historia-universal-0031",
+"tema": "Historia universal",
+"pregunta": "¿Qué conferencia de 1945 repartió Europa en zonas de influencia?",
+"alternativas": [
+"La Conferencia de Yalta",
+"El Tratado de Versalles",
+"El Pacto de Varsovia",
+"El Plan Marshall",
+"El sorteo del Mundial"
+],
+"correcta": 0,
+"dato": "Se reunieron Roosevelt, Churchill y Stalin en Crimea, con la guerra aún sin terminar."
+},
+{
+"id": "historia-universal-0032",
+"tema": "Historia universal",
+"pregunta": "¿Qué navegante portugués comandó la primera expedición que dio la vuelta al mundo?",
+"alternativas": [
+"Fernando de Magallanes",
+"Vasco da Gama",
+"Bartolomé Díaz",
+"Américo Vespucio",
+"El GPS"
+],
+"correcta": 0,
+"dato": "Él murió en Filipinas a mitad del viaje. Quien completó la vuelta fue Juan Sebastián Elcano."
+},
+{
+"id": "historia-universal-0033",
+"tema": "Historia universal",
+"pregunta": "¿Qué emperador romano tocaba la lira mientras Roma ardía, según la leyenda?",
+"alternativas": [
+"Nerón",
+"Calígula",
+"Cómodo",
+"Tiberio",
+"El Chapulín Colorado"
+],
+"correcta": 0,
+"dato": "La historia es probablemente falsa: estaba fuera de Roma cuando empezó el incendio del año 64."
+},
+{
+"id": "historia-universal-0035",
+"tema": "Historia universal",
+"pregunta": "¿Qué reina inglesa gobernaba cuando fue derrotada la Armada Invencible?",
+"alternativas": [
+"Isabel I",
+"María Estuardo",
+"Victoria",
+"Ana",
+"La Reina Roja"
+],
+"correcta": 0,
+"dato": "La flota española fue destrozada más por las tormentas del mar del Norte que por los cañones ingleses."
+},
+{
+"id": "historia-universal-0036",
+"tema": "Historia universal",
+"pregunta": "¿Qué movimiento religioso inició Martín Lutero en 1517?",
+"alternativas": [
+"La Reforma protestante",
+"La Contrarreforma",
+"El Cisma de Oriente",
+"La Inquisición",
+"La reunión de consorcio"
+],
+"correcta": 0,
+"dato": "Sus 95 tesis se difundieron por toda Alemania en dos semanas gracias a la imprenta."
+},
+{
+"id": "historia-universal-0037",
+"tema": "Historia universal",
+"pregunta": "¿Qué ciudad romana quedó sepultada por la erupción del Vesubio en el año 79?",
+"alternativas": [
+"Pompeya",
+"Cartago",
+"Éfeso",
+"Siracusa",
+"Villa Alemana"
+],
+"correcta": 0,
+"dato": "La ceniza la conservó tan bien que se pueden leer los grafitis de las paredes."
+},
+{
+"id": "series-0001",
+"tema": "Series de TV",
+"pregunta": "¿En qué serie animada vive una familia amarilla en Springfield?",
+"alternativas": [
+"Los Simpson",
+"Padre de Familia",
+"South Park",
+"Futurama",
+"Los Picapiedras"
+],
+"correcta": 0,
+"dato": "Se estrenó en 1989 y es la serie de ficción en horario estelar más longeva de Estados Unidos."
+},
+{
+"id": "series-0002",
+"tema": "Series de TV",
+"pregunta": "¿Qué serie sigue a un profesor de química que empieza a fabricar drogas?",
+"alternativas": [
+"Breaking Bad",
+"The Wire",
+"Narcos",
+"Ozark",
+"El Chavo del 8"
+],
+"correcta": 0,
+"dato": "Bryan Cranston era conocido antes como el papá tonto de Malcolm el de en medio."
+},
+{
+"id": "series-0005",
+"tema": "Series de TV",
+"pregunta": "¿Qué serie de los noventa reunía a seis amigos en Nueva York?",
+"alternativas": [
+"Friends",
+"Seinfeld",
+"How I Met Your Mother",
+"Will & Grace",
+"Los Vengadores"
+],
+"correcta": 0,
+"dato": "Los seis actores negociaron juntos su sueldo y terminaron ganando un millón de dólares por episodio cada uno."
+},
+{
+"id": "series-0007",
+"tema": "Series de TV",
+"pregunta": "¿Qué serie sigue a la familia Crawley en una mansión inglesa?",
+"alternativas": [
+"Downton Abbey",
+"Bridgerton",
+"The Crown",
+"Peaky Blinders",
+"La Casa de Papel"
+],
+"correcta": 0,
+"dato": "Se filma en el castillo de Highclere, que sigue siendo la casa de una familia aristocrática de verdad."
+},
+{
+"id": "series-0008",
+"tema": "Series de TV",
+"pregunta": "¿Qué serie chilena de culto tiene marionetas y un noticiero infantil?",
+"alternativas": [
+"31 Minutos",
+"Cachureos",
+"Pin Pon",
+"Los Venegas",
+"El Informe Especial"
+],
+"correcta": 0,
+"dato": "Se estrenó en 2003 en TVN y sus canciones se volvieron himnos para dos generaciones."
+},
+{
+"id": "series-0010",
+"tema": "Series de TV",
+"pregunta": "¿Qué serie sigue a publicistas en la Nueva York de los años sesenta?",
+"alternativas": [
+"Mad Men",
+"The Americans",
+"Masters of Sex",
+"Halt and Catch Fire",
+"Mekano"
+],
+"correcta": 0,
+"dato": "El título viene de cómo se llamaban a sí mismos los publicistas de Madison Avenue."
+},
+{
+"id": "series-0021",
+"tema": "Series de TV",
+"pregunta": "¿Qué serie médica protagonizó Hugh Laurie como un doctor cojo y gruñón?",
+"alternativas": [
+"House",
+"Grey's Anatomy",
+"ER",
+"Scrubs",
+"El Doctor Chapatín"
+],
+"correcta": 0,
+"dato": "Laurie es británico y venía de la comedia. Grabó su prueba con acento estadounidense y el director creyó que era norteamericano."
+},
+{
+"id": "series-0025",
+"tema": "Series de TV",
+"pregunta": "¿Qué serie sigue la transformación del abogado tramposo Jimmy McGill?",
+"alternativas": [
+"Better Call Saul",
+"Suits",
+"The Good Wife",
+"Boston Legal",
+"Caso Cerrado"
+],
+"correcta": 0,
+"dato": "Es la precuela de Breaking Bad y muchos críticos la consideran mejor que la serie original."
+},
+{
+"id": "series-0026",
+"tema": "Series de TV",
+"pregunta": "¿Qué serie de Netflix transcurre en una prisión de mujeres en Nueva York?",
+"alternativas": [
+"Orange Is the New Black",
+"Wentworth",
+"Vis a vis",
+"Prison Break",
+"La cárcel de papel"
+],
+"correcta": 0,
+"dato": "Está basada en las memorias reales de Piper Kerman, que pasó trece meses presa."
+},
+{
+"id": "series-0032",
+"tema": "Series de TV",
+"pregunta": "¿Qué serie española de Netflix transcurre en un colegio de élite?",
+"alternativas": [
+"Élite",
+"La Casa de Papel",
+"Vis a vis",
+"Valeria",
+"El Liceo"
+],
+"correcta": 0,
+"dato": "Se estrenó en 2018 y varios de sus actores venían de La Casa de Papel."
+},
+{
+"id": "series-0035",
+"tema": "Series de TV",
+"pregunta": "¿Qué serie de Netflix retrata el ascenso del cartel de Medellín?",
+"alternativas": [
+"Narcos",
+"Ozark",
+"El Chapo",
+"Snowfall",
+"Plaza Sésamo"
+],
+"correcta": 0,
+"dato": "Mezcla escenas actuadas con material de archivo real de los noticieros de la época."
+},
+{
+"id": "series-0037",
+"tema": "Series de TV",
+"pregunta": "¿Qué serie de los noventa seguía a cuatro amigas en Nueva York?",
+"alternativas": [
+"Sex and the City",
+"Girls",
+"Ally McBeal",
+"Gilmore Girls",
+"Las Chicas Superpoderosas"
+],
+"correcta": 0,
+"dato": "Se basó en una columna de diario de Candace Bushnell, en quien se inspiró el personaje de Carrie."
+},
+{
+"id": "series-0038",
+"tema": "Series de TV",
+"pregunta": "¿Qué serie chilena de los ochenta retrató a una familia de clase media en TVN?",
+"alternativas": [
+"Los Venegas",
+"La Fiera",
+"Villa Nápoli",
+"Sucupira",
+"Los Pitufos"
+],
+"correcta": 0,
+"dato": "Estuvo al aire más de veinte años, lo que la convierte en una de las series chilenas más longevas."
+},
+{
+"id": "musica-int-0001",
+"tema": "Musica internacional",
+"pregunta": "¿De qué ciudad inglesa eran los Beatles?",
+"alternativas": [
+"Liverpool",
+"Londres",
+"Mánchester",
+"Dublín",
+"Melipilla"
+],
+"correcta": 0,
+"dato": "El aeropuerto de la ciudad se llama hoy John Lennon."
+},
+{
+"id": "musica-int-0003",
+"tema": "Musica internacional",
+"pregunta": "¿Qué instrumento tocaba Jimi Hendrix?",
+"alternativas": [
+"La guitarra",
+"El piano",
+"La batería",
+"El saxofón",
+"La cuchara"
+],
+"correcta": 0,
+"dato": "Era zurdo y tocaba guitarras para diestros dadas vuelta, con las cuerdas al revés."
+},
+{
+"id": "musica-int-0004",
+"tema": "Musica internacional",
+"pregunta": "¿Qué banda británica tiene a Mick Jagger como vocalista?",
+"alternativas": [
+"The Rolling Stones",
+"The Who",
+"Led Zeppelin",
+"The Kinks",
+"Los Prisioneros"
+],
+"correcta": 0,
+"dato": "Se formaron en 1962 y siguen girando más de sesenta años después."
+},
+{
+"id": "musica-int-0006",
+"tema": "Musica internacional",
+"pregunta": "¿Qué álbum de Pink Floyd tiene un prisma en la portada?",
+"alternativas": [
+"The Dark Side of the Moon",
+"The Wall",
+"Wish You Were Here",
+"Animals",
+"Grandes Éxitos de Cachureos"
+],
+"correcta": 0,
+"dato": "Estuvo más de setecientas semanas seguidas en la lista de Billboard."
+},
+{
+"id": "musica-int-0007",
+"tema": "Musica internacional",
+"pregunta": "¿Quién compuso la canción Imagine?",
+"alternativas": [
+"John Lennon",
+"Paul McCartney",
+"George Harrison",
+"Ringo Starr",
+"Pablo Neruda"
+],
+"correcta": 0,
+"dato": "Salió en 1971. En 2017 Yoko Ono fue reconocida oficialmente como coautora."
+},
+{
+"id": "musica-int-0008",
+"tema": "Musica internacional",
+"pregunta": "¿Qué género musical jamaicano tuvo a Bob Marley como su figura mayor?",
+"alternativas": [
+"El reggae",
+"El calipso",
+"El dancehall",
+"El soca",
+"La cumbia"
+],
+"correcta": 0,
+"dato": "Exodus, de 1977, fue elegido por la revista Time como el mejor álbum del siglo XX."
+},
+{
+"id": "musica-int-0009",
+"tema": "Musica internacional",
+"pregunta": "¿Qué compositor alemán escribió su Novena Sinfonía estando sordo?",
+"alternativas": [
+"Beethoven",
+"Mozart",
+"Bach",
+"Brahms",
+"Bachelet"
+],
+"correcta": 0,
+"dato": "En el estreno tuvieron que darlo vuelta para que viera al público aplaudiendo, porque no lo escuchaba."
+},
+{
+"id": "musica-int-0011",
+"tema": "Musica internacional",
+"pregunta": "¿Qué festival de 1969 reunió a medio millón de personas en Nueva York?",
+"alternativas": [
+"Woodstock",
+"Monterey",
+"Altamont",
+"Isle of Wight",
+"Viña del Mar"
+],
+"correcta": 0,
+"dato": "Los organizadores no alcanzaron a controlar la entrada y terminó siendo un concierto gratis."
+},
+{
+"id": "musica-int-0012",
+"tema": "Musica internacional",
+"pregunta": "¿Qué banda de Seattle lideró Kurt Cobain?",
+"alternativas": [
+"Nirvana",
+"Pearl Jam",
+"Soundgarden",
+"Alice in Chains",
+"Los Jaivas"
+],
+"correcta": 0,
+"dato": "Nevermind destronó a Michael Jackson del número uno en 1992 y marcó el fin de los años ochenta."
+},
+{
+"id": "musica-int-0021",
+"tema": "Musica internacional",
+"pregunta": "¿Qué instrumento tiene 88 teclas?",
+"alternativas": [
+"El piano",
+"El órgano",
+"El acordeón",
+"El clavecín",
+"La calculadora"
+],
+"correcta": 0,
+"dato": "Cincuenta y dos blancas y treinta y seis negras. El estándar se fijó a fines del siglo XIX."
+},
+{
+"id": "musica-int-0022",
+"tema": "Musica internacional",
+"pregunta": "¿Qué cantante estadounidense es conocido como el Rey del Rock?",
+"alternativas": [
+"Elvis Presley",
+"Chuck Berry",
+"Little Richard",
+"Buddy Holly",
+"El Rey de la Fonda"
+],
+"correcta": 0,
+"dato": "Su primera grabación la pagó él mismo: cuatro dólares por un disco de regalo para su madre."
+},
+{
+"id": "musica-int-0023",
+"tema": "Musica internacional",
+"pregunta": "¿Cuántas cuerdas tiene una guitarra clásica?",
+"alternativas": [
+"Cuatro",
+"Cinco",
+"Seis",
+"Doce",
+"Las que no se hayan cortado"
+],
+"correcta": 2,
+"dato": "Las tres graves son de metal entorchado y las tres agudas de nailon, desde que se dejó de usar tripa."
+},
+{
+"id": "musica-int-0025",
+"tema": "Musica internacional",
+"pregunta": "¿A qué familia de instrumentos pertenecen el violín y el cello?",
+"alternativas": [
+"Las cuerdas",
+"Los vientos",
+"La percusión",
+"Los metales",
+"Los ruidosos"
+],
+"correcta": 0,
+"dato": "Un cuarteto de cuerdas son dos violines, una viola y un cello. Nada más."
+},
+{
+"id": "musica-int-0026",
+"tema": "Musica internacional",
+"pregunta": "¿Qué cantante británica interpreta Rolling in the Deep?",
+"alternativas": [
+"Adele",
+"Amy Winehouse",
+"Duffy",
+"Sia",
+"Cecilia Bolocco"
+],
+"correcta": 0,
+"dato": "Titula sus discos con la edad que tenía al grabarlos: 19, 21, 25 y 30."
+},
+{
+"id": "musica-int-0027",
+"tema": "Musica internacional",
+"pregunta": "¿Qué banda británica grabó Stairway to Heaven?",
+"alternativas": [
+"Led Zeppelin",
+"Deep Purple",
+"Black Sabbath",
+"The Who",
+"Chancho en Piedra"
+],
+"correcta": 0,
+"dato": "Nunca la lanzaron como single y aun así es de las canciones más radiadas de la historia."
+},
+{
+"id": "musica-int-0028",
+"tema": "Musica internacional",
+"pregunta": "¿Qué músico estadounidense ganó el Premio Nobel de Literatura en 2016?",
+"alternativas": [
+"Bob Dylan",
+"Bruce Springsteen",
+"Leonard Cohen",
+"Neil Young",
+"Bruce Lee"
+],
+"correcta": 0,
+"dato": "Se demoró dos semanas en responderle a la Academia y no fue a la ceremonia."
+},
+{
+"id": "musica-int-0029",
+"tema": "Musica internacional",
+"pregunta": "¿Qué banda británica de los sesenta cantó My Generation?",
+"alternativas": [
+"The Who",
+"The Kinks",
+"The Animals",
+"The Yardbirds",
+"Los Viking's 5"
+],
+"correcta": 0,
+"dato": "Fueron de los primeros en destrozar los instrumentos en escena, al principio por accidente."
+},
+{
+"id": "musica-int-0031",
+"tema": "Musica internacional",
+"pregunta": "¿En qué ciudad estadounidense nació el jazz a comienzos del siglo XX?",
+"alternativas": [
+"Nueva Orleans",
+"Chicago",
+"Nueva York",
+"Memphis",
+"Chillán Viejo"
+],
+"correcta": 0,
+"dato": "Nació del cruce entre las bandas de metales de los funerales, el blues y la música criolla del puerto."
+},
+{
+"id": "musica-int-0032",
+"tema": "Musica internacional",
+"pregunta": "¿Qué banda australiana canta Highway to Hell?",
+"alternativas": [
+"AC/DC",
+"INXS",
+"Midnight Oil",
+"Men at Work",
+"Los Wiggles"
+],
+"correcta": 0,
+"dato": "El nombre lo sacaron de la etiqueta de una máquina de coser: corriente alterna y continua."
+},
+{
+"id": "musica-int-0033",
+"tema": "Musica internacional",
+"pregunta": "¿Qué compositor italiano escribió las óperas La Traviata y Aida?",
+"alternativas": [
+"Giuseppe Verdi",
+"Giacomo Puccini",
+"Gioachino Rossini",
+"Gaetano Donizetti",
+"Mario Bros"
+],
+"correcta": 0,
+"dato": "Su apellido se volvió grito político: Viva V.E.R.D.I. significaba Viva Vittorio Emanuele Re D'Italia."
+},
+{
+"id": "musica-int-0034",
+"tema": "Musica internacional",
+"pregunta": "¿Qué banda británica grabó el álbum OK Computer?",
+"alternativas": [
+"Radiohead",
+"Blur",
+"Oasis",
+"Coldplay",
+"OK Google"
+],
+"correcta": 0,
+"dato": "Salió en 1997 y anticipó la ansiedad tecnológica una década antes de los teléfonos inteligentes."
+},
+{
+"id": "musica-int-0035",
+"tema": "Musica internacional",
+"pregunta": "¿Qué guitarrista estadounidense es llamado el Rey del Blues?",
+"alternativas": [
+"B. B. King",
+"Muddy Waters",
+"Howlin' Wolf",
+"John Lee Hooker",
+"El Rey del Mambo"
+],
+"correcta": 0,
+"dato": "A todas sus guitarras les puso Lucille, por una pelea entre dos hombres por una mujer de ese nombre."
+},
+{
+"id": "musica-int-0037",
+"tema": "Musica internacional",
+"pregunta": "¿Qué compositor ruso escribió Pedro y el lobo?",
+"alternativas": [
+"Serguéi Prokófiev",
+"Piotr Chaikovski",
+"Ígor Stravinski",
+"Dmitri Shostakóvich",
+"Pedro, el del lobo"
+],
+"correcta": 0,
+"dato": "La escribió en cuatro días para enseñarles a los niños a reconocer los instrumentos de la orquesta."
+},
+{
+"id": "musica-int-0038",
+"tema": "Musica internacional",
+"pregunta": "¿Qué instrumento electrónico popularizó Robert Moog en los años sesenta?",
+"alternativas": [
+"El sintetizador",
+"El theremin",
+"La caja de ritmos",
+"El sampler",
+"El karaoke"
+],
+"correcta": 0,
+"dato": "El disco Switched-On Bach, de 1968, lo sacó del laboratorio y lo puso en las listas de éxitos."
+},
+{
+"id": "musica-esp-0001",
+"tema": "Musica en espanol",
+"pregunta": "¿De qué país es la cantante Shakira?",
+"alternativas": [
+"Colombia",
+"México",
+"Venezuela",
+"Argentina",
+"Narnia"
+],
+"correcta": 0,
+"dato": "Nació en Barranquilla y su nombre significa agradecida en árabe."
+},
+{
+"id": "musica-esp-0002",
+"tema": "Musica en espanol",
+"pregunta": "¿Qué dúo español popularizó la canción Macarena?",
+"alternativas": [
+"Los del Río",
+"Mecano",
+"Hombres G",
+"Locomía",
+"Los Locos Addams"
+],
+"correcta": 0,
+"dato": "La grabaron en 1993 y recién en 1996 se convirtió en el fenómeno mundial que fue."
+},
+{
+"id": "musica-esp-0006",
+"tema": "Musica en espanol",
+"pregunta": "¿Quién es conocida como la Reina de la Salsa?",
+"alternativas": [
+"Celia Cruz",
+"La India",
+"Olga Tañón",
+"Gloria Estefan",
+"La reina del mercado"
+],
+"correcta": 0,
+"dato": "Su grito de azúcar nació de una anécdota con un mesero cubano en Miami."
+},
+{
+"id": "musica-esp-0007",
+"tema": "Musica en espanol",
+"pregunta": "¿Qué cantante argentino es conocido como el Zorzal Criollo?",
+"alternativas": [
+"Carlos Gardel",
+"Aníbal Troilo",
+"Roberto Goyeneche",
+"Julio Sosa",
+"El Chavo"
+],
+"correcta": 0,
+"dato": "Murió en un accidente aéreo en Medellín en 1935, en la cima de su fama."
+},
+{
+"id": "musica-esp-0008",
+"tema": "Musica en espanol",
+"pregunta": "¿Qué banda argentina lideró Gustavo Cerati?",
+"alternativas": [
+"Soda Stereo",
+"Los Fabulosos Cadillacs",
+"Sumo",
+"Virus",
+"Los Fabulosos Calamares"
+],
+"correcta": 0,
+"dato": "Su despedida de 1997 terminó con la frase gracias totales, que quedó como marca registrada."
+},
+{
+"id": "musica-esp-0010",
+"tema": "Musica en espanol",
+"pregunta": "¿Qué banda chilena lideró Álvaro Henríquez?",
+"alternativas": [
+"Los Tres",
+"Los Bunkers",
+"Chancho en Piedra",
+"Lucybell",
+"Chancho en Pebre"
+],
+"correcta": 0,
+"dato": "Su Unplugged de MTV en 1995 mezcló rock con cuecas y tonadas, y abrió una puerta que nadie esperaba."
+},
+{
+"id": "musica-esp-0012",
+"tema": "Musica en espanol",
+"pregunta": "¿Qué banda española de rock cantó Entre dos tierras?",
+"alternativas": [
+"Héroes del Silencio",
+"Extremoduro",
+"Marea",
+"Barricada",
+"Marea Roja"
+],
+"correcta": 0,
+"dato": "Eran de Zaragoza y llenaban estadios en Alemania y México antes que en su propio país."
+},
+{
+"id": "musica-esp-0022",
+"tema": "Musica en espanol",
+"pregunta": "¿Qué banda española canta La Flaca?",
+"alternativas": [
+"Jarabe de Palo",
+"Estopa",
+"El Canto del Loco",
+"Amaral",
+"El Canto del Gallo"
+],
+"correcta": 0,
+"dato": "Pau Donés la escribió tras un viaje a Cuba. Fue su primer disco y vendió más de un millón de copias."
+},
+{
+"id": "musica-esp-0023",
+"tema": "Musica en espanol",
+"pregunta": "¿Qué cantante es conocido como El Sol de México?",
+"alternativas": [
+"Luis Miguel",
+"Juan Gabriel",
+"José José",
+"Alejandro Fernández",
+"El Sol de Ñuñoa"
+],
+"correcta": 0,
+"dato": "Nació en Puerto Rico y creció en México. Grabó su primer disco a los once años."
+},
+{
+"id": "musica-esp-0026",
+"tema": "Musica en espanol",
+"pregunta": "¿Qué conjunto mexicano toca con trajes de charro, violines y trompetas?",
+"alternativas": [
+"El mariachi",
+"La banda sinaloense",
+"El trío romántico",
+"La tambora",
+"Los Huasos Quincheros"
+],
+"correcta": 0,
+"dato": "La UNESCO lo declaró Patrimonio Cultural Inmaterial de la Humanidad en 2011."
+},
+{
+"id": "musica-esp-0027",
+"tema": "Musica en espanol",
+"pregunta": "¿Qué cantautor argentino escribió Solo le pido a Dios?",
+"alternativas": [
+"León Gieco",
+"Charly García",
+"Fito Páez",
+"Luis Alberto Spinetta",
+"Charly Chaplin"
+],
+"correcta": 0,
+"dato": "La escribió en 1978, en plena dictadura, y se volvió himno en toda América Latina."
+},
+{
+"id": "musica-esp-0032",
+"tema": "Musica en espanol",
+"pregunta": "¿Qué cantante lideró Miami Sound Machine?",
+"alternativas": [
+"Gloria Estefan",
+"Celia Cruz",
+"Albita",
+"La India",
+"La India María"
+],
+"correcta": 0,
+"dato": "Conga, de 1985, fue el primer tema en entrar a la vez en cuatro listas distintas de Billboard."
+},
+{
+"id": "musica-esp-0034",
+"tema": "Musica en espanol",
+"pregunta": "¿Qué banda penquista canta Llueve sobre la ciudad?",
+"alternativas": [
+"Los Bunkers",
+"Los Tres",
+"Lucybell",
+"Chancho en Piedra",
+"Los Tres Chanchitos"
+],
+"correcta": 0,
+"dato": "Son de Concepción, y el título le hace justicia: ahí llueve más de mil milímetros al año."
+},
+{
+"id": "musica-esp-0036",
+"tema": "Musica en espanol",
+"pregunta": "¿Qué banda española de los ochenta cantó Enamorado de la moda juvenil?",
+"alternativas": [
+"Radio Futura",
+"Nacha Pop",
+"Alaska y Dinarama",
+"Los Secretos",
+"Nacha Popcorn"
+],
+"correcta": 0,
+"dato": "Fue uno de los himnos de la Movida madrileña, la explosión cultural del Madrid post-Franco."
+},
+{
+"id": "musica-esp-0038",
+"tema": "Musica en espanol",
+"pregunta": "¿Qué banda argentina fundó Luis Alberto Spinetta a fines de los sesenta?",
+"alternativas": [
+"Almendra",
+"Sui Generis",
+"Los Gatos",
+"Vox Dei",
+"Los Gatos con Botas"
+],
+"correcta": 0,
+"dato": "Tenía 19 años cuando grabó Muchacha ojos de papel, que sigue apareciendo en todas las listas de mejores canciones del rock argentino."
+},
+{
+"id": "futbol-0001",
+"tema": "Futbol",
+"pregunta": "¿Qué país ganó la Copa Mundial de Qatar 2022?",
+"alternativas": [
+"Argentina",
+"Francia",
+"Brasil",
+"Croacia",
+"Chile, en los penales"
+],
+"correcta": 0,
+"dato": "Ganó por penales tras un 3 a 3 considerado por muchos la mejor final de la historia."
+},
+{
+"id": "futbol-0002",
+"tema": "Futbol",
+"pregunta": "¿Qué jugador es el único que puede tomar la pelota con las manos dentro del área?",
+"alternativas": [
+"El arquero",
+"El defensa central",
+"El capitán",
+"El lateral",
+"El que llegó primero"
+],
+"correcta": 0,
+"dato": "Recién en 1912 se prohibió que usara las manos fuera de su área."
+},
+{
+"id": "futbol-0004",
+"tema": "Futbol",
+"pregunta": "¿De qué color es la camiseta tradicional de la selección chilena?",
+"alternativas": [
+"Roja",
+"Azul",
+"Blanca",
+"Verde",
+"A cuadros"
+],
+"correcta": 0,
+"dato": "Roja, con pantalón azul y medias blancas: los tres colores de la bandera."
+},
+{
+"id": "deportes-0006",
+"tema": "Futbol",
+"pregunta": "¿Cuántos jugadores tiene un equipo de fútbol en cancha?",
+"alternativas": [
+"Nueve",
+"Diez",
+"Once",
+"Doce",
+"Los que lleguen"
+],
+"correcta": 2,
+"dato": "Once por lado, incluyendo al arquero. La regla se fijó en 1897."
+},
+{
+"id": "deportes-0009",
+"tema": "Futbol",
+"pregunta": "¿Cuál es el club de fútbol chileno conocido como el Cacique?",
+"alternativas": [
+"Colo-Colo",
+"Universidad de Chile",
+"Universidad Católica",
+"Cobreloa",
+"Los Vengadores"
+],
+"correcta": 0,
+"dato": "Lleva el nombre del toqui mapuche y se fundó en 1925 tras una escisión de Magallanes."
+},
+{
+"id": "deportes-0014",
+"tema": "Futbol",
+"pregunta": "¿Qué color de tarjeta significa expulsión en el fútbol?",
+"alternativas": [
+"Roja",
+"Amarilla",
+"Verde",
+"Azul",
+"Fucsia"
+],
+"correcta": 0,
+"dato": "Las tarjetas se estrenaron en el Mundial de México 1970. Antes el árbitro sólo lo decía de palabra."
+},
+{
+"id": "futbol-0006",
+"tema": "Futbol",
+"pregunta": "¿Qué torneo enfrenta a los mejores clubes de Europa?",
+"alternativas": [
+"La Champions League",
+"La Europa League",
+"La Supercopa",
+"La Conference League",
+"La Copa Chile"
+],
+"correcta": 0,
+"dato": "Se llamaba Copa de Campeones de Europa hasta 1992, cuando cambió de nombre y de formato."
+},
+{
+"id": "futbol-0007",
+"tema": "Futbol",
+"pregunta": "¿Qué club inglés juega de local en Old Trafford?",
+"alternativas": [
+"Manchester United",
+"Liverpool",
+"Arsenal",
+"Chelsea",
+"Liverpool de Lo Espejo"
+],
+"correcta": 0,
+"dato": "Le dicen el Teatro de los Sueños, apodo que le puso Bobby Charlton."
+},
+{
+"id": "deportes-0019",
+"tema": "Futbol",
+"pregunta": "¿Cómo se llama el estadio donde juega de local la selección chilena?",
+"alternativas": [
+"El Estadio Nacional",
+"El Monumental",
+"El Estadio Español",
+"Santa Laura",
+"El Maracaná"
+],
+"correcta": 0,
+"dato": "Se inauguró en 1938 y ahí se jugó la final del Mundial de 1962."
+},
+{
+"id": "deportes-0020",
+"tema": "Futbol",
+"pregunta": "¿En qué año organizó Chile la Copa Mundial de Fútbol?",
+"alternativas": [
+"1950",
+"1962",
+"1974",
+"1982",
+"El año del cometa"
+],
+"correcta": 1,
+"dato": "Chile salió tercero, su mejor actuación histórica. Carlos Dittborn pidió la sede diciendo: porque no tenemos nada, queremos hacerlo todo."
+},
+{
+"id": "deportes-0022",
+"tema": "Futbol",
+"pregunta": "¿Cuánto dura un partido de fútbol sin contar los descuentos?",
+"alternativas": [
+"Ochenta minutos",
+"Noventa minutos",
+"Cien minutos",
+"Ciento veinte minutos",
+"Lo que aguante el árbitro"
+],
+"correcta": 1,
+"dato": "Dos tiempos de 45. El primer partido de noventa minutos del que hay registro fue entre Londres y Sheffield, en 1866."
+},
+{
+"id": "futbol-0021",
+"tema": "Futbol",
+"pregunta": "¿Cómo se llama el gol que un jugador marca en su propia portería?",
+"alternativas": [
+"Autogol",
+"Gol olímpico",
+"Gol de oro",
+"Gol fantasma",
+"Un gol de buena persona"
+],
+"correcta": 0,
+"dato": "El gol olímpico es otra cosa: el que entra directo desde un tiro de esquina."
+},
+{
+"id": "futbol-0009",
+"tema": "Futbol",
+"pregunta": "¿Qué club chileno juega de local en el Estadio Monumental?",
+"alternativas": [
+"Colo-Colo",
+"Universidad de Chile",
+"Universidad Católica",
+"Audax Italiano",
+"La selección de mi barrio"
+],
+"correcta": 0,
+"dato": "La primera piedra se puso en 1956, pero la inauguración oficial llegó recién en 1989."
+},
+{
+"id": "futbol-0011",
+"tema": "Futbol",
+"pregunta": "¿En qué estadio de Río de Janeiro juega tradicionalmente la selección brasileña?",
+"alternativas": [
+"El Maracaná",
+"El Morumbí",
+"El Mineirão",
+"El Beira-Rio",
+"El Morro de Arica"
+],
+"correcta": 0,
+"dato": "En la final de 1950 entraron cerca de 200 mil personas, el mayor público de la historia de los Mundiales."
+},
+{
+"id": "deportes-0024",
+"tema": "Futbol",
+"pregunta": "¿Qué club chileno ganó la Copa Libertadores en 1991?",
+"alternativas": [
+"Colo-Colo",
+"Universidad de Chile",
+"Universidad Católica",
+"Cobreloa",
+"Deportes Melipilla"
+],
+"correcta": 0,
+"dato": "Lo dirigía Mirko Jozic y ganó la final contra Olimpia de Paraguay."
+},
+{
+"id": "deportes-0030",
+"tema": "Futbol",
+"pregunta": "¿Qué futbolista chileno es el máximo goleador histórico de la selección?",
+"alternativas": [
+"Alexis Sánchez",
+"Iván Zamorano",
+"Marcelo Salas",
+"Eduardo Vargas",
+"Condorito"
+],
+"correcta": 0,
+"dato": "Le quitó el récord a Marcelo Salas, que lo tenía con 37 goles."
+},
+{
+"id": "deportes-0031",
+"tema": "Futbol",
+"pregunta": "¿Qué selección ganó el Mundial de Sudáfrica 2010?",
+"alternativas": [
+"España",
+"Holanda",
+"Alemania",
+"Uruguay",
+"El pulpo Paul"
+],
+"correcta": 0,
+"dato": "Fue su primer título mundial y lo ganó con el gol de Iniesta en el alargue."
+},
+{
+"id": "futbol-0022",
+"tema": "Futbol",
+"pregunta": "¿Qué selección ganó la Eurocopa de 2016?",
+"alternativas": [
+"Portugal",
+"Francia",
+"Alemania",
+"España",
+"El Vaticano"
+],
+"correcta": 0,
+"dato": "Cristiano Ronaldo salió lesionado a los 25 minutos de la final y dirigió al equipo desde la banca."
+},
+{
+"id": "cuerpo-0002",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Cuántos dientes tiene un adulto con la dentadura completa?",
+"alternativas": [
+"24",
+"28",
+"32",
+"36",
+"Los que no se hayan caído"
+],
+"correcta": 2,
+"dato": "Incluye las cuatro muelas del juicio, que muchas personas nunca desarrollan."
+},
+{
+"id": "cuerpo-0003",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Qué órgano usamos para pensar?",
+"alternativas": [
+"El cerebro",
+"El corazón",
+"El estómago",
+"Los pulmones",
+"El grupo de WhatsApp"
+],
+"correcta": 0,
+"dato": "Pesa cerca del dos por ciento del cuerpo pero consume el veinte por ciento de la energía."
+},
+{
+"id": "cuerpo-0005",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Qué órgano produce la bilis?",
+"alternativas": [
+"El hígado",
+"La vesícula",
+"El páncreas",
+"El bazo",
+"El vecino"
+],
+"correcta": 0,
+"dato": "La vesícula sólo la almacena. El hígado es el que la fabrica, entre medio litro y un litro al día."
+},
+{
+"id": "cuerpo-0006",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Cuántas cámaras tiene el corazón humano?",
+"alternativas": [
+"Dos",
+"Tres",
+"Cuatro",
+"Cinco",
+"Las que le queden libres"
+],
+"correcta": 2,
+"dato": "Dos aurículas arriba y dos ventrículos abajo. Los peces tienen sólo dos cámaras."
+},
+{
+"id": "cuerpo-0008",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Qué parte del ojo controla cuánta luz entra?",
+"alternativas": [
+"El iris",
+"La córnea",
+"La retina",
+"El cristalino",
+"La ceja"
+],
+"correcta": 0,
+"dato": "El patrón del iris es único en cada persona, incluso entre gemelos idénticos."
+},
+{
+"id": "cuerpo-0010",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Qué neurotransmisor se asocia con la sensación de recompensa?",
+"alternativas": [
+"La dopamina",
+"La adrenalina",
+"La insulina",
+"La melatonina",
+"La bencina"
+],
+"correcta": 0,
+"dato": "También es clave para el movimiento: su falta en ciertas neuronas provoca el Parkinson."
+},
+{
+"id": "cuerpo-0012",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Qué tipo de célula sanguínea combate las infecciones?",
+"alternativas": [
+"Los glóbulos blancos",
+"Los glóbulos rojos",
+"Las plaquetas",
+"El plasma",
+"Los glóbulos valientes"
+],
+"correcta": 0,
+"dato": "Por cada glóbulo blanco hay cientos de glóbulos rojos, pero ante una infección se multiplican rápido."
+},
+{
+"id": "cuerpo-0021",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Cuántos pulmones tiene el ser humano?",
+"alternativas": [
+"Uno",
+"Dos",
+"Tres",
+"Cuatro",
+"Uno de repuesto"
+],
+"correcta": 1,
+"dato": "No son iguales: el izquierdo es más chico porque tiene que dejarle espacio al corazón."
+},
+{
+"id": "cuerpo-0023",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Qué estructura del ojo produce las lágrimas?",
+"alternativas": [
+"Las glándulas lagrimales",
+"Los párpados",
+"El iris",
+"La retina",
+"Las penas"
+],
+"correcta": 0,
+"dato": "Cada parpadeo reparte una capa fina de lágrima que mantiene la córnea húmeda y limpia."
+},
+{
+"id": "cuerpo-0024",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Qué sentido está asociado principalmente a la lengua?",
+"alternativas": [
+"El gusto",
+"El olfato",
+"El tacto",
+"El oído",
+"El sentido común"
+],
+"correcta": 0,
+"dato": "Buena parte de lo que llamamos sabor es en realidad olfato: por eso resfriado uno no le siente gusto a nada."
+},
+{
+"id": "cuerpo-0025",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Cuántas costillas tiene normalmente una persona adulta?",
+"alternativas": [
+"12",
+"20",
+"24",
+"30",
+"Las que se cuenten"
+],
+"correcta": 2,
+"dato": "Doce pares. Hombres y mujeres tienen exactamente las mismas, pese al relato bíblico."
+},
+{
+"id": "cuerpo-0026",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Qué célula de la sangre transporta el oxígeno?",
+"alternativas": [
+"El glóbulo rojo",
+"El glóbulo blanco",
+"La plaqueta",
+"El linfocito",
+"El repartidor"
+],
+"correcta": 0,
+"dato": "No tiene núcleo: lo pierde al madurar para hacerle espacio a más hemoglobina."
+},
+{
+"id": "cuerpo-0027",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Qué estructura ósea protege el cerebro?",
+"alternativas": [
+"El cráneo",
+"La columna vertebral",
+"El esternón",
+"La pelvis",
+"El casco"
+],
+"correcta": 0,
+"dato": "Al nacer sus huesos están separados por fontanelas, para que la cabeza pueda pasar por el canal del parto."
+},
+{
+"id": "cuerpo-0028",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Qué órgano almacena la orina antes de eliminarla?",
+"alternativas": [
+"La vejiga",
+"Los riñones",
+"El uréter",
+"La uretra",
+"El estanque"
+],
+"correcta": 0,
+"dato": "Empieza a avisar cerca de los 200 mililitros, pero puede contener más del doble."
+},
+{
+"id": "cuerpo-0029",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Cuántos litros de sangre tiene aproximadamente un adulto?",
+"alternativas": [
+"Dos",
+"Cinco",
+"Diez",
+"Veinte",
+"Los que le donen"
+],
+"correcta": 1,
+"dato": "Una donación estándar saca cerca de medio litro, y el cuerpo lo repone en unas semanas."
+},
+{
+"id": "cuerpo-0032",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Qué estructura transmite las señales entre el cerebro y el resto del cuerpo?",
+"alternativas": [
+"La médula espinal",
+"El cerebelo",
+"El bulbo raquídeo",
+"El hipotálamo",
+"El cable USB"
+],
+"correcta": 0,
+"dato": "Mide unos 45 centímetros y algunos reflejos se resuelven ahí mismo, sin consultar al cerebro."
+},
+{
+"id": "cuerpo-0034",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Qué estructura del oído convierte las vibraciones en señales nerviosas?",
+"alternativas": [
+"La cóclea",
+"El tímpano",
+"El martillo",
+"La trompa de Eustaquio",
+"El parlante"
+],
+"correcta": 0,
+"dato": "Tiene forma de caracol y cada zona responde a una frecuencia distinta, como un piano enrollado."
+},
+{
+"id": "cuerpo-0035",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Qué órgano filtra la sangre y almacena glóbulos, y se puede vivir sin él?",
+"alternativas": [
+"El bazo",
+"El timo",
+"El páncreas",
+"La vesícula",
+"El colador"
+],
+"correcta": 0,
+"dato": "Si lo extirpan, el hígado y los ganglios asumen buena parte de su trabajo."
+},
+{
+"id": "cuerpo-0036",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Qué tipo de músculo forma el corazón?",
+"alternativas": [
+"El músculo cardíaco",
+"El músculo liso",
+"El músculo esquelético",
+"El músculo voluntario",
+"El músculo del amor"
+],
+"correcta": 0,
+"dato": "Sus células generan su propio impulso eléctrico: por eso un corazón trasplantado late aunque no esté conectado a los nervios del receptor."
+},
+{
+"id": "cuerpo-0037",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Cómo se llama el equilibrio interno que el cuerpo mantiene constante?",
+"alternativas": [
+"La homeostasis",
+"El metabolismo basal",
+"La ósmosis",
+"La sinergia",
+"La calma"
+],
+"correcta": 0,
+"dato": "Temperatura, pH, azúcar y sales: el cuerpo gasta buena parte de su energía sólo en mantener todo eso quieto."
+},
+{
+"id": "cuerpo-0038",
+"tema": "Cuerpo humano y salud",
+"pregunta": "¿Cuál es la célula básica del sistema nervioso?",
+"alternativas": [
+"La neurona",
+"El axón",
+"La sinapsis",
+"La célula glial",
+"La idea"
+],
+"correcta": 0,
+"dato": "El cerebro tiene unos 86 mil millones, y más o menos la misma cantidad de células gliales que las sostienen."
+},
+{
+"id": "espacio-0001",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Cuál es la estrella más cercana a la Tierra?",
+"alternativas": [
+"El Sol",
+"Alfa Centauri",
+"Sirio",
+"La Estrella Polar",
+"La de Belén"
+],
+"correcta": 0,
+"dato": "Su luz tarda poco más de ocho minutos en llegar hasta nosotros."
+},
+{
+"id": "espacio-0002",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Qué satélite natural gira alrededor de la Tierra?",
+"alternativas": [
+"La Luna",
+"Fobos",
+"Ío",
+"Titán",
+"El dron del vecino"
+],
+"correcta": 0,
+"dato": "Se aleja de nosotros unos cuatro centímetros cada año."
+},
+{
+"id": "espacio-0003",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Cuál es el planeta más grande del sistema solar?",
+"alternativas": [
+"Júpiter",
+"Saturno",
+"Neptuno",
+"Urano",
+"Melmac"
+],
+"correcta": 0,
+"dato": "Cabrían más de mil trescientas Tierras dentro de él."
+},
+{
+"id": "espacio-0005",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Qué agencia espacial estadounidense llevó al hombre a la Luna?",
+"alternativas": [
+"La NASA",
+"La ESA",
+"Roscosmos",
+"La JAXA",
+"La ANFP"
+],
+"correcta": 0,
+"dato": "Se fundó en 1958, un año después del Sputnik soviético."
+},
+{
+"id": "espacio-0007",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Quién fue el primer ser humano en viajar al espacio?",
+"alternativas": [
+"Yuri Gagarin",
+"Neil Armstrong",
+"Alan Shepard",
+"Valentina Tereshkova",
+"El perro Laika"
+],
+"correcta": 0,
+"dato": "Dio una sola vuelta a la Tierra en 1961, en un vuelo de 108 minutos."
+},
+{
+"id": "espacio-0008",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Qué desierto chileno concentra los observatorios astronómicos más importantes del mundo?",
+"alternativas": [
+"Atacama",
+"Sechura",
+"Patagónico",
+"Nazca",
+"El de los postres"
+],
+"correcta": 0,
+"dato": "Hacia 2030 Chile concentrará cerca del setenta por ciento de la capacidad de observación del planeta."
+},
+{
+"id": "espacio-0009",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Qué telescopio espacial fue lanzado en 1990 y orbita la Tierra?",
+"alternativas": [
+"El Hubble",
+"El James Webb",
+"El Kepler",
+"El Spitzer",
+"El de mi tío"
+],
+"correcta": 0,
+"dato": "Salió con el espejo mal pulido y hubo que enviar astronautas a ponerle anteojos en 1993."
+},
+{
+"id": "espacio-0011",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Qué planeta tarda 88 días terrestres en dar una vuelta al Sol?",
+"alternativas": [
+"Mercurio",
+"Venus",
+"Marte",
+"La Tierra",
+"El que llegue primero"
+],
+"correcta": 0,
+"dato": "Es el más veloz del sistema solar, de ahí su nombre: el mensajero de los dioses."
+},
+{
+"id": "espacio-0021",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Cuánto tarda la Tierra en dar una vuelta completa sobre sí misma?",
+"alternativas": [
+"Una hora",
+"Un día",
+"Un mes",
+"Un año",
+"Lo que dura el lunes"
+],
+"correcta": 1,
+"dato": "Veintitrés horas con 56 minutos, en rigor. Los cuatro minutos que faltan se acomodan con la órbita."
+},
+{
+"id": "espacio-0023",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Cómo se llama el destello de las rocas que arden al entrar en la atmósfera, lo que vemos como estrellas fugaces?",
+"alternativas": [
+"Meteoros",
+"Cometas",
+"Asteroides",
+"Satélites",
+"Aviones perdidos"
+],
+"correcta": 0,
+"dato": "Si alcanzan a tocar el suelo sin desintegrarse, cambian de nombre: pasan a ser meteoritos."
+},
+{
+"id": "espacio-0024",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Qué planeta se ubica entre la Tierra y Júpiter?",
+"alternativas": [
+"Marte",
+"Venus",
+"Saturno",
+"Mercurio",
+"Namek"
+],
+"correcta": 0,
+"dato": "Entre Marte y Júpiter está además el cinturón de asteroides."
+},
+{
+"id": "espacio-0025",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Cómo se llama el traje que usan los astronautas para salir de la nave?",
+"alternativas": [
+"El traje espacial",
+"El traje de neopreno",
+"El traje de apicultor",
+"El traje ignífugo",
+"El pijama de gala"
+],
+"correcta": 0,
+"dato": "Pesa más de cien kilos en la Tierra y cuesta varios millones de dólares."
+},
+{
+"id": "espacio-0026",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Qué es un cometa en astronomía?",
+"alternativas": [
+"Un cuerpo de hielo y polvo con cola",
+"Una estrella que explota",
+"Un planeta muy pequeño",
+"Un satélite artificial",
+"Un juguete que vuela"
+],
+"correcta": 0,
+"dato": "La cola sólo aparece al acercarse al Sol, y siempre apunta en dirección contraria a él."
+},
+{
+"id": "espacio-0028",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Qué agencia coordina las misiones espaciales de Europa?",
+"alternativas": [
+"La ESA",
+"La NASA",
+"Roscosmos",
+"La JAXA",
+"La OTAN"
+],
+"correcta": 0,
+"dato": "La integran más de veinte países y su centro de lanzamiento está en la Guayana Francesa."
+},
+{
+"id": "espacio-0029",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Cuántas lunas tiene Marte?",
+"alternativas": [
+"Ninguna",
+"Una",
+"Dos",
+"Cuatro",
+"Las que le presten"
+],
+"correcta": 2,
+"dato": "Se llaman Fobos y Deimos, que en griego significan miedo y terror."
+},
+{
+"id": "espacio-0030",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Qué ocurre cuando la Luna se interpone entre la Tierra y el Sol?",
+"alternativas": [
+"Un eclipse solar",
+"Un eclipse lunar",
+"Un solsticio",
+"Un equinoccio",
+"Un apagón"
+],
+"correcta": 0,
+"dato": "Chile tuvo dos eclipses totales seguidos, en 2019 y 2020, algo rarísimo para un mismo país."
+},
+{
+"id": "espacio-0031",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Cómo se llama el punto de una órbita más cercano al Sol?",
+"alternativas": [
+"El perihelio",
+"El afelio",
+"El cenit",
+"El nadir",
+"El paradero"
+],
+"correcta": 0,
+"dato": "La Tierra lo alcanza en enero. Sí: estamos más cerca del Sol durante el verano austral."
+},
+{
+"id": "espacio-0032",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Qué es la Estación Espacial Internacional?",
+"alternativas": [
+"Un laboratorio orbital permanente",
+"Un satélite de comunicaciones",
+"Una base en la Luna",
+"Un telescopio gigante",
+"Un hotel de paso"
+],
+"correcta": 0,
+"dato": "Orbita a unos 400 kilómetros y da una vuelta a la Tierra cada noventa minutos."
+},
+{
+"id": "espacio-0033",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Qué telescopio espacial, lanzado en 2021, es el sucesor del Hubble?",
+"alternativas": [
+"El James Webb",
+"El Kepler",
+"El Spitzer",
+"El Chandra",
+"El de la esquina"
+],
+"correcta": 0,
+"dato": "Observa en infrarrojo y trabaja a un millón y medio de kilómetros de la Tierra, no en órbita baja."
+},
+{
+"id": "espacio-0034",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Qué planeta gira prácticamente acostado sobre su costado?",
+"alternativas": [
+"Urano",
+"Neptuno",
+"Saturno",
+"Mercurio",
+"El que se quedó dormido"
+],
+"correcta": 0,
+"dato": "Su eje está inclinado casi 98 grados, probablemente por un choque enorme en su juventud."
+},
+{
+"id": "espacio-0035",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Cuál es el planeta más caliente del sistema solar?",
+"alternativas": [
+"Venus",
+"Mercurio",
+"Marte",
+"Júpiter",
+"El que está más cerca de la estufa"
+],
+"correcta": 0,
+"dato": "Supera los 460 grados pese a estar más lejos del Sol que Mercurio: su atmósfera atrapa todo el calor."
+},
+{
+"id": "espacio-0036",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Qué galaxia vecina se acerca a la Vía Láctea y podría chocar con ella en miles de millones de años?",
+"alternativas": [
+"Andrómeda",
+"El Triángulo",
+"La Gran Nube de Magallanes",
+"El Remolino",
+"La Galaxia Samsung"
+],
+"correcta": 0,
+"dato": "Se acerca a más de 100 kilómetros por segundo, aunque estudios de 2025 le dan apenas un 50% de probabilidad al choque en los próximos diez mil millones de años."
+},
+{
+"id": "espacio-0037",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Cómo se llama la rapidez mínima que necesita una nave para escapar de la gravedad terrestre?",
+"alternativas": [
+"La velocidad de escape",
+"El empuje específico",
+"La inercia orbital",
+"La aceleración de marea",
+"Las ganas de irse"
+],
+"correcta": 0,
+"dato": "En la Tierra son unos 11,2 kilómetros por segundo. En la Luna basta con la quinta parte."
+},
+{
+"id": "espacio-0038",
+"tema": "Espacio y astronomia",
+"pregunta": "¿Qué observatorio chileno alberga el Very Large Telescope?",
+"alternativas": [
+"Paranal",
+"La Silla",
+"Las Campanas",
+"Tololo",
+"El del cerro de mi casa"
+],
+"correcta": 0,
+"dato": "Son cuatro telescopios de ocho metros que pueden trabajar combinados como si fueran uno solo enorme."
+},
+{
+"id": "tecno-0002",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué buscador de internet es el más usado del mundo?",
+"alternativas": [
+"Google",
+"Bing",
+"Yahoo",
+"DuckDuckGo",
+"Preguntarle a mi sobrino"
+],
+"correcta": 0,
+"dato": "El nombre viene de gúgol, un uno seguido de cien ceros, y fue un error de tipeo al registrarlo."
+},
+{
+"id": "tecno-0003",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué red social se identifica con un pájaro y cambió su nombre a X?",
+"alternativas": [
+"Twitter",
+"Facebook",
+"Instagram",
+"LinkedIn",
+"El Pajarito de la esquina"
+],
+"correcta": 0,
+"dato": "El límite original de 140 caracteres venía de lo que cabía en un mensaje de texto de celular."
+},
+{
+"id": "tecno-0006",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué sistema operativo de código abierto creó Linus Torvalds?",
+"alternativas": [
+"Linux",
+"Unix",
+"Android",
+"Windows",
+"El Atari"
+],
+"correcta": 0,
+"dato": "Lo empezó como un proyecto personal en 1991 y hoy corre en la mayoría de los servidores del mundo."
+},
+{
+"id": "tecno-0007",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué significa la sigla GPS?",
+"alternativas": [
+"Sistema de Posicionamiento Global",
+"Sistema de Guía Personal",
+"Global Point System",
+"Guía de Posición Satelital",
+"Google Para Salir"
+],
+"correcta": 0,
+"dato": "Lo desarrolló el ejército estadounidense y se abrió al uso civil recién en los años ochenta."
+},
+{
+"id": "tecno-0009",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué red precursora de internet creó el Departamento de Defensa estadounidense?",
+"alternativas": [
+"ARPANET",
+"ETHERNET",
+"USENET",
+"BITNET",
+"LA REDNET"
+],
+"correcta": 0,
+"dato": "El primer mensaje enviado en 1969 iba a decir LOGIN y el sistema se cayó después de las dos primeras letras."
+},
+{
+"id": "tecno-0010",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué lenguaje de programación creó Guido van Rossum en 1991?",
+"alternativas": [
+"Python",
+"Java",
+"Ruby",
+"PHP",
+"Serpiente"
+],
+"correcta": 0,
+"dato": "El nombre no viene de la serpiente sino del grupo cómico Monty Python."
+},
+{
+"id": "tecno-0011",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué unidad equivale aproximadamente a mil megabytes?",
+"alternativas": [
+"Un gigabyte",
+"Un terabyte",
+"Un kilobyte",
+"Un petabyte",
+"Un montón"
+],
+"correcta": 0,
+"dato": "Muchos sistemas cuentan 1024 en vez de mil, porque la informática trabaja en potencias de dos. Esa versión se llama, en rigor, gibibyte."
+},
+{
+"id": "tecno-0021",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué dispositivo se usa para mover el cursor en la pantalla?",
+"alternativas": [
+"El mouse",
+"El teclado",
+"La impresora",
+"El parlante",
+"El chanchito de greda"
+],
+"correcta": 0,
+"dato": "El primero, de 1964, era de madera y tenía dos ruedas metálicas en vez de bola."
+},
+{
+"id": "tecno-0022",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué significa la sigla PC?",
+"alternativas": [
+"Computador personal",
+"Programa central",
+"Procesador común",
+"Panel de control",
+"Poco Cerebro"
+],
+"correcta": 0,
+"dato": "El nombre se popularizó con el IBM PC de 1981, que fijó el estándar para todo el resto."
+},
+{
+"id": "tecno-0023",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué empresa creó el sistema operativo Windows?",
+"alternativas": [
+"Microsoft",
+"Apple",
+"IBM",
+"Google",
+"La vidriería"
+],
+"correcta": 0,
+"dato": "La primera versión, de 1985, no era un sistema operativo sino un programa que corría encima de MS-DOS."
+},
+{
+"id": "tecno-0024",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué red social nació para compartir fotos con filtros?",
+"alternativas": [
+"Instagram",
+"LinkedIn",
+"Reddit",
+"Spotify",
+"El álbum de la tía"
+],
+"correcta": 0,
+"dato": "Facebook la compró en 2012 por mil millones de dólares cuando tenía apenas trece empleados."
+},
+{
+"id": "tecno-0026",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué componente del computador se considera su cerebro?",
+"alternativas": [
+"El procesador",
+"La memoria RAM",
+"El disco duro",
+"La tarjeta de video",
+"El que piensa por uno"
+],
+"correcta": 0,
+"dato": "Un procesador actual hace miles de millones de operaciones por segundo en un chip del tamaño de una uña."
+},
+{
+"id": "tecno-0027",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué empresa fundó Jeff Bezos en 1994 vendiendo libros por internet?",
+"alternativas": [
+"Amazon",
+"eBay",
+"Alibaba",
+"Mercado Libre",
+"La librería del barrio"
+],
+"correcta": 0,
+"dato": "Eligió el nombre por el río más caudaloso del mundo y porque partía con A en los listados alfabéticos."
+},
+{
+"id": "tecno-0028",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué lenguaje da la estructura básica de una página web?",
+"alternativas": [
+"HTML",
+"Python",
+"Java",
+"SQL",
+"LOL"
+],
+"correcta": 0,
+"dato": "No es un lenguaje de programación sino de marcado: describe el contenido, no da órdenes."
+},
+{
+"id": "tecno-0029",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué servicio de streaming empezó arrendando DVD por correo?",
+"alternativas": [
+"Netflix",
+"Hulu",
+"Amazon Prime Video",
+"HBO",
+"El videoclub"
+],
+"correcta": 0,
+"dato": "En el año 2000 le ofrecieron venderse a Blockbuster por 50 millones de dólares y se rieron de ellos."
+},
+{
+"id": "tecno-0030",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué red social profesional compró Microsoft en 2016?",
+"alternativas": [
+"LinkedIn",
+"Facebook",
+"Twitter",
+"Slack",
+"El curriculum punto com"
+],
+"correcta": 0,
+"dato": "Pagó más de 26 mil millones de dólares, la compra más cara de su historia hasta entonces."
+},
+{
+"id": "tecno-0032",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué significa la sigla IA en tecnología?",
+"alternativas": [
+"Inteligencia artificial",
+"Interfaz avanzada",
+"Índice algorítmico",
+"Internet ampliado",
+"Ir Almorzando"
+],
+"correcta": 0,
+"dato": "El término lo acuñó John McCarthy en 1955, en la propuesta para una conferencia de verano en Dartmouth."
+},
+{
+"id": "tecno-0034",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué identifica de manera única a cada dispositivo conectado a internet?",
+"alternativas": [
+"La dirección IP",
+"El HTTP",
+"El FTP",
+"El puerto",
+"El RUT"
+],
+"correcta": 0,
+"dato": "Las direcciones IPv4 originales se agotaron en 2011. La versión nueva, IPv6, tiene tantas que sobran para cada grano de arena del planeta."
+},
+{
+"id": "tecno-0035",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué símbolo eligió Ray Tomlinson para separar al usuario del servidor en el correo?",
+"alternativas": [
+"La arroba",
+"El guion",
+"El punto",
+"La almohadilla",
+"El signo peso"
+],
+"correcta": 0,
+"dato": "Lo eligió porque era el único signo del teclado que no aparecía en ningún nombre de persona."
+},
+{
+"id": "tecno-0036",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Qué significa que un software sea de código abierto?",
+"alternativas": [
+"Que cualquiera puede ver y modificar su código",
+"Que siempre es gratis",
+"Que no puede tener virus",
+"Que funciona sin internet",
+"Que se abre solo"
+],
+"correcta": 0,
+"dato": "Gratis y abierto no son lo mismo: hay software gratis y cerrado, y software abierto que se cobra."
+},
+{
+"id": "tecno-0037",
+"tema": "Tecnologia e internet",
+"pregunta": "¿Cómo se llama el ataque que satura un servidor con peticiones hasta tumbarlo?",
+"alternativas": [
+"Denegación de servicio",
+"Phishing",
+"Ransomware",
+"Inyección SQL",
+"Una visita inesperada"
+],
+"correcta": 0,
+"dato": "Las versiones distribuidas se hacen desde miles de aparatos infectados a la vez, muchos de ellos cámaras y routers domésticos."
+},
+{
+"id": "comida-0002",
+"tema": "Comida y cocina",
+"pregunta": "¿Qué ingrediente principal lleva el guacamole?",
+"alternativas": [
+"La palta",
+"El tomate",
+"El poroto",
+"El choclo",
+"La bencina"
+],
+"correcta": 0,
+"dato": "El nombre viene del náhuatl ahuacamolli, que significa salsa de aguacate."
+},
+{
+"id": "comida-0005",
+"tema": "Comida y cocina",
+"pregunta": "¿Qué cereal es la base del sushi?",
+"alternativas": [
+"El arroz",
+"El trigo",
+"La avena",
+"El centeno",
+"El confort"
+],
+"correcta": 0,
+"dato": "La palabra sushi se refiere al arroz avinagrado, no al pescado."
+},
+{
+"id": "comida-0007",
+"tema": "Comida y cocina",
+"pregunta": "¿Qué plato chileno se prepara cociendo la comida bajo tierra con piedras calientes?",
+"alternativas": [
+"El curanto",
+"El asado al palo",
+"La cazuela",
+"El charquicán",
+"El microondas ancestral"
+],
+"correcta": 0,
+"dato": "Es tradicional de Chiloé y lleva mariscos, carnes, papas y milcaos, todo tapado con hojas de nalca."
+},
+{
+"id": "comida-0010",
+"tema": "Comida y cocina",
+"pregunta": "¿Qué guía francesa otorga estrellas a los mejores restaurantes del mundo?",
+"alternativas": [
+"La guía Michelin",
+"La guía Gault-Millau",
+"La guía Zagat",
+"La guía Larousse",
+"La guía telefónica"
+],
+"correcta": 0,
+"dato": "La creó una fábrica de neumáticos en 1900 para que la gente manejara más y gastara ruedas."
+},
+{
+"id": "comida-0011",
+"tema": "Comida y cocina",
+"pregunta": "¿Qué sabor básico se suma a dulce, salado, ácido y amargo?",
+"alternativas": [
+"El umami",
+"El picante",
+"El astringente",
+"El metálico",
+"El gustito a más"
+],
+"correcta": 0,
+"dato": "Lo identificó el químico japonés Kikunae Ikeda en 1908 estudiando el caldo de algas."
+},
+{
+"id": "comida-0012",
+"tema": "Comida y cocina",
+"pregunta": "¿Qué le da el color rojo al pimentón y al ají?",
+"alternativas": [
+"Los carotenoides",
+"La clorofila",
+"La antocianina",
+"La melanina",
+"La pintura"
+],
+"correcta": 0,
+"dato": "El principal es la capsantina, que también se usa como colorante natural en embutidos y salsas."
+},
+{
+"id": "comida-0022",
+"tema": "Comida y cocina",
+"pregunta": "¿De qué animal se obtiene el jamón?",
+"alternativas": [
+"Del cerdo",
+"De la vaca",
+"Del cordero",
+"Del pollo",
+"Del jamonero"
+],
+"correcta": 0,
+"dato": "Un jamón ibérico de bellota puede pasar más de tres años colgado antes de venderse."
+},
+{
+"id": "comida-0024",
+"tema": "Comida y cocina",
+"pregunta": "¿Qué plato chileno lleva porotos, zapallo, choclo y albahaca?",
+"alternativas": [
+"Los porotos granados",
+"El charquicán",
+"La cazuela",
+"El valdiviano",
+"La ensalada rusa"
+],
+"correcta": 0,
+"dato": "Es plato de verano, cuando el poroto está fresco. En invierno se hace con poroto seco y ya es otra cosa."
+},
+{
+"id": "comida-0025",
+"tema": "Comida y cocina",
+"pregunta": "¿Qué ingrediente hace que el pan suba?",
+"alternativas": [
+"La levadura",
+"La sal",
+"El azúcar",
+"El aceite",
+"La fe"
+],
+"correcta": 0,
+"dato": "Se come los azúcares de la harina y libera dióxido de carbono, que queda atrapado en la masa."
+},
+{
+"id": "comida-0027",
+"tema": "Comida y cocina",
+"pregunta": "¿Qué país es el mayor productor de café del mundo?",
+"alternativas": [
+"Brasil",
+"Colombia",
+"Vietnam",
+"Etiopía",
+"Chile, en las mañanas"
+],
+"correcta": 0,
+"dato": "Produce cerca de un tercio del café del planeta y lleva más de 150 años liderando."
+},
+{
+"id": "comida-0030",
+"tema": "Comida y cocina",
+"pregunta": "¿Qué se obtiene al batir crema hasta que la grasa se separa del líquido?",
+"alternativas": [
+"La mantequilla",
+"El yogur",
+"El queso fresco",
+"La nata",
+"Un desastre"
+],
+"correcta": 0,
+"dato": "El líquido que queda es el suero de mantequilla, muy usado en repostería para dar esponjosidad."
+},
+{
+"id": "comida-0033",
+"tema": "Comida y cocina",
+"pregunta": "¿Cómo se llama la técnica de cocinar un alimento sumergido en su propia grasa?",
+"alternativas": [
+"El confitado",
+"El braseado",
+"El escalfado",
+"El salteado",
+"La flojera"
+],
+"correcta": 0,
+"dato": "Nació como método de conservación: la grasa sella el alimento y lo protege del aire."
+},
+{
+"id": "arte-0003",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué pintor holandés, autor de Los girasoles, se cortó parte de una oreja?",
+"alternativas": [
+"Vincent van Gogh",
+"Paul Gauguin",
+"Claude Monet",
+"Edgar Degas",
+"El barbero"
+],
+"correcta": 0,
+"dato": "Vendió apenas un puñado de cuadros en vida y hoy es uno de los pintores más caros del mundo."
+},
+{
+"id": "arte-0004",
+"tema": "Arte y literatura",
+"pregunta": "¿En qué museo de París se exhibe la Mona Lisa?",
+"alternativas": [
+"El Louvre",
+"El Prado",
+"El British Museum",
+"El Hermitage",
+"El museo de mi tía"
+],
+"correcta": 0,
+"dato": "Está detrás de un vidrio blindado y mide apenas 77 por 53 centímetros."
+},
+{
+"id": "arte-0007",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué pintora mexicana es célebre por sus autorretratos con cejas unidas?",
+"alternativas": [
+"Frida Kahlo",
+"Remedios Varo",
+"María Izquierdo",
+"Leonora Carrington",
+"Leonora, la del almacén"
+],
+"correcta": 0,
+"dato": "Un tercio de su obra son autorretratos. Decía que se pintaba a sí misma porque era a quien mejor conocía."
+},
+{
+"id": "arte-0008",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué escritor inglés escribió Romeo y Julieta?",
+"alternativas": [
+"William Shakespeare",
+"Christopher Marlowe",
+"Charles Dickens",
+"Oscar Wilde",
+"Oscar, el del bar"
+],
+"correcta": 0,
+"dato": "Se le atribuye haber inventado o popularizado más de mil palabras del inglés actual."
+},
+{
+"id": "arte-0009",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué movimiento artístico lanzó André Breton con su manifiesto de 1924, y al que luego se sumó Salvador Dalí?",
+"alternativas": [
+"El surrealismo",
+"El cubismo",
+"El expresionismo",
+"El fauvismo",
+"El carretismo"
+],
+"correcta": 0,
+"dato": "Breton terminó expulsándolo del grupo y le puso el anagrama Avida Dollars por su afán comercial."
+},
+{
+"id": "arte-0012",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué movimiento pictórico inició Monet con su cuadro Impresión, sol naciente?",
+"alternativas": [
+"El impresionismo",
+"El puntillismo",
+"El romanticismo",
+"El simbolismo",
+"El apurismo"
+],
+"correcta": 0,
+"dato": "El nombre nació de una burla de un crítico que llamó impresionistas a los pintores del grupo."
+},
+{
+"id": "arte-0023",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué herramienta se usa para esculpir en piedra?",
+"alternativas": [
+"El cincel",
+"El pincel",
+"La espátula",
+"La paleta",
+"La cuchara"
+],
+"correcta": 0,
+"dato": "Miguel Ángel decía que la figura ya estaba dentro del bloque y que él sólo sacaba lo que sobraba."
+},
+{
+"id": "arte-0024",
+"tema": "Arte y literatura",
+"pregunta": "¿En qué museo de Madrid se exhibe el Guernica?",
+"alternativas": [
+"El Reina Sofía",
+"El Prado",
+"El Thyssen",
+"El Museo Arqueológico",
+"El museo de la abuela"
+],
+"correcta": 0,
+"dato": "Estuvo más de cuarenta años en el MoMA de Nueva York. Llegó a España recién en 1981."
+},
+{
+"id": "arte-0025",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué color se obtiene al mezclar azul con amarillo?",
+"alternativas": [
+"El verde",
+"El naranjo",
+"El morado",
+"El café",
+"El transparente"
+],
+"correcta": 0,
+"dato": "Eso vale para la pintura. Con luz, azul y amarillo dan blanco: son sistemas de color distintos."
+},
+{
+"id": "arte-0026",
+"tema": "Arte y literatura",
+"pregunta": "¿A quién se atribuye la autoría de La Odisea?",
+"alternativas": [
+"Homero",
+"Virgilio",
+"Sófocles",
+"Heródoto",
+"Ricardo Arjona"
+],
+"correcta": 0,
+"dato": "Se discute desde hace siglos si existió como persona o si es el nombre de una tradición oral."
+},
+{
+"id": "arte-0029",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué movimiento fundaron Picasso y Braque a comienzos del siglo XX?",
+"alternativas": [
+"El cubismo",
+"El fauvismo",
+"El futurismo",
+"El dadaísmo",
+"El completismo"
+],
+"correcta": 0,
+"dato": "El nombre nació de una burla de un crítico que dijo ver puros cubitos."
+},
+{
+"id": "arte-0030",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué escritor francés escribió Los Miserables?",
+"alternativas": [
+"Victor Hugo",
+"Alexandre Dumas",
+"Émile Zola",
+"Honoré de Balzac",
+"Émile, el del almacén"
+],
+"correcta": 0,
+"dato": "Preguntó a su editor cómo iban las ventas escribiendo sólo un signo de interrogación. Le respondieron con un signo de exclamación."
+},
+{
+"id": "arte-0031",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué novela de Mary Shelley presenta a una criatura hecha de partes de cadáveres?",
+"alternativas": [
+"Frankenstein",
+"Drácula",
+"El extraño caso del doctor Jekyll",
+"El retrato de Dorian Gray",
+"El hombre de hojalata"
+],
+"correcta": 0,
+"dato": "La escribió a los dieciocho años, tras una apuesta con Lord Byron sobre quién contaba la mejor historia de terror."
+},
+{
+"id": "arte-0032",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué técnica pictórica aplica el pigmento sobre yeso todavía fresco?",
+"alternativas": [
+"El fresco",
+"El óleo",
+"La acuarela",
+"El temple",
+"La pintura en spray"
+],
+"correcta": 0,
+"dato": "Hay que pintar rápido y sin errores: una vez seco el yeso, corregir implica picar el muro."
+},
+{
+"id": "arte-0033",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué poeta chileno fundó el creacionismo?",
+"alternativas": [
+"Vicente Huidobro",
+"Pablo Neruda",
+"Nicanor Parra",
+"Pablo de Rokha",
+"Nicanor, el creativo"
+],
+"correcta": 0,
+"dato": "Decía que el poeta no debe describir la rosa sino hacerla florecer en el poema."
+},
+{
+"id": "arte-0034",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué pintor noruego pintó El grito?",
+"alternativas": [
+"Edvard Munch",
+"Gustav Klimt",
+"Egon Schiele",
+"James Ensor",
+"Gustav, el del comedor"
+],
+"correcta": 0,
+"dato": "Hizo cuatro versiones. Dos fueron robadas en asaltos distintos y ambas se recuperaron."
+},
+{
+"id": "arte-0035",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué novelista ruso escribió Crimen y castigo?",
+"alternativas": [
+"Fiódor Dostoievski",
+"León Tolstói",
+"Nikolái Gógol",
+"Antón Chéjov",
+"Nikolái, el detective"
+],
+"correcta": 0,
+"dato": "Lo condenaron a muerte en 1849 y le simularon el fusilamiento antes de conmutarle la pena por trabajos forzados en Siberia."
+},
+{
+"id": "arte-0038",
+"tema": "Arte y literatura",
+"pregunta": "¿Qué corriente literaria latinoamericana inserta lo fantástico en lo cotidiano?",
+"alternativas": [
+"El realismo mágico",
+"El modernismo",
+"El criollismo",
+"El indigenismo",
+"El cahuinismo"
+],
+"correcta": 0,
+"dato": "García Márquez decía que no inventaba nada: que así le contaba las cosas su abuela, con toda naturalidad."
+},
+{
+"id": "animales-0001",
+"tema": "Animales",
+"pregunta": "¿Cuál es el animal terrestre más alto?",
+"alternativas": [
+"La jirafa",
+"El elefante",
+"El camello",
+"El alce",
+"El basquetbolista"
+],
+"correcta": 0,
+"dato": "Tiene siete vértebras en el cuello, las mismas que un ser humano, sólo que enormes."
+},
+{
+"id": "animales-0003",
+"tema": "Animales",
+"pregunta": "¿Qué animal es el mejor amigo del hombre según el dicho?",
+"alternativas": [
+"El perro",
+"El gato",
+"El caballo",
+"El loro",
+"El vecino"
+],
+"correcta": 0,
+"dato": "Se domesticó hace al menos 15 mil años, mucho antes que cualquier otro animal."
+},
+{
+"id": "animales-0005",
+"tema": "Animales",
+"pregunta": "¿Cuántas patas tiene un insecto?",
+"alternativas": [
+"Cuatro",
+"Seis",
+"Ocho",
+"Diez",
+"Las que le alcancen"
+],
+"correcta": 1,
+"dato": "Seis patas y tres partes del cuerpo. Si tiene ocho, es arácnido."
+},
+{
+"id": "animales-0007",
+"tema": "Animales",
+"pregunta": "¿Qué ave aparece en el escudo de Chile junto al huemul?",
+"alternativas": [
+"El cóndor",
+"El águila",
+"El halcón",
+"El flamenco",
+"El pollo"
+],
+"correcta": 0,
+"dato": "Puede planear más de cien kilómetros sin aletear, y sus alas pueden superar los tres metros de punta a punta."
+},
+{
+"id": "animales-0010",
+"tema": "Animales",
+"pregunta": "¿Qué animal es el único mamífero capaz de volar de verdad?",
+"alternativas": [
+"El murciélago",
+"La ardilla voladora",
+"El colugo",
+"El petauro",
+"Superman"
+],
+"correcta": 0,
+"dato": "Los demás sólo planean. El murciélago es el único con vuelo batido, como las aves."
+},
+{
+"id": "animales-0022",
+"tema": "Animales",
+"pregunta": "¿De qué se alimenta casi exclusivamente el panda gigante?",
+"alternativas": [
+"El bambú",
+"La carne",
+"El pescado",
+"La miel",
+"El sushi"
+],
+"correcta": 0,
+"dato": "Tiene sistema digestivo de carnívoro, así que aprovecha muy poco y debe comer hasta catorce horas al día."
+},
+{
+"id": "animales-0023",
+"tema": "Animales",
+"pregunta": "¿Qué ave es el símbolo universal de la paz?",
+"alternativas": [
+"La paloma",
+"El águila",
+"El cóndor",
+"El cisne",
+"El pollo"
+],
+"correcta": 0,
+"dato": "La imagen viene del relato del arca de Noé, cuando una paloma vuelve con una rama de olivo."
+},
+{
+"id": "animales-0027",
+"tema": "Animales",
+"pregunta": "¿Qué grupo de animales tiene escamas y regula su temperatura con el ambiente?",
+"alternativas": [
+"Los reptiles",
+"Los anfibios",
+"Las aves",
+"Los mamíferos",
+"Los antipáticos"
+],
+"correcta": 0,
+"dato": "Por eso se les ve tomando sol: no producen su propio calor y necesitan cargarse."
+},
+{
+"id": "animales-0030",
+"tema": "Animales",
+"pregunta": "¿Qué animal usa sus enormes orejas como radiador para refrescarse?",
+"alternativas": [
+"El elefante",
+"El rinoceronte",
+"El hipopótamo",
+"La jirafa",
+"El chihuahua"
+],
+"correcta": 0,
+"dato": "Sus orejas están llenas de vasos sanguíneos: al abanicarlas, la sangre se enfría antes de volver al cuerpo."
+},
+{
+"id": "animales-0034",
+"tema": "Animales",
+"pregunta": "¿Qué grupo de animales incluye a las ranas y las salamandras?",
+"alternativas": [
+"Los anfibios",
+"Los reptiles",
+"Los peces",
+"Los invertebrados",
+"Los indecisos"
+],
+"correcta": 0,
+"dato": "Su piel permeable los hace muy sensibles a la contaminación: son el primer aviso de que un ecosistema anda mal."
+},
+{
+"id": "animales-0035",
+"tema": "Animales",
+"pregunta": "¿Cómo se llama el sistema de orientación por eco que usan murciélagos y delfines?",
+"alternativas": [
+"La ecolocalización",
+"La bioluminiscencia",
+"La termorregulación",
+"La quimiorrecepción",
+"El GPS animal"
+],
+"correcta": 0,
+"dato": "Un murciélago puede detectar un hilo más fino que un cabello humano en plena oscuridad."
+},
+{
+"id": "animales-0038",
+"tema": "Animales",
+"pregunta": "¿Qué invertebrado tiene el sistema nervioso más complejo del reino animal?",
+"alternativas": [
+"El pulpo",
+"La medusa",
+"El caracol",
+"La estrella de mar",
+"El burócrata"
+],
+"correcta": 0,
+"dato": "Dos tercios de sus neuronas están en los brazos, así que cada brazo resuelve cosas por su cuenta."
+},
+{
+"id": "popchile-0001",
+"tema": "Cultura pop chilena",
+"pregunta": "¿En qué ciudad se realiza el Festival de la Canción más famoso de Chile?",
+"alternativas": [
+"Viña del Mar",
+"Valparaíso",
+"Santiago",
+"La Serena",
+"Chuchunco City"
+],
+"correcta": 0,
+"dato": "Se hace en la Quinta Vergara desde 1960 y su público es célebre por ser implacable."
+},
+{
+"id": "popchile-0002",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué trofeo con forma de ave recibe un artista ovacionado en el Festival de Viña?",
+"alternativas": [
+"La Gaviota",
+"El Cóndor",
+"El Pelícano",
+"El Albatros",
+"El Chincol de Lata"
+],
+"correcta": 0,
+"dato": "Hay Gaviota de Plata y de Oro, y el público las pide a gritos. Por lo exigente, a ese público le dicen «el Monstruo»."
+},
+{
+"id": "popchile-0003",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué personaje de historieta chilena vive en Pelotillehue?",
+"alternativas": [
+"Condorito",
+"Mampato",
+"Barrabases",
+"Ogú",
+"El Chapulín Colorado"
+],
+"correcta": 0,
+"dato": "Lo creó Pepo en 1949 como respuesta al Donald de Disney, que en Saludos Amigos había representado a Chile con un avioncito."
+},
+{
+"id": "popchile-0004",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Cómo se llama el completo chileno con palta, tomate y mayonesa?",
+"alternativas": [
+"Italiano",
+"Dinámico",
+"As",
+"Chacarero",
+"Light"
+],
+"correcta": 0,
+"dato": "Se llama así por los colores de la bandera italiana: verde, blanco y rojo."
+},
+{
+"id": "popchile-0005",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué programa de televisión condujo Don Francisco durante más de cinco décadas?",
+"alternativas": [
+"Sábados Gigantes",
+"Mekano",
+"Rojo",
+"Venga Conmigo",
+"Teletubbies"
+],
+"correcta": 0,
+"dato": "Empezó en 1962 en Canal 13 y terminó en 2015, con récord Guinness al programa más longevo de su tipo."
+},
+{
+"id": "popchile-0006",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué evento televisivo chileno recauda fondos para la rehabilitación de niños con discapacidad?",
+"alternativas": [
+"La Teletón",
+"La Colecta",
+"El Chile Ayuda a Chile",
+"La Cruz Roja",
+"El Bingo Nacional"
+],
+"correcta": 0,
+"dato": "La primera fue en 1978, impulsada por Don Francisco e inspirada en las maratones benéficas de Estados Unidos."
+},
+{
+"id": "popchile-0007",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué programa chileno de marionetas es un noticiero conducido por Tulio Triviño?",
+"alternativas": [
+"31 Minutos",
+"Cachureos",
+"Pin Pon",
+"Villa Dulce",
+"El Informativo"
+],
+"correcta": 0,
+"dato": "Se estrenó en TVN en 2003 y las canciones de su Ranking Top se siguen coreando en estadios."
+},
+{
+"id": "popchile-0008",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué trago chileno mezcla pipeño con helado de piña?",
+"alternativas": [
+"El terremoto",
+"La borgoña",
+"El navegado",
+"El cola de mono",
+"El Gatorade"
+],
+"correcta": 0,
+"dato": "Se hizo famoso en El Hoyo, en Estación Central, y al segundo vaso se le llama réplica."
+},
+{
+"id": "popchile-0009",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué personaje de historieta chilena viaja en el tiempo junto a Ogú y Rena?",
+"alternativas": [
+"Mampato",
+"Condorito",
+"Papelucho",
+"Cucufato",
+"Marty McFly"
+],
+"correcta": 0,
+"dato": "Viajaba gracias a un cinturón espaciotemporal. La historieta la desarrolló Themo Lobos, que inventó a Ogú y a Rena."
+},
+{
+"id": "popchile-0011",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué banda chilena de rock lideró Jorge González en los años ochenta?",
+"alternativas": [
+"Los Prisioneros",
+"Los Jaivas",
+"Congreso",
+"Aparato Raro",
+"Los Picapiedra"
+],
+"correcta": 0,
+"dato": "Venían de San Miguel y su primer disco, La voz de los '80, salió en 1984."
+},
+{
+"id": "popchile-0021",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué se come tradicionalmente en Chile para el 18 de septiembre?",
+"alternativas": [
+"Empanadas",
+"Sushi",
+"Pizza",
+"Ceviche",
+"Pavo relleno"
+],
+"correcta": 0,
+"dato": "Para el 18 se acompañan con chicha o vino tinto en fondas y ramadas de todo el país."
+},
+{
+"id": "popchile-0023",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué pan chileno se parte en cuatro y suena crujiente al apretarlo?",
+"alternativas": [
+"La marraqueta",
+"La hallulla",
+"El colisa",
+"La chapata",
+"El pan de molde"
+],
+"correcta": 0,
+"dato": "En Valparaíso le dicen pan batido y en Concepción, pan francés. Es el mismo pan."
+},
+{
+"id": "popchile-0026",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Cómo se llama en Chile la comida de media tarde con pan y té?",
+"alternativas": [
+"La once",
+"El desayuno",
+"La cena",
+"El aperitivo",
+"El cuarto tiempo"
+],
+"correcta": 0,
+"dato": "Una teoría dice que once son las letras de aguardiente, que se tomaba a escondidas a esa hora."
+},
+{
+"id": "popchile-0027",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué lleva el pino de una empanada chilena tradicional?",
+"alternativas": [
+"Carne, cebolla, huevo y aceituna",
+"Pollo y choclo",
+"Queso y jamón",
+"Mariscos y cebollín",
+"Piñones, obviamente"
+],
+"correcta": 0,
+"dato": "En muchas casas le agregan pasas, y si van o no es un debate que no tiene fin."
+},
+{
+"id": "popchile-0028",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué modismo chileno significa fiesta o celebración con harta gente?",
+"alternativas": [
+"El carrete",
+"El copete",
+"La once",
+"El pololeo",
+"El velorio"
+],
+"correcta": 0,
+"dato": "Copete es el trago, pololeo es la relación amorosa. Cada modismo tiene su propio departamento."
+},
+{
+"id": "popchile-0029",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué conjunto de huasos, fundado en 1937, es de los más antiguos del folclore chileno?",
+"alternativas": [
+"Los Huasos Quincheros",
+"Los Cuatro Cuartos",
+"Los Perlas",
+"Los de Ramón",
+"Los Cuatro Fantásticos"
+],
+"correcta": 0,
+"dato": "Su repertorio de cuecas y tonadas ayudó a fijar la imagen del huaso con manta y chupalla."
+},
+{
+"id": "popchile-0033",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué humorista chileno creó el personaje del Che Copete?",
+"alternativas": [
+"Ernesto Belloni",
+"Coco Legrand",
+"Bombo Fica",
+"Álvaro Salas",
+"Coco Loco"
+],
+"correcta": 0,
+"dato": "El personaje es un argentino borracho y fanfarrón, y lleva más de treinta años en escena."
+},
+{
+"id": "popchile-0035",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué escritora chilena escribió La Casa de los Espíritus?",
+"alternativas": [
+"Isabel Allende",
+"Marcela Serrano",
+"Diamela Eltit",
+"María Luisa Bombal",
+"Doña Florinda"
+],
+"correcta": 0,
+"dato": "Empezó como una carta a su abuelo moribundo y terminó siendo una novela de cuatrocientas páginas."
+},
+{
+"id": "popchile-0036",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué banda chilena de rock lidera Beto Cuevas?",
+"alternativas": [
+"La Ley",
+"Los Bunkers",
+"Lucybell",
+"Glup",
+"La Cuarta"
+],
+"correcta": 0,
+"dato": "Con su disco Uno ganaron el Grammy 2001 al mejor álbum de rock latino."
+},
+{
+"id": "popchile-0037",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué personaje de 31 Minutos conduce la sección La Nota Verde?",
+"alternativas": [
+"Juan Carlos Bodoque",
+"Tulio Triviño",
+"Policarpo Avendaño",
+"Juanín Juan Harry",
+"Don Francisco"
+],
+"correcta": 0,
+"dato": "Es un conejo rojo de mal genio, aficionado a las apuestas en el hipódromo."
+},
+{
+"id": "popchile-0038",
+"tema": "Cultura pop chilena",
+"pregunta": "¿Qué bebida chilena de fantasía es de color rojo y se vende junto a la Pap?",
+"alternativas": [
+"La Bilz",
+"La Kem",
+"La Cachantún",
+"La Andina",
+"El agua de la llave"
+],
+"correcta": 0,
+"dato": "Se lanzó en Chile en 1905. La Pap, su compañera amarilla con sabor a papaya, llegó en 1927."
+},
+{
+"id": "mito-0003",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Cuál es el libro sagrado del islam?",
+"alternativas": [
+"El Corán",
+"La Torá",
+"La Biblia",
+"El Talmud",
+"El manual de instrucciones"
+],
+"correcta": 0,
+"dato": "Se organiza en 114 capítulos llamados suras, ordenados, a grandes rasgos, de mayor a menor extensión salvo el primero."
+},
+{
+"id": "mito-0005",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Qué dios nórdico maneja el martillo Mjolnir?",
+"alternativas": [
+"Thor",
+"Odín",
+"Loki",
+"Freyr",
+"El maestro carpintero"
+],
+"correcta": 0,
+"dato": "El jueves lleva su nombre en varios idiomas: Thursday viene de Thor's day."
+},
+{
+"id": "mito-0006",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Qué religión fundó Siddhartha Gautama?",
+"alternativas": [
+"El budismo",
+"El hinduismo",
+"El sintoísmo",
+"El taoísmo",
+"El club de la calma"
+],
+"correcta": 0,
+"dato": "Era un príncipe que dejó el palacio a los 29 años tras ver por primera vez la vejez, la enfermedad y la muerte."
+},
+{
+"id": "mito-0007",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Qué criatura de la mitología chilota es un buque fantasma?",
+"alternativas": [
+"El Caleuche",
+"El Trauco",
+"La Pincoya",
+"El Camahueto",
+"El Chupacabras"
+],
+"correcta": 0,
+"dato": "Según la leyenda navega de noche iluminado y con música de fiesta, y puede sumergirse o esfumarse para que nadie lo vea de cerca."
+},
+{
+"id": "mito-0022",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Qué ave mitológica renace de sus propias cenizas?",
+"alternativas": [
+"El fénix",
+"El grifo",
+"El roc",
+"El cuervo de Odín",
+"El pavo de Navidad"
+],
+"correcta": 0,
+"dato": "Según el historiador griego Heródoto, aparecía en Egipto sólo una vez cada quinientos años."
+},
+{
+"id": "mito-0023",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Cuál es el libro sagrado del cristianismo?",
+"alternativas": [
+"La Biblia",
+"El Corán",
+"La Torá",
+"Los Vedas",
+"El manual del auto"
+],
+"correcta": 0,
+"dato": "Es el libro más traducido del mundo: hay al menos partes de ella en más de tres mil idiomas."
+},
+{
+"id": "mito-0024",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Qué dios romano de la guerra da nombre a un planeta?",
+"alternativas": [
+"Marte",
+"Júpiter",
+"Mercurio",
+"Neptuno",
+"El soldadito de plomo"
+],
+"correcta": 0,
+"dato": "Marzo también lleva su nombre: era el mes en que se retomaban las campañas militares."
+},
+{
+"id": "mito-0025",
+"tema": "Mitologia y religiones",
+"pregunta": "¿En qué día descansó Dios según el relato del Génesis?",
+"alternativas": [
+"El tercero",
+"El quinto",
+"El sexto",
+"El séptimo",
+"Nunca, siguió trabajando"
+],
+"correcta": 3,
+"dato": "De ahí viene el sabbat judío, y de esa palabra viene nuestro «sábado»."
+},
+{
+"id": "mito-0026",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Qué criatura mitológica escupe fuego y tiene alas de murciélago?",
+"alternativas": [
+"El dragón",
+"El grifo",
+"La hidra",
+"El basilisco",
+"El pollo asado"
+],
+"correcta": 0,
+"dato": "En Europa es un monstruo a derrotar; en China es benévolo y trae la lluvia."
+},
+{
+"id": "mito-0028",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Qué criatura con cabeza de mujer y cuerpo de león planteaba acertijos?",
+"alternativas": [
+"La esfinge",
+"La quimera",
+"La hidra",
+"La gorgona",
+"La tía preguntona"
+],
+"correcta": 0,
+"dato": "Edipo resolvió el suyo: qué camina en cuatro patas al amanecer, dos al mediodía y tres al atardecer."
+},
+{
+"id": "mito-0029",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Qué religión tiene la Torá como texto central?",
+"alternativas": [
+"El judaísmo",
+"El islam",
+"El hinduismo",
+"El sintoísmo",
+"El club de lectura"
+],
+"correcta": 0,
+"dato": "Son los cinco primeros libros de la Biblia hebrea, los mismos que el Pentateuco cristiano."
+},
+{
+"id": "mito-0032",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Qué criatura de la mitología chilota es una joven que gobierna la abundancia del mar?",
+"alternativas": [
+"La Pincoya",
+"La Fiura",
+"La Voladora",
+"La Condená",
+"La Tía Rica"
+],
+"correcta": 0,
+"dato": "Si baila mirando al mar habrá buena pesca; si baila mirando a la costa, conviene cambiarse de caleta."
+},
+{
+"id": "mito-0033",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Cuántos trabajos debió cumplir Heracles como castigo?",
+"alternativas": [
+"Siete",
+"Diez",
+"Doce",
+"Veinte",
+"Los que le mandó la señora"
+],
+"correcta": 2,
+"dato": "Eran diez al principio, pero le anularon dos por hacer trampa y tuvo que agregar otros."
+},
+{
+"id": "mito-0034",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Qué dios egipcio fue descuartizado y luego reconstruido por su esposa Isis?",
+"alternativas": [
+"Osiris",
+"Ra",
+"Horus",
+"Set",
+"Anubis Pérez"
+],
+"correcta": 0,
+"dato": "Su hermano Set lo repartió por todo Egipto. Isis lo rearmó y quedó como señor del más allá."
+},
+{
+"id": "mito-0035",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Cuáles son los textos sagrados más antiguos del hinduismo?",
+"alternativas": [
+"Los Vedas",
+"El Ramayana",
+"El Mahabharata",
+"Los Puranas",
+"El diario de ayer"
+],
+"correcta": 0,
+"dato": "Se transmitieron oralmente durante siglos antes de escribirse, palabra por palabra."
+},
+{
+"id": "mito-0036",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Qué serpiente gigante rodea el mundo en la mitología nórdica?",
+"alternativas": [
+"Jörmungandr",
+"Fenrir",
+"Nidhogg",
+"Sleipnir",
+"La culebra del jardín"
+],
+"correcta": 0,
+"dato": "Se muerde su propia cola. Cuando la suelte, empieza el Ragnarök."
+},
+{
+"id": "mito-0037",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Qué ruptura dio origen a la Iglesia anglicana en el siglo XVI?",
+"alternativas": [
+"La de Enrique VIII con Roma",
+"La Reforma luterana",
+"El Cisma de Oriente",
+"El Concilio de Trento",
+"Una pelea de vecinos"
+],
+"correcta": 0,
+"dato": "El Papa le negó la anulación de su matrimonio, así que se declaró jefe de su propia iglesia."
+},
+{
+"id": "mito-0038",
+"tema": "Mitologia y religiones",
+"pregunta": "¿Qué criatura del sur de Chile es una cabeza voladora que anuncia desgracias?",
+"alternativas": [
+"El Chonchón",
+"El Camahueto",
+"El Nguruvilú",
+"El Colo Colo",
+"El loro del vecino"
+],
+"correcta": 0,
+"dato": "Se dice que vuela usando sus orejas como alas y que su canto anuncia una muerte cercana."
+},
+{
+"id": "curiosidades-0001",
+"tema": "Curiosidades y records",
+"pregunta": "¿Cuál es el edificio más alto del mundo?",
+"alternativas": [
+"El Burj Khalifa",
+"La Torre Eiffel",
+"El Empire State",
+"La Torre de Shanghái",
+"La Torre Entel"
+],
+"correcta": 0,
+"dato": "Mide 828 metros y está en Dubái. Tiene 163 pisos."
+},
+{
+"id": "curiosidades-0004",
+"tema": "Curiosidades y records",
+"pregunta": "¿Cuál de estos países tiene más habitantes por kilómetro cuadrado?",
+"alternativas": [
+"Bangladesh",
+"Brasil",
+"Canadá",
+"Australia",
+"Mi departamento en verano"
+],
+"correcta": 0,
+"dato": "Tiene más de 170 millones de personas en una superficie que es apenas un quinto de la de Chile."
+},
+{
+"id": "curiosidades-0006",
+"tema": "Curiosidades y records",
+"pregunta": "¿Cuál es el idioma más hablado del mundo como lengua materna?",
+"alternativas": [
+"El chino mandarín",
+"El inglés",
+"El español",
+"El hindi",
+"El chileno"
+],
+"correcta": 0,
+"dato": "El inglés gana si se cuentan los hablantes que lo aprendieron como segunda lengua."
+},
+{
+"id": "curiosidades-0008",
+"tema": "Curiosidades y records",
+"pregunta": "¿Cuál de estos animales produce el sonido más fuerte?",
+"alternativas": [
+"La ballena azul",
+"El león",
+"El elefante",
+"El mono aullador",
+"El vecino del tercero"
+],
+"correcta": 0,
+"dato": "Sus llamados superan los 180 decibeles y viajan cientos de kilómetros bajo el agua. Sólo los chasquidos del cachalote la superan."
+},
+{
+"id": "curiosidades-0009",
+"tema": "Curiosidades y records",
+"pregunta": "¿Cuál es el desierto no polar más seco del planeta?",
+"alternativas": [
+"El desierto de Atacama",
+"El Valle de la Muerte",
+"El Sahara",
+"El Gobi",
+"La cuenta corriente a fin de mes"
+],
+"correcta": 0,
+"dato": "Hay estaciones meteorológicas que han pasado años seguidos sin registrar una gota de lluvia."
+},
+{
+"id": "curiosidades-0011",
+"tema": "Curiosidades y records",
+"pregunta": "¿Cuál es la construcción defensiva más larga del mundo?",
+"alternativas": [
+"La Gran Muralla China",
+"El muro de Adriano",
+"La Línea Maginot",
+"El muro de Berlín",
+"La fila del supermercado"
+],
+"correcta": 0,
+"dato": "Sumando todos sus tramos y ramificaciones supera los 21 mil kilómetros. Y no, no se ve desde la Luna."
+},
+{
+"id": "curiosidades-0012",
+"tema": "Curiosidades y records",
+"pregunta": "¿Cuál es el punto más profundo del océano?",
+"alternativas": [
+"La fosa de las Marianas",
+"La fosa de Atacama",
+"La fosa de Puerto Rico",
+"La fosa de Java",
+"El fondo del lavaplatos"
+],
+"correcta": 0,
+"dato": "Casi 11 mil metros. Si el Everest cupiera adentro, todavía sobrarían dos kilómetros de agua encima."
+},
+{
+"id": "curiosidades-0021",
+"tema": "Curiosidades y records",
+"pregunta": "¿Cuál es el metal más usado en el mundo?",
+"alternativas": [
+"El hierro",
+"El aluminio",
+"El cobre",
+"El zinc",
+"El oro, obvio"
+],
+"correcta": 0,
+"dato": "Representa cerca del noventa por ciento de todo el metal que se produce en el planeta."
+},
+{
+"id": "curiosidades-0023",
+"tema": "Curiosidades y records",
+"pregunta": "¿Qué color aparece en más banderas nacionales que ningún otro?",
+"alternativas": [
+"El rojo",
+"El azul",
+"El verde",
+"El amarillo",
+"El fucsia"
+],
+"correcta": 0,
+"dato": "Está en más de setenta por ciento de las banderas del mundo. El morado, en cambio, casi no aparece."
+},
+{
+"id": "curiosidades-0025",
+"tema": "Curiosidades y records",
+"pregunta": "¿Qué tipo de instrumento musical es el más antiguo que se ha encontrado?",
+"alternativas": [
+"La flauta",
+"El tambor",
+"El arpa",
+"La lira",
+"El acordeón del abuelo"
+],
+"correcta": 0,
+"dato": "Se hallaron flautas de hueso de más de cuarenta mil años en cuevas de Alemania."
+},
+{
+"id": "curiosidades-0026",
+"tema": "Curiosidades y records",
+"pregunta": "¿Cuántos lados tiene un dodecágono?",
+"alternativas": [
+"Diez",
+"Once",
+"Doce",
+"Veinte",
+"Los que quepan"
+],
+"correcta": 2,
+"dato": "Dodeca es doce en griego. Por eso el dodecaedro tiene doce caras."
+},
+{
+"id": "curiosidades-0027",
+"tema": "Curiosidades y records",
+"pregunta": "¿Qué país africano tiene más pirámides que Egipto?",
+"alternativas": [
+"Sudán",
+"Etiopía",
+"Libia",
+"Marruecos",
+"Las Vegas"
+],
+"correcta": 0,
+"dato": "Tiene unas doscientas, contra cerca de 120 en Egipto. Las construyó el antiguo reino de Kush."
+},
+{
+"id": "curiosidades-0030",
+"tema": "Curiosidades y records",
+"pregunta": "¿Cuánto tarda la luz del Sol en llegar a la Tierra?",
+"alternativas": [
+"Un segundo",
+"Ocho minutos",
+"Una hora",
+"Un día",
+"Depende del tráfico"
+],
+"correcta": 1,
+"dato": "Si el Sol se apagara ahora, seguiríamos viéndolo brillar más de ocho minutos."
+},
+{
+"id": "curiosidades-0031",
+"tema": "Curiosidades y records",
+"pregunta": "¿Qué idioma tiene el alfabeto con más letras del mundo?",
+"alternativas": [
+"El jemer",
+"El ruso",
+"El árabe",
+"El griego",
+"El emoji"
+],
+"correcta": 0,
+"dato": "El jemer, que se habla en Camboya, supera los setenta caracteres."
+},
+{
+"id": "curiosidades-0032",
+"tema": "Curiosidades y records",
+"pregunta": "¿Cuál es el país más joven del mundo, independizado en 2011?",
+"alternativas": [
+"Sudán del Sur",
+"Kosovo",
+"Timor Oriental",
+"Montenegro",
+"Ciudad Gótica"
+],
+"correcta": 0,
+"dato": "Se separó de Sudán tras un referéndum en que casi el 99 por ciento votó por la independencia."
+},
+{
+"id": "curiosidades-0033",
+"tema": "Curiosidades y records",
+"pregunta": "¿Cuál es la carretera más larga del mundo?",
+"alternativas": [
+"La Panamericana",
+"La Ruta 66",
+"La Transiberiana",
+"La autopista 1 de Australia",
+"La Alameda"
+],
+"correcta": 0,
+"dato": "Recorre unos treinta mil kilómetros desde Alaska hasta Ushuaia, salvo un tramo selvático en Panamá."
+},
+{
+"id": "curiosidades-0037",
+"tema": "Curiosidades y records",
+"pregunta": "¿Qué país consume más chocolate por habitante?",
+"alternativas": [
+"Suiza",
+"Bélgica",
+"Alemania",
+"Reino Unido",
+"La fábrica de Willy Wonka"
+],
+"correcta": 0,
+"dato": "Cerca de diez kilos por persona al año. Ahí se inventó el chocolate con leche, en 1875."
+},
+{
+"id": "curiosidades-0038",
+"tema": "Curiosidades y records",
+"pregunta": "¿Cuál de estas palabras del diccionario de la RAE es la más larga?",
+"alternativas": [
+"Electroencefalografista",
+"Paralelepípedo",
+"Otorrinolaringólogo",
+"Desoxirribonucleico",
+"Supercalifragilístico"
+],
+"correcta": 0,
+"dato": "Tiene 23 letras. Anticonstitucionalmente, con 23, suele citarse como su rival."
+},
+{
+"id": "marcas-0001",
+"tema": "Marcas y publicidad",
+"pregunta": "¿Qué marca de bebidas usa el rojo y blanco y una tipografía manuscrita?",
+"alternativas": [
+"Coca-Cola",
+"Pepsi",
+"Fanta",
+"Sprite",
+"Bilz y Pap"
+],
+"correcta": 0,
+"dato": "En 1886 se vendía en la fuente de soda de una farmacia de Atlanta, promocionada como tónico."
+},
+{
+"id": "marcas-0002",
+"tema": "Marcas y publicidad",
+"pregunta": "¿Qué marca de comida rápida tiene arcos dorados como símbolo?",
+"alternativas": [
+"McDonald's",
+"Burger King",
+"Wendy's",
+"KFC",
+"La fuente de soda de la esquina"
+],
+"correcta": 0,
+"dato": "Los arcos eran parte de la arquitectura de los locales antes de convertirse en logo."
+},
+{
+"id": "marcas-0005",
+"tema": "Marcas y publicidad",
+"pregunta": "¿Qué marca de tecnología tiene una manzana mordida como logo?",
+"alternativas": [
+"Apple",
+"Android",
+"Samsung",
+"Xiaomi",
+"La frutería"
+],
+"correcta": 0,
+"dato": "La mordida se agregó para que no se confundiera con una cereza al verla en tamaño pequeño."
+},
+{
+"id": "marcas-0008",
+"tema": "Marcas y publicidad",
+"pregunta": "¿Qué cadena de café tiene una sirena verde como logo?",
+"alternativas": [
+"Starbucks",
+"Juan Valdez",
+"Costa Coffee",
+"Dunkin'",
+"La Pincoya"
+],
+"correcta": 0,
+"dato": "La sirena de dos colas viene de un grabado noruego del siglo XVI."
+},
+{
+"id": "marcas-0010",
+"tema": "Marcas y publicidad",
+"pregunta": "¿Qué tipo de producto anuncian tanto Duracell como Energizer con conejitos?",
+"alternativas": [
+"Pilas",
+"Juguetes",
+"Alimento para mascotas",
+"Zapatillas",
+"Conejos"
+],
+"correcta": 0,
+"dato": "El conejo lo estrenó Duracell y Energizer respondió con el suyo. Terminaron repartiéndose el símbolo por continentes."
+},
+{
+"id": "marcas-0012",
+"tema": "Marcas y publicidad",
+"pregunta": "¿Qué figura navideña fue popularizada mundialmente por la publicidad de Coca-Cola?",
+"alternativas": [
+"El Viejo Pascuero vestido de rojo",
+"El árbol de pascua",
+"Los renos",
+"El muérdago",
+"El Grinch"
+],
+"correcta": 0,
+"dato": "No lo inventaron, pero sus avisos desde 1931 fijaron la imagen del gordo de rojo en todo el planeta."
+},
+{
+"id": "marcas-0022",
+"tema": "Marcas y publicidad",
+"pregunta": "¿Qué marca de bebidas es la competencia histórica de Coca-Cola?",
+"alternativas": [
+"Pepsi",
+"Fanta",
+"Sprite",
+"Red Bull",
+"La bebida de la casa"
+],
+"correcta": 0,
+"dato": "Quebró en 1923 y en 1931, y en esos años se le ofreció a Coca-Cola, que no quiso comprarla."
+},
+{
+"id": "marcas-0023",
+"tema": "Marcas y publicidad",
+"pregunta": "¿De qué país es la marca Samsung?",
+"alternativas": [
+"Corea del Sur",
+"Japón",
+"China",
+"Taiwán",
+"Sanhattan"
+],
+"correcta": 0,
+"dato": "Partió en 1938 vendiendo pescado seco y fideos. Llegó a la electrónica treinta años después."
+},
+{
+"id": "marcas-0024",
+"tema": "Marcas y publicidad",
+"pregunta": "¿Qué color identifica históricamente a Ferrari?",
+"alternativas": [
+"El rojo",
+"El azul",
+"El verde",
+"El amarillo",
+"El color del semáforo"
+],
+"correcta": 0,
+"dato": "Era el color que la federación asignaba a los autos italianos de competencia, y se quedó."
+},
+{
+"id": "marcas-0025",
+"tema": "Marcas y publicidad",
+"pregunta": "¿Cuál de estas cadenas de tiendas por departamento es chilena?",
+"alternativas": [
+"Falabella",
+"El Corte Inglés",
+"Liverpool",
+"Macy's",
+"La tienda de la esquina"
+],
+"correcta": 0,
+"dato": "Nació como una sastrería en Santiago en 1889 y hoy opera en varios países de la región."
+},
+{
+"id": "marcas-0029",
+"tema": "Marcas y publicidad",
+"pregunta": "¿Qué marca sueca de autos construyó su reputación sobre la seguridad?",
+"alternativas": [
+"Volvo",
+"Saab",
+"Scania",
+"Koenigsegg",
+"Cinturón de Seguridad S.A."
+],
+"correcta": 0,
+"dato": "Inventó el cinturón de tres puntos en 1959 y liberó la patente para que cualquiera pudiera usarla."
+},
+{
+"id": "marcas-0030",
+"tema": "Marcas y publicidad",
+"pregunta": "¿Qué cadena de comida rápida presume de una receta secreta de once especias?",
+"alternativas": [
+"KFC",
+"McDonald's",
+"Burger King",
+"Popeyes",
+"La abuela"
+],
+"correcta": 0,
+"dato": "La receta se guarda en una bóveda en Kentucky y sólo dos proveedores fabrican partes de la mezcla."
+},
+{
+"id": "marcas-0031",
+"tema": "Marcas y publicidad",
+"pregunta": "¿Qué marca de relojes suizos domina el segmento de lujo?",
+"alternativas": [
+"Rolex",
+"Omega",
+"Tag Heuer",
+"Longines",
+"El reloj de la muñeca"
+],
+"correcta": 0,
+"dato": "Pertenece a una fundación sin dueños particulares, así que no cotiza en bolsa ni publica sus cifras."
+},
+{
+"id": "marcas-0033",
+"tema": "Marcas y publicidad",
+"pregunta": "¿A qué marca pertenece el eslogan Porque yo lo valgo?",
+"alternativas": [
+"L'Oréal",
+"Nivea",
+"Revlon",
+"Avon",
+"Dr. Simi"
+],
+"correcta": 0,
+"dato": "Lo escribió en 1971 una redactora de 23 años, harta de que los avisos de belleza hablaran de gustarle a los hombres."
+},
+{
+"id": "marcas-0035",
+"tema": "Marcas y publicidad",
+"pregunta": "¿Qué empresa japonesa pasó de fabricar naipes a dominar los videojuegos?",
+"alternativas": [
+"Nintendo",
+"Sony",
+"Sega",
+"Konami",
+"Naipes S.A."
+],
+"correcta": 0,
+"dato": "Fundada en 1889. Antes de las consolas probó con taxis, hoteles y comida instantánea, todo sin éxito."
+},
+{
+"id": "marcas-0036",
+"tema": "Marcas y publicidad",
+"pregunta": "¿Qué marca de autos deportivos tiene un toro como emblema?",
+"alternativas": [
+"Lamborghini",
+"Ferrari",
+"Maserati",
+"Bugatti",
+"El corral"
+],
+"correcta": 0,
+"dato": "Su fundador fabricaba tractores y era Tauro. Se metió a los deportivos tras discutir con Enzo Ferrari."
+}
+]
