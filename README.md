@@ -29,8 +29,8 @@ Recargar la pantalla grande sí pierde la partida.
 | `red.js` | Los mensajes entre la pantalla y los teléfonos |
 | `lib/` | qrcode-generator 2.0.4, licencia MIT |
 
-Los teléfonos y la pantalla se hablan por dos servidores MQTT públicos y gratuitos a la vez (EMQX y
-HiveMQ), así que pueden estar en redes distintas. Los mensajes no van cifrados: llevan solo el
+Los teléfonos y la pantalla se hablan por tres servidores MQTT públicos y gratuitos a la vez (shiftr.io,
+EMQX y HiveMQ), así que pueden estar en redes distintas. Los mensajes no van cifrados: llevan solo el
 apodo, la ficha y las jugadas.
 
 Las preguntas ya usadas se guardan en el navegador de la pantalla grande. Cuando se acaban,

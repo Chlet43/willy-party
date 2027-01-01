@@ -54,7 +54,7 @@
 <p id="aviso" role="status"></p>
 
 <script type="module">
-import { abrirRed } from "./red.js";
+import { abrirRed } from "./red.js?v=3";
 
 const $ = (id) => document.getElementById(id);
 const memoria = {
@@ -67,7 +67,7 @@ if (!miId) {
   miId = Math.random().toString(36).slice(2) + Date.now().toString(36);
   memoria.set("id", miId);
 }
-let red = null, entro = false, ultimo = 0, numero = null, elegido, finBarra = 0;
+let red = null, entro = false, hayRed = false, ultimo = 0, numero = null, elegido, finBarra = 0;
 
 $("nombre").value = memoria.get("nombre") || "";
 $("sala").value = location.hash.slice(1).toUpperCase();
@@ -77,10 +77,15 @@ $("entrada").onsubmit = (e) => {
   e.preventDefault();
   memoria.set("nombre", $("nombre").value.trim());
   red?.cerrar();
-  entro = false;
+  entro = hayRed = false;
   ultimo = Date.now();
   $("aviso").textContent = "Conectando…";
-  red = abrirRed($("sala").value.trim().toUpperCase(), miId, (de, m) => { if (de === "pc") { ultimo = Date.now(); recibir(m); } }, (hay) => hay && saludar());
+  red = abrirRed($("sala").value.trim().toUpperCase(), miId, (de, m) => { if (de === "pc") { ultimo = Date.now(); recibir(m); } }, (hay) => {
+    hayRed = hay;
+    if (!hay) return;
+    if (!entro) $("aviso").textContent = "Buscando la sala…";
+    saludar();
+  });
   despierto();
 };
 
@@ -101,7 +106,9 @@ function volver(texto) {
 setInterval(() => {
   if (!red) return;
   const callada = Date.now() - ultimo;
-  if (!entro && callada > 20000) return volver("No encontré esa sala. Revisa que siga abierta en la pantalla y que tengas internet.");
+  if (!entro && callada > 20000) return volver(hayRed
+    ? "No encontré esa sala. Recarga la pantalla grande y escanea el código nuevo."
+    : "Esta red no deja conectar. Prueba con los datos móviles u otra WiFi.");
   if (entro && callada > 9000) {
     $("aviso").textContent = "Se cortó. Reconectando…";
     ultimo = Date.now();

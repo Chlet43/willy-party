@@ -113,8 +113,10 @@
 <script type="module">
 import { Partida, CASILLAS, TIPOS, PREMIOS } from "./motor.js";
 import { crearBanco } from "./juegos.js";
-import { abrirRed } from "./red.js";
+import { abrirRed } from "./red.js?v=3";
 
+// Subirla en cada publicacion, aqui y en los import de red.js: los telefonos guardan 10 minutos la pagina vieja.
+const VERSION = 3;
 const MAX = 6, SILENCIO = 9000; // ms sin señales para dar un telefono por desconectado
 const FICHAS = [..."🐷🐢🦊🐸🐼🦁🐙🦄🐵🐧"];
 const COLORES = ["#ff6b6b", "#4dabf7", "#51cf66", "#ffa94d", "#e599f7", "#3bc9db"];
@@ -212,14 +214,14 @@ function abrirSala() {
     $("estado-red").textContent = hay ? "" : "Problema de conexión. Revisa internet; sigo intentando.";
     if (!hay || $("qr").firstChild) return;
     const url = new URL("control.html", location.href);
-    url.search = "";
+    url.search = "?v=" + VERSION;
     const corta = url.host + url.pathname;
     url.hash = sala;
     const qr = qrcode(0, "M");
     qr.addData(url.href);
     qr.make();
     $("qr").innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
-    $("direccion").innerHTML = `${esc(corta)}<br>Sala <b>${sala}</b>`;
+    $("direccion").innerHTML = `${esc(corta)}<br>Sala <b>${sala}</b> <small>v${VERSION}</small>`;
   });
 }
 

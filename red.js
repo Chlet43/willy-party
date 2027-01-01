@@ -1,7 +1,12 @@
-// Mensajes entre la pantalla y los telefonos por dos servidores MQTT publicos a la vez: si uno falla, sigue el otro.
+// Mensajes entre la pantalla y los telefonos por tres servidores MQTT publicos a la vez: si uno falla, siguen los otros.
 // No usa WebRTC: entre datos moviles y WiFi necesita un retransmisor, y los de PeerJS ya no existen.
 // shortcut: son publicos y sin cifrar (viajan apodos y jugadas), usar un servidor propio si algun dia viaja algo privado.
-const SERVIDORES = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"];
+// shiftr usa el puerto 443, que pasa por redes que bloquean los otros dos; su clave publica es public/public.
+const SERVIDORES = [
+  { url: "wss://public.cloud.shiftr.io/", clave: ["public", "public"] },
+  { url: "wss://broker.emqx.io:8084/mqtt" },
+  { url: "wss://broker.hivemq.com:8884/mqtt" },
+];
 const utf = new TextEncoder(), deUtf = new TextDecoder();
 
 const texto = (s) => { const b = utf.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
@@ -33,9 +38,9 @@ export const leerPublicacion = (c) => JSON.parse(deUtf.decode(c.slice(2 + (c[0] 
 // yo: nombre propio dentro de la sala. alLlegar(de, mensaje). alCambiar(hayConexion).
 export function abrirRed(sala, yo, alLlegar, alCambiar = () => {}) {
   const tema = (quien) => `willyparty-chlet43/${sala}/${quien}`;
-  const ultimos = new Map(); // de -> numero del ultimo mensaje: lo repetido por el otro servidor se descarta
+  const ultimos = new Map(); // de -> numero del ultimo mensaje: lo repetido por otro servidor se descarta
   let serie = 0, cerrada = false;
-  const lineas = SERVIDORES.map((url) => ({ url, ws: null, lista: false, oido: 0 }));
+  const lineas = SERVIDORES.map((s) => ({ ...s, ws: null, lista: false, oido: 0 }));
 
   function conectar(l) {
     if (l.ws) { l.ws.onclose = l.ws.onmessage = l.ws.onopen = null; l.ws.close(); }
@@ -44,7 +49,8 @@ export function abrirRed(sala, yo, alLlegar, alCambiar = () => {}) {
     const ws = (l.ws = new WebSocket(l.url, "mqtt"));
     ws.binaryType = "arraybuffer";
     let resto = new Uint8Array();
-    ws.onopen = () => ws.send(paquete(0x10, [...texto("MQTT"), 4, 2, 0, 60, ...texto("wp" + Math.random().toString(36).slice(2, 14))]));
+    ws.onopen = () => ws.send(paquete(0x10, [...texto("MQTT"), 4, l.clave ? 0xc2 : 2, 0, 60,
+      ...texto("wp" + Math.random().toString(36).slice(2, 14)), ...(l.clave ?? []).flatMap(texto)]));
     ws.onclose = () => { l.lista = false; avisar(); };
     ws.onmessage = (e) => {
       l.oido = Date.now();
