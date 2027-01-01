@@ -1,4 +1,6 @@
 // Los minijuegos. jugar(p, js) devuelve un puntaje de 0 a 1 por jugador, en el mismo orden.
+// El ultimo dato de p.pedir dice como juega el jugador virtual (ver Partida.pedir en motor.js).
+import { NUMEROS, MENTIRAS, DILEMAS } from "./tablas.js?v=5";
 
 const EMOJIS = [..."🍎🍌🍇🍉🍓🍍🥑🌽🍕🍔🌭🍩🍪🎂🍿🚗🚲🚀🚁⛵🎸🎺🥁🎨🎯⚽🏀🎾🌵🌻🍄🌈⚡🔥🐶🐱🐸🐵🐧🐙🦋🐝🐢🦖"];
 
@@ -36,7 +38,8 @@ async function pregunta(p, js) {
   const pinta = () => p.io.escena({ ...base, fin, celdas: alts.map((a) => ({ t: a.t })) });
   pinta();
   const elegidas = await Promise.all(js.map(async (j) => {
-    const v = await p.pedir(j, { titulo: q.pregunta, cols: 1, botones: alts.map((a, i) => ({ v: i, t: a.t })) }, MS);
+    const v = await p.pedir(j, { titulo: q.pregunta, cols: 1, botones: alts.map((a, i) => ({ v: i, t: a.t })) }, MS,
+      { v: alts.findIndex((a) => a.ok), acierto: 0.5, demora: [5000, 13000] });
     const queda = fin - Date.now();
     estados[j.id] = "✋";
     pinta();
@@ -74,7 +77,7 @@ async function ordenar(p, js) {
           ...mezcla.flatMap((x, i) => (puestos.includes(i) ? [] : [{ v: i, t: x.texto }])),
           ...(puestos.length ? [{ v: "deshacer", t: "↩️ Deshacer", c: "suave" }] : []),
         ],
-      }, fin - Date.now());
+      }, fin - Date.now(), { v: lleno ? "listo" : mezcla.indexOf(bien[puestos.length]), acierto: lleno ? 1 : 0.6, demora: [1500, 4000] });
       if (v === null || v === "listo") break;
       puestos = v === "deshacer" ? puestos.slice(0, -1) : [...puestos, v];
     }
@@ -117,7 +120,8 @@ async function carrera(p, js, { titulo, texto, tablas, ms, responder }) {
 }
 
 function intruso(p, js) {
-  const tablas = p.baraja(INTRUSOS).slice(0, 3).map(({ regla, si, no }) => {
+  const tablas = [0, 1, 2].map(() => {
+    const { regla, si, no } = p.banco.intruso(p);
     const malo = p.uno(no);
     return { regla, malo, celdas: p.baraja([malo, ...p.baraja(si).slice(0, 5)]) };
   });
@@ -127,7 +131,7 @@ function intruso(p, js) {
     responder: async (j, t, cual, fin) => {
       const v = await p.pedir(j, {
         titulo: "¿Cuál no pertenece?", ayuda: cual, cols: 2, botones: t.celdas.map((x) => ({ v: x, t: x })),
-      }, fin - Date.now());
+      }, fin - Date.now(), { v: t.malo, acierto: 0.6, demora: [3000, 8000] });
       return v === null ? null : v === t.malo;
     },
   });
@@ -145,7 +149,9 @@ function iguales(p, js) {
       while (Date.now() < fin) {
         const v = await p.pedir(j, {
           titulo: "Toca los dos iguales", ayuda, cols: 4, botones: t.map((x, i) => ({ v: i, t: x, c: i === sel ? "sel" : "" })),
-        }, fin - Date.now());
+        }, fin - Date.now(), {
+          v: t.findIndex((x, i) => i !== sel && (sel === null ? t.indexOf(x) !== t.lastIndexOf(x) : x === t[sel])), acierto: 0.6, demora: [1200, 3000],
+        });
         if (v === null) return null;
         if (sel === null) sel = v;
         else if (sel === v) sel = null;
@@ -218,7 +224,7 @@ async function vasos(p, js) {
   const elegidos = await Promise.all(js.map(async (j) => {
     const v = await p.pedir(j, {
       titulo: "¿En qué vaso está?", cols: N, botones: pos.map((_, i) => ({ v: i, t: String(i + 1) })),
-    }, MS);
+    }, MS, { v: pos[bola], acierto: 0.5, demora: [1500, 5000] });
     estados[j.id] = "✋";
     pinta({ fin });
     return v;
@@ -289,7 +295,7 @@ async function colores(p, js) {
     const bien = await Promise.all(vivos.map(async (i) => {
       const v = await p.pedir(js[i], {
         titulo: "Repite los colores", cols: 2, largo: serie.length, botones: COLORES.map((t, n) => ({ v: n, t, c: "c" + n })),
-      }, ms);
+      }, ms, { v: [...serie], acierto: 0.85, demora: [2000, 5000] });
       estados[js[i].id] = "✋";
       pinta(pide);
       return !!v && serie.every((c, n) => c === v[n]);
@@ -305,6 +311,230 @@ async function colores(p, js) {
   return superadas.map((n) => n / tope);
 }
 
+// El telefono mide su propia reaccion: asi la demora de la red no decide quien gana.
+async function reflejos(p, js) {
+  const VUELTAS = 3;
+  const puntos = js.map(() => 0);
+  for (let k = 1; k <= VUELTAS; k++) {
+    const espera = p.azar(2000, 6000), estados = {};
+    const pinta = (texto) => p.io.escena({ icono: "🚦", titulo: `Vuelta ${k} de ${VUELTAS}`, texto, estados });
+    pinta("Toca el teléfono apenas se ponga verde.\n¡No te adelantes!");
+    const tiempos = await Promise.all(js.map((j) => p.pedir(j, { titulo: "Toca cuando se ponga verde", cols: 1, reflejo: espera, botones: [] },
+      espera + 5000, { v: () => p.azar(300, 700), acierto: 1, demora: [espera + 300, espera + 700] })));
+    tiempos.forEach((t, i) => {
+      puntos[i] += t === null || t < 0 ? 0 : Math.max(0.05, 1 - t / 1000) / VUELTAS;
+      estados[js[i].id] = t === null ? "😴" : t < 0 ? "¡Muy pronto!" : `${(t / 1000).toFixed(2)} s`;
+    });
+    pinta("");
+    await p.io.pausa(2800);
+  }
+  return puntos;
+}
+
+const parejo = (s) => s.normalize("NFD").replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
+
+async function mentiroso(p, js) {
+  const q = p.banco.mentira(p), ESCRIBIR = 60000, VOTAR = 30000;
+  let fin = Date.now() + ESCRIBIR, estados = {};
+  const pinta = (mas) => p.io.escena({ titulo: q.pregunta, estados, ...mas });
+  const falsas = p.baraja(q.falsas);
+  pinta({ fin, texto: "Inventa en tu teléfono una respuesta falsa que parezca verdad" });
+  const textos = await Promise.all(js.map(async (j) => {
+    const v = await p.pedir(j, { titulo: q.pregunta, ayuda: "Inventa una mentira creíble", cols: 1, entrada: { tipo: "texto", max: 30 }, botones: [] },
+      ESCRIBIR, { v: () => falsas.pop(), acierto: 1, demora: [4000, 9000] });
+    estados[j.id] = "✍️";
+    pinta({ fin, texto: "Inventa en tu teléfono una respuesta falsa que parezca verdad" });
+    return v;
+  }));
+  // Dos mentiras iguales son una sola opcion con dos autores; escribir la verdad no cuenta como mentira.
+  const ops = [{ t: q.verdad, de: [], ok: true }];
+  textos.forEach((t, i) => {
+    if (!t || !parejo(t)) return;
+    const igual = ops.find((o) => parejo(o.t) === parejo(t));
+    if (igual) igual.de.push(i);
+    else ops.push({ t, de: [i] });
+  });
+  while (ops.length < 4 && falsas.length) {
+    const t = falsas.pop();
+    if (!ops.some((o) => parejo(o.t) === parejo(t))) ops.push({ t, de: [] });
+  }
+  const todas = p.baraja(ops), buena = todas.findIndex((o) => o.ok);
+  fin = Date.now() + VOTAR;
+  estados = {};
+  const celdas = todas.map((o) => ({ t: o.t }));
+  const pide = { fin, cols: 2, celdas, texto: "¿Cuál es la verdadera?" };
+  pinta(pide);
+  const votos = await Promise.all(js.map(async (j, i) => {
+    const v = await p.pedir(j, {
+      titulo: "¿Cuál es la verdadera?", ayuda: q.pregunta, cols: 1,
+      botones: todas.flatMap((o, n) => (!o.ok && o.de.includes(i) ? [] : [{ v: n, t: o.t }])),
+    }, VOTAR, { v: buena, acierto: 0.35, demora: [3000, 8000] });
+    estados[j.id] = "✋";
+    pinta(pide);
+    return v;
+  }));
+  const puntos = js.map((_, i) => (votos[i] === buena ? 2 : 0)
+    + votos.filter((v, k) => k !== i && v !== null && !todas[v].ok && todas[v].de.includes(i)).length);
+  js.forEach((j, i) => (estados[j.id] = `${votos[i] === buena ? "✅" : "❌"} ${puntos[i]}`));
+  pinta({
+    cols: 2, texto: "2 puntos por acertar y 1 por cada uno que engañaste",
+    celdas: todas.map((o, n) => {
+      const cayeron = votos.flatMap((v, i) => (v === n ? [js[i].ficha] : [])).join("");
+      const autor = o.ok ? "La verdad" : o.de.length ? "Inventó " + o.de.map((i) => js[i].nombre).join(" y ") : "Inventó la máquina";
+      return { t: o.t, d: `${autor}${cayeron ? " · votó " + cayeron : ""}`, c: o.ok ? "bien" : "" };
+    }),
+  });
+  await p.io.pausa(9000);
+  return puntos.map((n) => n / (js.length + 1));
+}
+
+async function masomenos(p, js) {
+  const { pregunta: titulo, n } = p.banco.numero(p), MS = 30000, fin = Date.now() + MS, estados = {};
+  const pinta = (mas) => p.io.escena({ titulo, estados, ...mas });
+  pinta({ fin, texto: "Escribe un número en tu teléfono. Gana el más cercano" });
+  const v = await Promise.all(js.map(async (j) => {
+    const x = await p.pedir(j, { titulo, cols: 1, entrada: { tipo: "numero", max: 9 }, botones: [] }, MS,
+      { v: () => Math.round(n * (n > 1400 && n < 2100 ? p.azar(97, 103) : p.azar(60, 140)) / 100), acierto: 1, demora: [4000, 9000] });
+    estados[j.id] = "✋";
+    pinta({ fin, texto: "Escribe un número en tu teléfono. Gana el más cercano" });
+    return x;
+  }));
+  const num = (x) => x.toLocaleString("es-CL", { useGrouping: !(titulo.includes("año") && x < 2100) });
+  js.forEach((j, i) => (estados[j.id] = v[i] === null ? "–" : num(v[i])));
+  pinta({ cols: 1, grande: true, celdas: [{ t: num(n), c: "bien" }] });
+  await p.io.pausa(5000);
+  const lejos = v.map((x) => (x === null ? Infinity : Math.abs(x - n)));
+  return lejos.map((d) => (d === Infinity ? 0 : (1 + lejos.filter((o) => o > d).length) / js.length));
+}
+
+async function mayoria(p, js) {
+  const VUELTAS = 3, MS = 15000;
+  const puntos = js.map(() => 0);
+  for (let k = 0; k < VUELTAS; k++) {
+    const { ops } = p.banco.dilema(p), fin = Date.now() + MS, estados = {};
+    const pinta = (mas) => p.io.escena({ titulo: "¿Qué elegirá la mayoría?", cols: 2, grande: true, estados, celdas: ops.map((t) => ({ t })), ...mas });
+    pinta({ fin });
+    const v = await Promise.all(js.map(async (j) => {
+      const x = await p.pedir(j, { titulo: "¿Qué elegirá la mayoría?", cols: 1, botones: ops.map((t, i) => ({ v: i, t })) }, MS, { demora: [1500, 5000] });
+      estados[j.id] = "✋";
+      pinta({ fin });
+      return x;
+    }));
+    const votos = [0, 1].map((o) => v.filter((x) => x === o).length);
+    v.forEach((x, i) => {
+      if (x !== null) puntos[i] += votos[x] > votos[1 - x] ? 1 : votos[x] === votos[1 - x] ? 0.5 : 0;
+      estados[js[i].id] = x === null ? "–" : ops[x];
+    });
+    pinta({
+      texto: votos[0] === votos[1] ? "¡Empate! Medio punto" : "",
+      celdas: ops.map((t, i) => ({ t, d: `${votos[i]} ${votos[i] === 1 ? "voto" : "votos"}`, c: votos[i] > votos[1 - i] ? "bien" : "" })),
+    });
+    await p.io.pausa(3200);
+  }
+  return puntos.map((n) => n / VUELTAS);
+}
+
+async function cuantos(p, js) {
+  const VUELTAS = 2, MS = 12000;
+  const puntos = js.map(() => 0);
+  for (let k = 0; k < VUELTAS; k++) {
+    const tipos = p.baraja(EMOJIS).slice(0, 4), cual = tipos[0], n = p.azar(5, 10), estados = {};
+    const todos = p.baraja([...Array(n).fill(cual), ...Array.from({ length: 27 - n }, () => p.uno(tipos.slice(1)))]);
+    const dibujos = (marca) => todos.map((t) => ({ t, c: marca && t === cual ? "bien" : "" }));
+    p.io.escena({ titulo: "¡Cuenta rápido!", cols: 9, celdas: dibujos(), grande: true });
+    await p.io.pausa(4500);
+    const fin = Date.now() + MS, desde = n - p.azar(0, 4);
+    const pinta = (mas) => p.io.escena({ titulo: `¿Cuántos ${cual} había?`, estados, ...mas });
+    pinta({ fin, icono: cual });
+    const v = await Promise.all(js.map(async (j) => {
+      const x = await p.pedir(j, {
+        titulo: `¿Cuántos ${cual} había?`, cols: 5, botones: [0, 1, 2, 3, 4].map((i) => ({ v: desde + i, t: String(desde + i) })),
+      }, MS, { v: n, acierto: 0.4, demora: [2000, 6000] });
+      estados[j.id] = "✋";
+      pinta({ fin, icono: cual });
+      return x;
+    }));
+    v.forEach((x, i) => {
+      const falla = x === null ? 9 : Math.abs(x - n);
+      puntos[i] += falla === 0 ? 1 : falla === 1 ? 0.4 : 0;
+      estados[js[i].id] = `${x ?? "–"} ${falla === 0 ? "✅" : "❌"}`;
+    });
+    pinta({ titulo: `Había ${n}`, cols: 9, grande: true, celdas: dibujos(true) });
+    await p.io.pausa(4000);
+  }
+  return puntos.map((n) => n / VUELTAS);
+}
+
+function engano(p, js) {
+  const NOMBRES = ["Rojo", "Azul", "Verde", "Amarillo"];
+  const tablas = Array.from({ length: 8 }, () => {
+    const [dice, tinta] = p.baraja([0, 1, 2, 3]);
+    return { dice, tinta };
+  });
+  return carrera(p, js, {
+    titulo: "El color engañoso", tablas, ms: 40000,
+    responder: async (j, t, cual, fin) => {
+      const v = await p.pedir(j, {
+        titulo: NOMBRES[t.dice].toUpperCase(), tinta: t.tinta, ayuda: `¿De qué color está escrito? · ${cual}`, cols: 2,
+        botones: NOMBRES.map((x, i) => ({ v: i, t: x })),
+      }, fin - Date.now(), { v: t.tinta, acierto: 0.8, demora: [1500, 3200] });
+      return v === null ? null : v === t.tinta;
+    },
+  });
+}
+
+async function globo(p, js) {
+  const TOPE = 10, MS = 9000;
+  const puntos = js.map(() => 0);
+  let dentro = js.map((_, i) => i), n = 1;
+  const estados = () => Object.fromEntries(js.map((j, i) => [j.id, dentro.includes(i) ? "🎈" : `✋ ${puntos[i]}`]));
+  while (dentro.length && n < TOPE) {
+    const fin = Date.now() + MS;
+    p.io.escena({ icono: "🎈", tam: 3 + n * 0.6, titulo: `Vale ${n}`, texto: "¿Inflas o te plantas?", fin, estados: estados() });
+    const v = await Promise.all(dentro.map((i) => p.pedir(js[i], {
+      titulo: `El globo vale ${n}`, ayuda: "Si revienta, pierdes todo", cols: 1,
+      botones: [{ v: "inflar", t: "🎈 Inflar", c: "principal" }, { v: "plantar", t: `✋ Plantarme con ${n}` }],
+    }, MS, { v: p.azar(2, 7) > n ? "inflar" : "plantar", acierto: 1, demora: [1000, 3500] })));
+    const siguen = dentro.filter((_, k) => v[k] === "inflar");
+    dentro.forEach((i) => { if (!siguen.includes(i)) puntos[i] = n; });
+    dentro = siguen;
+    if (!dentro.length) break;
+    if (Math.random() < 0.06 + n * 0.035) {
+      p.io.escena({ icono: "💥", tam: 9, titulo: "¡Reventó!", estados: { ...estados(), ...Object.fromEntries(dentro.map((i) => [js[i].id, "💥 0"])) } });
+      await p.io.pausa(3000);
+      return puntos.map((x) => x / TOPE);
+    }
+    n++;
+  }
+  dentro.forEach((i) => (puntos[i] = n));
+  dentro = [];
+  p.io.escena({ icono: "🎈", tam: 3 + n * 0.6, titulo: "¡Nadie más infla!", estados: estados() });
+  await p.io.pausa(2500);
+  return puntos.map((x) => x / TOPE);
+}
+
+async function foto(p, js) {
+  const VUELTAS = 2, MS = 16000;
+  const puntos = js.map(() => 0);
+  for (let k = 0; k < VUELTAS; k++) {
+    const ops = p.baraja(EMOJIS).slice(0, 8), buena = p.azar(0, 7), desde = Date.now(), fin = desde + MS, estados = {};
+    const pinta = () => p.io.escena({ titulo: "¿Qué es?", foto: { t: ops[buena], desde, ms: MS }, texto: "Mientras antes aciertes, más ganas. Hay un solo intento", fin, estados });
+    pinta();
+    const r = await Promise.all(js.map(async (j) => {
+      const v = await p.pedir(j, { titulo: "¿Qué es?", ayuda: "Un solo intento", cols: 4, botones: ops.map((t, i) => ({ v: i, t })) },
+        MS, { v: buena, acierto: 0.75, demora: [6000, 12000] });
+      const queda = fin - Date.now();
+      estados[j.id] = "✋";
+      pinta();
+      return v === buena ? rapidez(queda, MS) : 0;
+    }));
+    r.forEach((x, i) => { puntos[i] += x / VUELTAS; estados[js[i].id] = x ? "✅" : "❌"; });
+    p.io.escena({ icono: ops[buena], tam: 9, estados });
+    await p.io.pausa(2800);
+  }
+  return puntos;
+}
+
 export const JUEGOS = {
   pregunta: { icono: "⚡", nombre: "Pregunta relámpago", que: "acierta y sé el más rápido", jugar: pregunta },
   ordenar: { icono: "📏", nombre: "A ordenar", que: "pon los cinco en su lugar", jugar: ordenar },
@@ -314,10 +544,18 @@ export const JUEGOS = {
   vasos: { icono: "🥤", nombre: "¿Dónde quedó?", que: "no pierdas de vista la moneda", jugar: vasos },
   bomba: { icono: "💣", nombre: "La bomba", que: "abre cajas y no explotes", jugar: bomba },
   colores: { icono: "🎨", nombre: "Los colores", que: "repite la serie, que crece cada vez", jugar: colores },
+  reflejos: { icono: "🚦", nombre: "Reflejos", que: "toca apenas se ponga verde", jugar: reflejos },
+  mentiroso: { icono: "🤥", nombre: "El mentiroso", que: "inventa una mentira y descubre la verdad", jugar: mentiroso },
+  masomenos: { icono: "📊", nombre: "Más o menos", que: "gana el número más cercano", jugar: masomenos },
+  mayoria: { icono: "👥", nombre: "La mayoría", que: "elige lo mismo que los demás", jugar: mayoria },
+  cuantos: { icono: "👀", nombre: "¿Cuántos hay?", que: "cuenta antes de que desaparezcan", jugar: cuantos },
+  engano: { icono: "🌈", nombre: "El color engañoso", que: "toca el color de la letra, no lo que dice", jugar: engano },
+  globo: { icono: "🎈", nombre: "El globo", que: "infla y plántate antes de que reviente", jugar: globo },
+  foto: { icono: "🔍", nombre: "Foto borrosa", que: "reconócela antes que los demás", jugar: foto },
 };
 export const PARA_TODOS = Object.keys(JUEGOS);
-export const PARA_UNO = ["pregunta", "ordenar", "intruso", "iguales", "vasos", "colores"];
-export const PARA_DUELO = ["pregunta", "intruso", "iguales", "bomba", "colores"];
+export const PARA_UNO = ["pregunta", "ordenar", "intruso", "iguales", "vasos", "colores", "reflejos", "cuantos", "engano", "globo", "foto"];
+export const PARA_DUELO = ["pregunta", "intruso", "iguales", "bomba", "colores", "reflejos", "masomenos", "engano", "globo", "foto"];
 
 // `vistas` es un Set con los id ya usados; `guardar` lo deja en el navegador.
 export function crearBanco(preguntas, sets, vistas = new Set(), guardar = () => {}) {
@@ -332,5 +570,10 @@ export function crearBanco(preguntas, sets, vistas = new Set(), guardar = () => 
     guardar(vistas);
     return x;
   };
-  return { pregunta: sacar(preguntas), ordenar: sacar(sets) };
+  const con = (clave, lista, arma = (x) => x) => sacar(lista.map((x, i) => ({ id: `${clave}-${i}`, ...arma(x) })));
+  return {
+    pregunta: sacar(preguntas), ordenar: sacar(sets),
+    intruso: con("intruso", INTRUSOS), mentira: con("mentira", MENTIRAS),
+    numero: con("numero", NUMEROS, ([pregunta, n]) => ({ pregunta, n })), dilema: con("dilema", DILEMAS, (ops) => ({ ops })),
+  };
 }

@@ -1,8 +1,8 @@
 // node prueba.mjs — juega partidas completas con jugadores automaticos y revisa las reglas.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { Partida, CASILLAS, PREMIOS, MAX_PREMIOS } from "./motor.js";
-import { JUEGOS, crearBanco } from "./juegos.js";
+import { Partida, CASILLAS, PREMIOS, MAX_PREMIOS } from "./motor.js?v=5";
+import { JUEGOS, crearBanco } from "./juegos.js?v=5";
 import { publicacion, separar, leerPublicacion } from "./red.js";
 
 const leer = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
@@ -25,16 +25,19 @@ function crear(n, rondas, elegir) {
     },
     pedir: async (id, vista) => {
       const libres = vista.botones.filter((b) => !b.off);
-      assert(libres.length, "sin botones: " + vista.titulo);
+      assert(libres.length || vista.entrada || vista.reflejo, "sin botones: " + vista.titulo);
       assert.equal(new Set(vista.botones.map((b) => b.v)).size, vista.botones.length, "valores repetidos");
       return elegir(id, vista, libres);
     },
   };
   const jugadores = Array.from({ length: n }, (_, i) => ({ id: "j" + i, nombre: "J" + i, ficha: "🐷" }));
+  if (n === 2) jugadores.push({ id: "bot", nombre: "Robi", ficha: "🤖", bot: true });
   return new Partida({ jugadores, rondas, io, banco: crearBanco(preguntas, sets) });
 }
 const unoDe = (libres) => libres[Math.floor(Math.random() * libres.length)].v;
 const alAzar = (_, vista, libres) => (Math.random() < 0.05 ? null
+  : vista.entrada ? (vista.entrada.tipo === "texto" ? "mentira " + Math.floor(Math.random() * 3) : Math.floor(Math.random() * 3000))
+  : vista.reflejo ? Math.floor(Math.random() * 1200) - 100
   : vista.largo ? Array.from({ length: vista.largo }, () => unoDe(libres)) : unoDe(libres));
 
 for (let k = 0; k < 300; k++) {
@@ -63,10 +66,10 @@ const bien = (j, v, libres) => {
   const par = libres.find((b) => libres.some((c) => c.v !== b.v && c.t === b.t) && b !== sel);
   return par.v;
 };
+const personas = (p) => p.js.filter((j) => !j.bot).sort((a, b) => a.id.localeCompare(b.id));
 for (const id of ["pregunta", "ordenar", "iguales"]) {
   const p = crear(2, 1, bien);
-  p.js.sort((a, b) => a.id.localeCompare(b.id));
-  const [a, b] = await JUEGOS[id].jugar(p, p.js);
+  const [a, b] = await JUEGOS[id].jugar(p, personas(p));
   assert(a > 0.95, `${id}: acertar todo dio ${a}`);
   assert.equal(b, 0, `${id}: no responder dio ${b}`);
 }
@@ -79,12 +82,42 @@ for (const id of ["pregunta", "ordenar", "iguales"]) {
   for (const n of [1, 2]) {
     let serie = [], turnos = 0;
     const p = crear(2, 1, (j) => { turnos++; const v = serie; if (j === "j0") serie = []; return j === "j0" ? v : null; });
-    p.js.sort((a, b) => a.id.localeCompare(b.id));
     p.io.escena = (e) => { const i = e.celdas.findIndex((c) => c.c.includes("luz")); if (i >= 0) serie.push(i); };
-    const pts = await JUEGOS.colores.jugar(p, p.js.slice(0, n));
+    const pts = await JUEGOS.colores.jugar(p, personas(p).slice(0, n));
     assert.deepEqual(pts, n === 1 ? [1] : [0.1, 0]);
     assert.equal(turnos, n === 1 ? 6 : 2);
   }
+}
+for (const [id, x] of Object.entries(JUEGOS)) for (let k = 0; k < 100; k++) {
+  const p = crear(2 + (k % 5), 1, alAzar);
+  const pts = await x.jugar(p, p.js);
+  assert(pts.length === p.js.length && pts.every((n) => n >= 0 && n <= 1), `${id}: puntajes ${pts}`);
+}
+{ // Los juegos nuevos, con respuestas conocidas de tres personas
+  const con = async (id, elegir) => JUEGOS[id].jugar(...((p) => [p, personas(p)])(crear(3, 1, elegir)));
+  const numero = { j0: 0, j1: 1e9, j2: null };
+  const cerca = await con("masomenos", (j) => numero[j]);
+  assert(cerca[0] > cerca[1] && cerca[1] > 0 && cerca[2] === 0, `masomenos ${cerca}`);
+  assert.deepEqual(await con("mayoria", (j) => (j === "j2" ? 1 : 0)), [1, 1, 0]);
+  const reflejo = await con("reflejos", (j) => ({ j0: 250, j1: 600, j2: -1 })[j]);
+  assert(reflejo[0] > reflejo[1] && reflejo[1] > 0 && reflejo[2] === 0, `reflejos ${reflejo}`);
+  // j0 inventa y los otros dos caen: 2 puntos de 4. Nadie ve su propia mentira entre las opciones.
+  const miente = await con("mentiroso", (j, v, libres) => {
+    if (v.entrada) return j === "j0" ? "Zanahoria cósmica" : null;
+    const mia = libres.find((b) => b.t === "Zanahoria cósmica");
+    assert.equal(!mia, j === "j0");
+    return j === "j0" ? null : mia.v;
+  });
+  assert.deepEqual(miente, [0.5, 0, 0]);
+}
+{ // el jugador virtual solo entra en las partidas de dos y nunca usa el telefono
+  const p = crear(2, 1, (id, v, libres) => { assert.notEqual(id, "bot"); return alAzar(id, v, libres); });
+  let juegos = 0;
+  const de = p.minijuegoDeTodos.bind(p);
+  p.minijuegoDeTodos = () => { juegos++; return de(); };
+  await p.jugar();
+  assert.equal(p.js.length, 3);
+  assert.equal(juegos, 3, "un minijuego despues de cada turno");
 }
 { // dos mensajes pegados que llegan de a pedacitos
   const a = { m: "ñandú 🐷" }, b = { m: "x".repeat(20000) }, listos = [];

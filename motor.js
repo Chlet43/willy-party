@@ -5,7 +5,7 @@
 // io.escena(e)            -> lo que se ve al centro de la pantalla
 // io.pintar(partida)      -> cambio algo del tablero o del marcador
 // io.pausa(ms)
-import { JUEGOS, PARA_TODOS, PARA_UNO, PARA_DUELO } from "./juegos.js";
+import { JUEGOS, PARA_TODOS, PARA_UNO, PARA_DUELO } from "./juegos.js?v=5";
 
 export const CASILLAS = [..."SMCGRQMTAGDMCRMBQGTCAMDRGQCTMA"];
 export const TIPOS = {
@@ -24,7 +24,7 @@ export const PREMIOS = {
 export const PRECIO_ESTRELLA = 20;
 export const MAX_PREMIOS = 3;
 const N = CASILLAS.length;
-const PAGO = [10, 6, 4, 2, 1, 1];
+const PAGO = [5, 3, 2, 1, 1, 1]; // hay un minijuego por turno: pagar mas infla las monedas
 const PENSAR = 45000;
 
 export class Partida {
@@ -58,7 +58,14 @@ export class Partida {
     this.io.escena({ icono, titulo, texto });
     await this.io.pausa(ms);
   }
-  async pedir(j, vista, ms = PENSAR) { return this.io.pedir(j.id, vista, ms); }
+  // El jugador virtual (j.bot) no tiene telefono: elige `v` con probabilidad `acierto` y, si no, al azar.
+  async pedir(j, vista, ms = PENSAR, { v, acierto = 0.6, demora = [900, 1800] } = {}) {
+    if (!j.bot) return this.io.pedir(j.id, vista, ms);
+    await this.io.pausa(this.azar(...demora));
+    if (v !== undefined && Math.random() < acierto) return typeof v === "function" ? v() : v;
+    const alguna = () => this.uno(vista.botones.filter((b) => !b.off)).v;
+    return vista.largo ? Array.from({ length: vista.largo }, alguna) : alguna();
+  }
   quien(j) { return `${j.ficha} ${j.nombre}`; }
   rivales(j) { return this.js.filter((x) => x !== j); }
   async elegirRival(j, titulo, lista = this.rivales(j)) {
@@ -70,16 +77,18 @@ export class Partida {
   ranking() {
     return [...this.js].sort((a, b) => b.estrellas - a.estrellas || b.monedas - a.monedas);
   }
-  moverEstrella(desde) { this.estrella = (desde + this.azar(8, N - 8)) % N || 1; }
+  moverEstrella(desde) { this.estrella = (desde + this.azar(6, 14)) % N || 1; }
 
   // ---- partida ----
   async jugar() {
     for (this.ronda = 1; this.ronda <= this.rondas; this.ronda++) {
       const ultima = this.ronda === this.rondas;
       await this.decir(ultima ? "🔥" : "🎉", ultima ? "¡Última ronda!" : `Ronda ${this.ronda} de ${this.rondas}`);
-      for (const j of this.js) await this.turnoDe(j);
-      this.turno = null;
-      await this.minijuegoDeTodos();
+      for (const j of this.js) {
+        await this.turnoDe(j);
+        this.turno = null;
+        await this.minijuegoDeTodos();
+      }
     }
     this.io.pintar(this);
     this.io.escena({ podio: this.ranking() });
@@ -181,7 +190,7 @@ export class Partida {
     const v = await this.pedir(j, {
       titulo: `¿Compras la estrella por ${PRECIO_ESTRELLA} monedas?`, cols: 1,
       botones: [{ v: "si", t: "⭐ ¡Comprar!", c: "principal" }, { v: "no", t: "Ahora no" }],
-    });
+    }, PENSAR, { v: "si", acierto: 1 });
     if (v === "no") return; // si no alcanzo a responder se compra: es lo que casi siempre conviene
     j.monedas -= PRECIO_ESTRELLA;
     j.estrellas++;

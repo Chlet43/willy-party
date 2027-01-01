@@ -32,6 +32,10 @@
   .c0{ background:#ef4444; } .c1{ background:#3b82f6; } .c2{ background:#22c55e; } .c3{ background:#facc15; }
   .c0,.c1,.c2,.c3{ min-height:24vh; font-size:44px; }
   .c0:active,.c1:active,.c2:active,.c3:active{ filter:brightness(1.5); }
+  .t0{ color:#ff5c5c; } .t1{ color:#5aa2ff; } .t2{ color:#34d36d; } .t3{ color:#facc15; }
+  .t0,.t1,.t2,.t3{ font-size:52px; font-weight:900; }
+  .reflejo{ min-height:55vh; font-size:36px; background:#8f2a2a; }
+  .reflejo.ya{ background:#22c55e; }
   #ayuda{ text-align:center; opacity:.85; white-space:pre-line; line-height:1.4; }
   #espera{ margin:auto; text-align:center; font-size:22px; font-weight:700; }
   #barra{ height:8px; border-radius:9px; background:var(--carta); overflow:hidden; }
@@ -57,7 +61,7 @@
 <p id="aviso" role="status"></p>
 
 <script type="module">
-import { abrirRed } from "./red.js?v=4";
+import { abrirRed } from "./red.js?v=5";
 
 const $ = (id) => document.getElementById(id);
 const memoria = {
@@ -70,7 +74,7 @@ if (!miId) {
   miId = Math.random().toString(36).slice(2) + Date.now().toString(36);
   memoria.set("id", miId);
 }
-let red = null, entro = false, hayRed = false, ultimo = 0, numero = null, elegido, finBarra = 0;
+let red = null, entro = false, hayRed = false, ultimo = 0, numero = null, elegido, finBarra = 0, semaforo = 0;
 
 $("nombre").value = memoria.get("nombre") || "";
 $("sala").value = location.hash.slice(1).toUpperCase();
@@ -155,7 +159,9 @@ function recibir(m) {
 
 function dibujar(v) {
   const toques = []; // solo se usa cuando v.largo pide una serie
+  clearTimeout(semaforo);
   $("titulo").textContent = v.titulo;
+  $("titulo").className = v.tinta === undefined ? "" : "t" + v.tinta;
   $("ayuda").textContent = v.largo ? `0 de ${v.largo}` : v.ayuda || "";
   $("ayuda").hidden = !v.ayuda && !v.largo;
   $("botones").style.gridTemplateColumns = `repeat(${v.cols},minmax(0,1fr))`;
@@ -179,13 +185,54 @@ function dibujar(v) {
     };
     return x;
   }));
-  $("barra").hidden = !v.ms;
+  if (v.entrada) ponerEntrada(v);
+  if (v.reflejo) ponerReflejo(v);
+  $("barra").hidden = !v.ms || !!v.reflejo;
   // Varias vistas seguidas pueden compartir un mismo reloj: ahi la barra sigue, no se rellena.
   if (v.ms && Math.abs(Date.now() + v.ms - finBarra) > 700) {
     finBarra = Date.now() + v.ms;
     $("barra").firstElementChild.getAnimations().forEach((a) => a.cancel());
     $("barra").firstElementChild.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], { duration: v.ms, fill: "forwards" });
   }
+}
+
+function mandar(v, valor) {
+  elegido = valor;
+  red.enviar("pc", { n: v.n, v: valor });
+  $("botones").querySelectorAll("button,input").forEach((o) => (o.disabled = true));
+}
+
+function ponerEntrada(v) {
+  const numero = v.entrada.tipo === "numero";
+  const f = document.createElement("form"), i = document.createElement("input"), b = document.createElement("button");
+  i.maxLength = v.entrada.max;
+  i.autocomplete = "off";
+  i.required = true;
+  i.setAttribute("aria-label", "Tu respuesta");
+  if (numero) { i.inputMode = "numeric"; i.pattern = "[0-9]+"; i.oninput = () => (i.value = i.value.replace(/\D/g, "")); }
+  b.textContent = "Enviar";
+  b.className = "principal";
+  f.append(i, b);
+  f.onsubmit = (e) => {
+    e.preventDefault();
+    if (i.value.trim()) mandar(v, numero ? Number(i.value) : i.value);
+  };
+  $("botones").replaceChildren(f);
+}
+
+function ponerReflejo(v) {
+  let desde = 0;
+  const b = document.createElement("button");
+  b.className = "reflejo";
+  b.textContent = "Espera…";
+  b.onpointerdown = () => { if (!b.disabled) mandar(v, desde ? Math.round(performance.now() - desde) : -1); };
+  $("botones").replaceChildren(b);
+  semaforo = setTimeout(() => {
+    if (b.disabled) return;
+    b.classList.add("ya");
+    b.textContent = "¡YA!";
+    desde = performance.now();
+  }, v.reflejo);
 }
 </script>
 </body>
