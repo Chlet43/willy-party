@@ -109,32 +109,32 @@
   </div>
 </div>
 
-<script src="lib/peerjs.min.js"></script>
 <script src="lib/qrcode.js"></script>
 <script type="module">
 import { Partida, CASILLAS, TIPOS, PREMIOS } from "./motor.js";
 import { crearBanco } from "./juegos.js";
+import { abrirRed } from "./red.js";
 
-const MAX = 6, PREFIJO = "willyparty-";
+const MAX = 6, SILENCIO = 9000; // ms sin señales para dar un telefono por desconectado
 const FICHAS = [..."🐷🐢🦊🐸🐼🦁🐙🦄🐵🐧"];
 const COLORES = ["#ff6b6b", "#4dabf7", "#51cf66", "#ffa94d", "#e599f7", "#3bc9db"];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-const gente = new Map();      // id del telefono -> { id, nombre, ficha, color, conn }
+const gente = new Map();      // id del telefono -> { id, nombre, ficha, color, visto, vivo }
 const pendientes = new Map(); // id -> { n, vista, fin, resolver, reloj }
-let partida = null, numero = 0, finEscena = null, terminada = false;
+let red, partida = null, numero = 0, finEscena = null, terminada = false;
 
 // ---- telefonos ---------------------------------------------------------------
 
-const conectado = (g) => !!g?.conn?.open;
+const conectado = (g) => !!g?.vivo;
 
 function enviar(id) {
   const g = gente.get(id);
   if (!conectado(g)) return;
   const j = partida?.js.find((x) => x.id === id);
   const e = pendientes.get(id);
-  g.conn.send({
+  red.enviar(id, {
     yo: {
       nombre: g.nombre, ficha: g.ficha, color: g.color,
       ...(j && { monedas: j.monedas, estrellas: j.estrellas, premios: j.premios.map((p) => PREMIOS[p].icono).join(" ") }),
@@ -163,21 +163,21 @@ function pedir(id, vista, ms) {
   });
 }
 
-function recibir(conn, m) {
-  if (typeof m !== "object" || !m) return;
-  if (m.ping) return conn.send({ pong: 1 });
-  if (m.hola) return entrar(conn, m.hola);
-  const e = pendientes.get(conn.jugador);
-  if (!e || e.n !== m.n || gente.get(conn.jugador)?.conn !== conn) return;
-  if (e.vista.botones.some((b) => b.v === m.v && !b.off)) e.resolver(m.v);
+function recibir(id, m) {
+  if (!/^\w{1,40}$/.test(id)) return;
+  if (m.hola) return entrar(id, m.hola);
+  const e = pendientes.get(id);
+  if (e?.n === m.n && e.vista.botones.some((b) => b.v === m.v && !b.off)) e.resolver(m.v);
 }
 
-function entrar(conn, { id, nombre }) {
-  if (typeof id !== "string" || typeof nombre !== "string" || !nombre.trim()) return;
+// El telefono saluda cada 2,5 s: sirve para entrar, para volver y para recuperar un mensaje perdido.
+function entrar(id, { nombre }) {
+  if (typeof nombre !== "string" || !nombre.trim()) return;
+  nombre = nombre.trim().slice(0, 12);
   let g = gente.get(id);
   if (!g) {
-    if (partida) return conn.send({ error: "La partida ya empezó. Espera la próxima." });
-    if (gente.size >= MAX) return conn.send({ error: `Ya están los ${MAX} jugadores.` });
+    if (partida) return red.enviar(id, { error: "La partida ya empezó. Espera la próxima." });
+    if (gente.size >= MAX) return red.enviar(id, { error: `Ya están los ${MAX} jugadores.` });
     const usados = [...gente.values()];
     g = {
       id, ficha: FICHAS.find((f) => !usados.some((u) => u.ficha === f)),
@@ -185,31 +185,32 @@ function entrar(conn, { id, nombre }) {
     };
     gente.set(id, g);
   }
-  if (!partida) g.nombre = nombre.trim().slice(0, 12);
-  const vieja = g.conn;
-  g.conn = conn;
-  conn.jugador = id;
-  if (vieja && vieja !== conn) vieja.close();
-  if (partida) { enviar(id); pintar(partida); } else dibujarSala();
+  g.visto = Date.now();
+  if (g.vivo && (partida || g.nombre === nombre)) return enviar(id);
+  g.vivo = true;
+  if (!partida) g.nombre = nombre;
+  if (partida) pintar(partida); else dibujarSala();
 }
 
-function salir(conn) {
-  const g = gente.get(conn.jugador);
-  if (g?.conn !== conn) return; // ya volvio a entrar con otra conexion
-  if (partida) return pintar(partida);
-  pendientes.delete(g.id);
-  gente.delete(g.id);
-  dibujarSala();
-}
+setInterval(() => {
+  const mudos = [...gente.values()].filter((g) => g.vivo && Date.now() - g.visto > SILENCIO);
+  if (!mudos.length) return;
+  for (const g of mudos) {
+    g.vivo = false;
+    if (!partida) { pendientes.delete(g.id); gente.delete(g.id); }
+  }
+  if (partida) pintar(partida); else dibujarSala();
+}, 2000);
 
 // ---- sala --------------------------------------------------------------------
 
 function abrirSala() {
   const letras = "ABCDEFGHJKLMNPQRSTUVWXYZ";
   const sala = Array.from({ length: 5 }, () => letras[Math.floor(Math.random() * letras.length)]).join("");
-  const peer = new Peer(PREFIJO + sala);
-  peer.on("open", () => {
-    $("estado-red").textContent = "";
+  $("estado-red").textContent = "Conectando…";
+  red = abrirRed(sala, "pc", recibir, (hay) => {
+    $("estado-red").textContent = hay ? "" : "Problema de conexión. Revisa internet; sigo intentando.";
+    if (!hay || $("qr").firstChild) return;
     const url = new URL("control.html", location.href);
     url.search = "";
     const corta = url.host + url.pathname;
@@ -219,16 +220,6 @@ function abrirSala() {
     qr.make();
     $("qr").innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
     $("direccion").innerHTML = `${esc(corta)}<br>Sala <b>${sala}</b>`;
-  });
-  peer.on("connection", (conn) => {
-    conn.on("data", (m) => recibir(conn, m));
-    conn.on("close", () => salir(conn));
-    conn.on("error", () => salir(conn));
-  });
-  peer.on("disconnected", () => setTimeout(() => !peer.destroyed && peer.reconnect(), 2000));
-  peer.on("error", (e) => {
-    if (e.type === "unavailable-id") { peer.destroy(); abrirSala(); }
-    else if (e.type !== "peer-unavailable") $("estado-red").textContent = "Problema de conexión. Revisa internet; sigo intentando.";
   });
 }
 

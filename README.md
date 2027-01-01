@@ -26,10 +26,12 @@ Recargar la pantalla grande sí pierde la partida.
 | `motor.js` | Reglas: casillas, premios, estrellas, tienda y duelos |
 | `juegos.js` | Los siete minijuegos y las tablas de El intruso |
 | `datos/` | Preguntas y listas para ordenar, copiadas del Jeopardy |
-| `lib/` | PeerJS 1.5.5 y qrcode-generator 2.0.4, ambas con licencia MIT |
+| `red.js` | Los mensajes entre la pantalla y los teléfonos |
+| `lib/` | qrcode-generator 2.0.4, licencia MIT |
 
-Los teléfonos se conectan directo a la pantalla (WebRTC). El servidor público de PeerJS solo los
-presenta, y retransmite si la red no permite la conexión directa.
+Los teléfonos y la pantalla se hablan por dos servidores MQTT públicos y gratuitos a la vez (EMQX y
+HiveMQ), así que pueden estar en redes distintas. Los mensajes no van cifrados: llevan solo el
+apodo, la ficha y las jugadas.
 
 Las preguntas ya usadas se guardan en el navegador de la pantalla grande. Cuando se acaban,
 vuelven a empezar.

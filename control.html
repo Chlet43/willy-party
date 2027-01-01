@@ -53,8 +53,9 @@
 <div id="espera" hidden></div>
 <p id="aviso" role="status"></p>
 
-<script src="lib/peerjs.min.js"></script>
-<script>
+<script type="module">
+import { abrirRed } from "./red.js";
+
 const $ = (id) => document.getElementById(id);
 const memoria = {
   get: (k) => { try { return localStorage.getItem("willyparty-" + k); } catch { return null; } },
@@ -66,7 +67,7 @@ if (!miId) {
   miId = Math.random().toString(36).slice(2) + Date.now().toString(36);
   memoria.set("id", miId);
 }
-let peer, conn, dentro = false, ultimo = 0, numero = null, finBarra = 0;
+let red = null, entro = false, ultimo = 0, numero = null, elegido, finBarra = 0;
 
 $("nombre").value = memoria.get("nombre") || "";
 $("sala").value = location.hash.slice(1).toUpperCase();
@@ -75,30 +76,20 @@ $("caja-sala").hidden = !!$("sala").value;
 $("entrada").onsubmit = (e) => {
   e.preventDefault();
   memoria.set("nombre", $("nombre").value.trim());
-  dentro = true;
-  conectar();
+  red?.cerrar();
+  entro = false;
+  ultimo = Date.now();
+  $("aviso").textContent = "Conectando…";
+  red = abrirRed($("sala").value.trim().toUpperCase(), miId, (de, m) => { if (de === "pc") { ultimo = Date.now(); recibir(m); } }, (hay) => hay && saludar());
   despierto();
 };
 
-function conectar() {
-  peer?.destroy();
-  ultimo = Date.now();
-  $("aviso").textContent = "Conectando…";
-  const este = (peer = new Peer());
-  este.on("open", () => {
-    if (este !== peer) return;
-    const c = (conn = este.connect("willyparty-" + $("sala").value.trim().toUpperCase(), { reliable: true }));
-    c.on("open", () => c.send({ hola: { id: miId, nombre: $("nombre").value } }));
-    c.on("data", (m) => { if (c === conn) { ultimo = Date.now(); recibir(m); } });
-  });
-  este.on("error", (e) => {
-    if (este === peer && e.type === "peer-unavailable") volver("No encontré esa sala. Escanea de nuevo el código.");
-  });
-}
+const saludar = () => red?.enviar("pc", { hola: { nombre: $("nombre").value } });
 
 function volver(texto) {
-  dentro = false;
-  peer.destroy();
+  red.cerrar();
+  red = null;
+  numero = null;
   $("entrada").hidden = false;
   $("caja-sala").hidden = false;
   $("yo").hidden = $("barra").hidden = $("espera").hidden = true;
@@ -106,22 +97,28 @@ function volver(texto) {
   $("aviso").textContent = texto;
 }
 
-// El telefono corta la conexion al bloquearse: si no hay respuesta, se vuelve a entrar solo.
+// El telefono corta la conexion al bloquearse: si la pantalla no contesta, se vuelve a entrar solo.
 setInterval(() => {
-  if (!dentro) return;
-  if (conn?.open) conn.send({ ping: 1 });
-  if (Date.now() - ultimo > 9000) conectar();
+  if (!red) return;
+  const callada = Date.now() - ultimo;
+  if (!entro && callada > 20000) return volver("No encontré esa sala. Revisa que siga abierta en la pantalla y que tengas internet.");
+  if (entro && callada > 9000) {
+    $("aviso").textContent = "Se cortó. Reconectando…";
+    ultimo = Date.now();
+    red.reconectar();
+  }
+  saludar();
 }, 2500);
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden || !dentro) return;
+  if (document.hidden || !red) return;
   despierto();
-  if (!conn?.open) conectar();
+  if (Date.now() - ultimo > 5000) { ultimo = Date.now(); red.reconectar(); }
 });
 function despierto() { navigator.wakeLock?.request("screen").catch(() => {}); }
 
 function recibir(m) {
-  if (m.pong) return;
   if (m.error) return volver(m.error);
+  entro = true;
   $("aviso").textContent = "";
   $("entrada").hidden = true;
   const { yo, vista } = m;
@@ -136,7 +133,11 @@ function recibir(m) {
   $("espera").textContent = m.espera + " 👀";
   $("vista").style.display = vista ? "contents" : "none";
   if (!vista) { numero = null; $("barra").hidden = true; return; }
-  if (vista.n === numero) return; // la misma pregunta: no redibujar bajo el dedo
+  if (vista.n === numero) { // la misma pregunta: no redibujar bajo el dedo
+    if (elegido !== undefined) red.enviar("pc", { n: numero, v: elegido }); // la respuesta no llego
+    return;
+  }
+  elegido = undefined;
   if (numero === null) navigator.vibrate?.(120);
   numero = vista.n;
   dibujar(vista);
@@ -155,8 +156,8 @@ function dibujar(v) {
     x.textContent = b.t;
     if (b.d) x.append(Object.assign(document.createElement("small"), { textContent: b.d }));
     x.onclick = () => {
-      if (!conn?.open) return;
-      conn.send({ n: v.n, v: b.v });
+      elegido = b.v;
+      red.enviar("pc", { n: v.n, v: b.v });
       x.classList.add("sel");
       $("botones").querySelectorAll("button").forEach((o) => (o.disabled = true));
     };

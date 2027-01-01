@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { Partida, CASILLAS, PREMIOS, MAX_PREMIOS } from "./motor.js";
 import { JUEGOS, crearBanco } from "./juegos.js";
+import { publicacion, separar, leerPublicacion } from "./red.js";
 
 const leer = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
 const preguntas = leer("datos/preguntas.json"), sets = leer("datos/ordenar.json");
@@ -71,5 +72,16 @@ for (const id of ["pregunta", "ordenar", "iguales"]) {
   const p = crear(4, 1, alAzar);
   const pts = await JUEGOS.bomba.jugar(p, p.js);
   assert.deepEqual([...pts].sort(), [0, 0.25, 0.5, 1]);
+}
+{ // dos mensajes pegados que llegan de a pedacitos
+  const a = { m: "ñandú 🐷" }, b = { m: "x".repeat(20000) }, listos = [];
+  const todo = [...publicacion("sala/pc", a), ...publicacion("sala/pc", b)];
+  let resto = new Uint8Array(), l;
+  for (let i = 0; i < todo.length; i += 7001 - (i ? 0 : 7000)) {
+    [l, resto] = separar(new Uint8Array([...resto, ...todo.slice(i, i + 7001 - (i ? 0 : 7000))]));
+    listos.push(...l);
+  }
+  assert.equal(resto.length, 0);
+  assert.deepEqual(listos.map((p) => leerPublicacion(p.cuerpo)), [a, b]);
 }
 console.log("Todo bien: 300 partidas completas");
