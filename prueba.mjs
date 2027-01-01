@@ -1,9 +1,10 @@
 // node prueba.mjs — juega partidas completas con jugadores automaticos y revisa las reglas.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { Partida, CASILLAS, PREMIOS, MAX_PREMIOS } from "./motor.js?v=6";
-import { JUEGOS, crearBanco } from "./juegos.js?v=6";
-import { EJEMPLOS } from "./tablas.js?v=6";
+import { Partida, CASILLAS, PREMIOS, MAX_PREMIOS } from "./motor.js?v=7";
+import { JUEGOS, crearBanco } from "./juegos.js?v=7";
+import { EJEMPLOS } from "./tablas.js?v=7";
+import { Carrera, INFANTILES, META } from "./infantil.js?v=7";
 import { publicacion, separar, leerPublicacion } from "./red.js";
 
 const leer = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
@@ -12,9 +13,10 @@ const vistos = new Set();
 
 for (const q of preguntas) assert(q.alternativas[q.correcta], q.id);
 
-function crear(n, rondas, elegir) {
+function crear(n, rondas, elegir, Juego = Partida) {
   const io = {
     pausa: async () => {},
+    voz: (t) => assert(t && !t.includes("undefined"), t),
     escena: (e) => { if (e.titulo) vistos.add(e.titulo); },
     pintar: (p) => {
       for (const j of p.js) {
@@ -32,8 +34,8 @@ function crear(n, rondas, elegir) {
     },
   };
   const jugadores = Array.from({ length: n }, (_, i) => ({ id: "j" + i, nombre: "J" + i, ficha: "🐷" }));
-  if (n === 2) jugadores.push({ id: "bot", nombre: "Robi", ficha: "🤖", bot: true });
-  return new Partida({ jugadores, rondas, io, banco: crearBanco(preguntas, sets) });
+  if (n === 2 && Juego === Partida) jugadores.push({ id: "bot", nombre: "Robi", ficha: "🤖", bot: true });
+  return new Juego({ jugadores, rondas, io, banco: crearBanco(preguntas, sets) });
 }
 const unoDe = (libres) => libres[Math.floor(Math.random() * libres.length)].v;
 const alAzar = (_, vista, libres) => (Math.random() < 0.05 ? null
@@ -145,6 +147,33 @@ for (const [id, x] of Object.entries(JUEGOS)) for (let k = 0; k < 100; k++) {
   p.ejemplo = (id) => { veces.push(id); return de(id); };
   await p.jugar();
   assert.deepEqual([...veces].sort(), Object.keys(JUEGOS).sort());
+}
+{ // Carrera infantil: termina siempre, gana quien llega, y todos los juegos dan puntajes validos
+  for (let k = 0; k < 200; k++) {
+    const p = crear(2 + (k % 5), 0, alAzar, Carrera);
+    let fin;
+    const escena = p.io.escena;
+    p.io.escena = (e) => { if (e.podio) fin = e; escena(e); };
+    await p.jugar();
+    assert(fin.podio[0].pos >= META && fin.podio[0].pos === Math.max(...p.js.map((j) => j.pos)));
+  }
+  for (const [id, x] of Object.entries(INFANTILES)) for (let k = 0; k < 50; k++) {
+    const p = crear(2 + (k % 5), 0, alAzar, Carrera), pts = await x.jugar(p, p.js);
+    assert(p.ejemplos[id] && pts.length === p.js.length && pts.every((n) => n >= 0 && n <= 1), `${id}: ${pts}`);
+  }
+  const avanza = async (...pts) => { const p = crear(pts.length, 0, alAzar, Carrera); await p.avanzar(pts); return p.js.map((j) => j.pos); };
+  assert.deepEqual(await avanza(0.9, 0.5, 0.2), [2, 1, 0]);
+  assert.deepEqual(await avanza(0.4, 0), [2, 1]);
+  assert.deepEqual(await avanza(1, 1, 0.3), [2, 2, 1]);
+  assert.deepEqual(await avanza(0, 0), [1, 1]);
+  // j0 toca los cinco correctos; j1, cinco veces el mismo
+  const p = crear(2, 0, (j, v, libres) => {
+    const van = libres.filter((b) => v.titulo.endsWith(b.t)).map((b) => b.v);
+    return j === "j0" ? van : Array(5).fill(van[0]);
+  }, Carrera);
+  p.js.sort((a, b) => a.id.localeCompare(b.id));
+  const [a, b] = await INFANTILES.juntar.jugar(p, p.js);
+  assert(a > 0.95 && b > 0.15 && b < 0.25, `juntar ${a} ${b}`);
 }
 { // dos mensajes pegados que llegan de a pedacitos
   const a = { m: "ñandú 🐷" }, b = { m: "x".repeat(20000) }, listos = [];

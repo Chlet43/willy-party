@@ -75,6 +75,17 @@
   .cinta{ background:var(--oro); color:#241c00; border-radius:9em; padding:.2em 1.2em; font-size:1.2em; font-weight:800; }
   .foto{ overflow:hidden; border-radius:.3em; background:#fff; font-size:8em; line-height:1; padding:.25em .4em; }
   .foto i{ display:block; font-style:normal; animation:aclara linear both; }
+  .sombra i{ filter:brightness(0); animation:none; }
+  body.infantil{ background:linear-gradient(#1b5f93 0%,#23724f 55%,#2c6b2f 100%) fixed; }
+  .infantil .casilla{ display:none; }
+  .infantil #centro{ grid-area:1/1/7/12; padding:1em 2em; }
+  .infantil #marcador{ flex-direction:column; gap:.4em; }
+  .carril{ display:flex; align-items:center; gap:1.4em; font-size:1.3em; border:2px solid var(--c); border-radius:.9em; background:rgba(0,0,0,.22); padding:.15em .8em; }
+  .carril b{ width:6em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .carril.mudo b::before{ content:"📵 "; }
+  .carril span{ font-size:2em; }
+  .pista{ flex:1; position:relative; height:2.9em; background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 2px,transparent 2px 10%); }
+  .pista i{ position:absolute; top:50%; font-style:normal; font-size:2.2em; line-height:1; transform:translate(-50%,-50%); transition:left 1.4s ease-in-out; }
   @keyframes aclara{ from{ filter:blur(.55em); } to{ filter:blur(0); } }
   .bien{ background:var(--bien); } .mal{ background:var(--mal); } .sel{ background:rgba(255,212,94,.35); border-color:var(--oro); }
   .estados{ display:flex; gap:.6em; flex-wrap:wrap; justify-content:center; }
@@ -97,9 +108,13 @@
   </div>
   <div>
     <h1>Willy Party</h1>
-    <p style="font-size:1.3em;margin-top:.4em">Escanea el código con tu teléfono para jugar. Si son dos, se suma Robi 🤖</p>
+    <p id="bajada" style="font-size:1.3em;margin-top:.4em"></p>
     <div id="sala"></div>
     <div class="fila">
+      <select id="modo" aria-label="Juego">
+        <option value="tablero">🎲 Tablero</option>
+        <option value="infantil">🐄 Infantil</option>
+      </select>
       <select id="rondas" aria-label="Rondas">
         <option value="5">5 rondas</option>
         <option value="10" selected>10 rondas</option>
@@ -120,17 +135,22 @@
 
 <script src="lib/qrcode.js"></script>
 <script type="module">
-import { Partida, CASILLAS, TIPOS, PREMIOS } from "./motor.js?v=6";
-import { crearBanco } from "./juegos.js?v=6";
-import { abrirRed } from "./red.js?v=6";
+import { Partida, CASILLAS, TIPOS, PREMIOS } from "./motor.js?v=7";
+import { crearBanco } from "./juegos.js?v=7";
+import { Carrera, META } from "./infantil.js?v=7";
+import { abrirRed } from "./red.js?v=7";
 
 // Subirla en cada publicacion, aqui y en los import de red.js: los telefonos guardan 10 minutos la pagina vieja.
-const VERSION = 6;
+const VERSION = 7;
 const MAX = 6, SILENCIO = 9000; // ms sin señales para dar un telefono por desconectado
 const FICHAS = [..."🐷🐢🦊🐸🐼🦁🐙🦄🐵🐧"];
+const GRANJA = [..."🐮🐷🐔🐴🐑🦆🐰🐶🐱🐐"];
 const COLORES = ["#ff6b6b", "#4dabf7", "#51cf66", "#ffa94d", "#e599f7", "#3bc9db"];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+const infantil = () => $("modo").value === "infantil";
+const fichas = () => (infantil() ? GRANJA : FICHAS);
 
 const gente = new Map();      // id del telefono -> { id, nombre, ficha, color, visto, vivo }
 const pendientes = new Map(); // id -> { n, vista, fin, resolver, reloj }
@@ -148,7 +168,7 @@ function enviar(id) {
   red.enviar(id, {
     yo: {
       nombre: g.nombre, ficha: g.ficha, color: g.color,
-      ...(j && { monedas: j.monedas, estrellas: j.estrellas, premios: j.premios.map((p) => PREMIOS[p].icono).join(" ") }),
+      ...(j && !partida.infantil && { monedas: j.monedas, estrellas: j.estrellas, premios: j.premios.map((p) => PREMIOS[p].icono).join(" ") }),
     },
     espera: terminada ? "¡Se acabó! Mira el podio en la pantalla"
       : partida?.turno && partida.turno.id !== id ? `Juega ${partida.turno.nombre}` : "Mira la pantalla",
@@ -200,7 +220,7 @@ function entrar(id, { nombre }) {
     if (gente.size >= MAX) return red.enviar(id, { error: `Ya están los ${MAX} jugadores.` });
     const usados = [...gente.values()];
     g = {
-      id, ficha: FICHAS.find((f) => !usados.some((u) => u.ficha === f)),
+      id, ficha: fichas().find((f) => !usados.some((u) => u.ficha === f)),
       color: COLORES.find((c) => !usados.some((u) => u.color === c)),
     };
     gente.set(id, g);
@@ -243,6 +263,14 @@ function abrirSala() {
   });
 }
 
+function cambiarModo() {
+  document.body.classList.toggle("infantil", infantil());
+  $("rondas").hidden = infantil();
+  $("bajada").textContent = "Escanea el código con tu teléfono para jugar. " + (infantil() ? "Sube el volumen: la pantalla habla 🔊" : "Si son dos, se suma Robi 🤖");
+  [...gente.values()].forEach((g, i) => (g.ficha = fichas()[i]));
+  dibujarSala();
+}
+
 function dibujarSala() {
   const lista = [...gente.values()];
   $("sala").innerHTML = Array.from({ length: MAX }, (_, i) => lista[i]
@@ -250,7 +278,7 @@ function dibujarSala() {
     : `<div class="silla" style="opacity:.45">Libre</div>`).join("");
   $("empezar").disabled = lista.length < 2;
   for (const g of lista) {
-    const botones = FICHAS.map((f) => ({ v: f, t: f, c: f === g.ficha ? "sel" : "", off: lista.some((x) => x !== g && x.ficha === f) }));
+    const botones = fichas().map((f) => ({ v: f, t: f, c: f === g.ficha ? "sel" : "", off: lista.some((x) => x !== g && x.ficha === f) }));
     pedir(g.id, { titulo: "Elige tu ficha", ayuda: "Cuando estén todos, aprieten Empezar en la pantalla", cols: 5, botones }).then((f) => {
       if (partida || !f || !gente.has(g.id)) return;
       g.ficha = f;
@@ -273,7 +301,18 @@ CASILLAS.forEach((c, i) => {
   $("tablero").append(d);
 });
 
+function pintarCarrera(p) {
+  if (!$("marcador").firstChild) $("marcador").innerHTML = p.js.map((j) => `
+    <div class="carril" style="--c:${j.color}"><b>${esc(j.nombre)}</b><div class="pista"><i id="t-${j.id}">${j.ficha}</i></div><span>🏁</span></div>`).join("");
+  for (const j of p.js) {
+    $("t-" + j.id).style.left = `${(Math.min(j.pos, META) / META) * 100}%`;
+    $("t-" + j.id).closest(".carril").classList.toggle("mudo", !conectado(gente.get(j.id)));
+  }
+  enviarATodos();
+}
+
 function pintar(p) {
+  if (p.infantil) return pintarCarrera(p);
   CASILLAS.forEach((_, i) => {
     $("c" + i).classList.toggle("estrella", i === p.estrella);
     $("c" + i).classList.toggle("cascara", p.cascaras.has(i));
@@ -308,8 +347,8 @@ function escena(e) {
   let h = "";
   if (e.podio) {
     terminada = true;
-    h = `<div class="icono">👑</div><h2>¡Ganó ${esc(e.podio[0].nombre)}!</h2><div class="filas">${e.podio.map((j, i) =>
-      `<span>${["🥇", "🥈", "🥉"][i] ?? i + 1 + "."} ${j.ficha} ${esc(j.nombre)}</span><span>⭐${j.estrellas} 🪙${j.monedas}</span>`).join("")}</div>
+    h = `<div class="icono">👑</div><h2>${esc(e.titulo ?? `¡Ganó ${e.podio[0].nombre}!`)}</h2><div class="filas">${e.podio.map((j, i) =>
+      `<span>${["🥇", "🥈", "🥉"][j.lugar ?? i] ?? i + 1 + "."} ${j.ficha} ${esc(j.nombre)}</span><span>${partida.infantil ? "" : `⭐${j.estrellas} 🪙${j.monedas}`}</span>`).join("")}</div>
       <button id="otra">Otra partida</button>`;
     enviarATodos();
   } else {
@@ -317,6 +356,7 @@ function escena(e) {
     if (e.icono) h += `<div class="icono"${e.tam ? ` style="font-size:${e.tam}em"` : ""}>${e.icono}</div>`;
     // La escena se redibuja con cada respuesta: la demora negativa retoma el enfoque donde iba.
     if (e.foto) h += `<div class="foto"><i style="animation-duration:${e.foto.ms}ms;animation-delay:${(e.foto.desde ?? Date.now()) - Date.now()}ms">${e.foto.t}</i></div>`;
+    if (e.sombra) h += `<div class="foto sombra"><i>${e.sombra}</i></div>`;
     if (e.titulo) h += `<h2 class="${e.titulo.length > 60 ? "largo" : ""}">${esc(e.titulo)}</h2>`;
     if (e.dados) h += `<div>${e.dados.map((d) => `<span class="dado">${d}</span>`).join("")}</div>`;
     if (e.vasos) h += `<div class="mesa"></div>`;
@@ -350,6 +390,19 @@ function ponerVasos(e, vieja) {
   });
 }
 
+// La voz del navegador. Se guarda en una variable porque Chrome corta la que nadie retiene.
+let frase;
+function voz(texto) {
+  if (!window.speechSynthesis) return;
+  const voces = speechSynthesis.getVoices();
+  frase = new SpeechSynthesisUtterance(texto);
+  frase.voice = voces.find((v) => /^es.(CL|MX|US|419)/.test(v.lang)) ?? voces.find((v) => v.lang.startsWith("es")) ?? null;
+  frase.lang = frase.voice?.lang ?? "es-CL";
+  frase.rate = 0.9;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(frase);
+}
+
 function tic() {
   const r = $("reloj");
   if (r && finEscena) r.textContent = "⏱️ " + Math.max(0, Math.ceil((finEscena - Date.now()) / 1000));
@@ -366,13 +419,14 @@ async function empezar() {
   const jugadores = [...gente.values()].map(({ id, nombre, ficha, color }) => ({ id, nombre, ficha, color }));
   if (jugadores.length < 2) return;
   // Con dos personas, los duelos y votaciones quedan cortos: se suma un jugador virtual.
-  if (jugadores.length === 2) {
+  if (jugadores.length === 2 && !infantil()) {
     jugadores.push({ id: "bot", nombre: "Robi", ficha: "🤖", color: COLORES.find((c) => !jugadores.some((j) => j.color === c)), bot: true });
   }
   pendientes.clear();
-  partida = new Partida({
+  $("marcador").replaceChildren();
+  partida = new (infantil() ? Carrera : Partida)({
     jugadores, rondas: Number($("rondas").value), banco: crearBanco(...datos, leerVistas(), guardarVistas),
-    io: { pedir, pintar, escena, pausa: (ms) => new Promise((ok) => setTimeout(ok, ms)) },
+    io: { pedir, pintar, escena, voz, pausa: (ms) => new Promise((ok) => setTimeout(ok, ms)) },
   });
   $("lobby").hidden = true;
   $("juego").hidden = false;
@@ -409,7 +463,9 @@ try {
     return r.json();
   })));
   $("empezar").onclick = empezar;
-  dibujarSala();
+  $("modo").onchange = cambiarModo;
+  if (new URLSearchParams(location.search).has("infantil")) $("modo").value = "infantil";
+  cambiarModo();
   abrirSala();
 } catch (e) {
   console.error(e);

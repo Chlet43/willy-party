@@ -29,6 +29,7 @@
   #yo{ display:flex; justify-content:space-between; gap:10px; background:var(--carta); border:2px solid var(--c); border-radius:14px; padding:10px 14px; font-weight:700; }
   #botones{ display:grid; gap:10px; }
   .corto button{ font-size:30px; padding:10px 0; min-height:64px; }
+  .gigante button{ font-size:min(calc(60vw / var(--cols)),110px); padding:0; min-height:calc(62dvh / var(--filas) - 10px); }
   .c0{ background:#ef4444; } .c1{ background:#3b82f6; } .c2{ background:#22c55e; } .c3{ background:#facc15; }
   .c0,.c1,.c2,.c3{ min-height:24vh; font-size:44px; }
   .c0:active,.c1:active,.c2:active,.c3:active{ filter:brightness(1.5); }
@@ -61,7 +62,7 @@
 <p id="aviso" role="status"></p>
 
 <script type="module">
-import { abrirRed } from "./red.js?v=6";
+import { abrirRed } from "./red.js?v=7";
 
 const $ = (id) => document.getElementById(id);
 const memoria = {
@@ -165,7 +166,9 @@ function dibujar(v) {
   $("ayuda").textContent = v.largo ? `0 de ${v.largo}` : v.ayuda || "";
   $("ayuda").hidden = !v.ayuda && !v.largo;
   $("botones").style.gridTemplateColumns = `repeat(${v.cols},minmax(0,1fr))`;
-  $("botones").className = v.cols > 2 ? "corto" : "";
+  $("botones").className = v.gigante ? "gigante" : v.cols > 2 ? "corto" : "";
+  $("botones").style.setProperty("--filas", Math.ceil(v.botones.length / v.cols));
+  $("botones").style.setProperty("--cols", v.cols);
   $("botones").replaceChildren(...v.botones.map((b) => {
     const x = document.createElement("button");
     x.className = b.c || "";
@@ -175,6 +178,7 @@ function dibujar(v) {
     x.onclick = () => {
       if (v.largo) {
         toques.push(b.v);
+        if (v.unico) { x.disabled = true; x.classList.add("sel"); }
         navigator.vibrate?.(30);
         $("ayuda").textContent = `${toques.length} de ${v.largo}`;
         if (toques.length < v.largo) return;

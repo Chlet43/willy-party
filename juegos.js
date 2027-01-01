@@ -1,6 +1,6 @@
 // Los minijuegos. jugar(p, js) devuelve un puntaje de 0 a 1 por jugador, en el mismo orden.
 // El ultimo dato de p.pedir dice como juega el jugador virtual (ver Partida.pedir en motor.js).
-import { NUMEROS, MENTIRAS, DILEMAS } from "./tablas.js?v=6";
+import { NUMEROS, MENTIRAS, DILEMAS, ANIMALES } from "./tablas.js?v=7";
 
 const EMOJIS = [..."🍎🍌🍇🍉🍓🍍🥑🌽🍕🍔🌭🍩🍪🎂🍿🚗🚲🚀🚁⛵🎸🎺🥁🎨🎯⚽🏀🎾🌵🌻🍄🌈⚡🔥🐶🐱🐸🐵🐧🐙🦋🐝🐢🦖"];
 
@@ -26,7 +26,7 @@ const INTRUSOS = [
 ].map(([regla, si, no]) => ({ regla, si: si.split(","), no: no.split(",") }));
 
 // Puntaje de los juegos de rapidez: acertar vale la mitad, el resto lo da el tiempo que sobro.
-const rapidez = (queda, total) => 0.5 + 0.5 * Math.max(0, Math.min(1, queda / total));
+export const rapidez = (queda, total) => 0.5 + 0.5 * Math.max(0, Math.min(1, queda / total));
 
 async function pregunta(p, js) {
   const MS = 25000;
@@ -164,8 +164,8 @@ function iguales(p, js) {
 }
 
 async function memorice(p, js) {
-  const PARES = 6;
-  const cartas = p.baraja(p.baraja(EMOJIS).slice(0, PARES).flatMap((e) => [e, e]));
+  const PARES = p.infantil ? 4 : 6;
+  const cartas = p.baraja(p.baraja(p.infantil ? ANIMALES.map((a) => a.e) : EMOJIS).slice(0, PARES).flatMap((e) => [e, e]));
   const dueno = Array(cartas.length).fill(null);
   const pares = js.map(() => 0);
   let abiertas = [];
@@ -179,12 +179,13 @@ async function memorice(p, js) {
   for (let turno = 0, k = 0; k < 40 && dueno.includes(null); k++) {
     const j = js[turno];
     abiertas = [];
+    p.voz(`Le toca a ${j.nombre}`);
     while (abiertas.length < 2) {
       pinta(j);
       const v = await p.pedir(j, {
-        titulo: "Busca un par", cols: 4,
+        titulo: "Busca un par", cols: 4, gigante: p.infantil,
         botones: cartas.map((e, i) => ({ v: i, t: visible(i) ? e : "❔", off: visible(i), c: dueno[i] !== null ? "bien" : "" })),
-      }, 15000);
+      }, p.infantil ? 30000 : 15000);
       if (v === null) break;
       abiertas.push(v);
     }
@@ -203,7 +204,7 @@ async function memorice(p, js) {
 }
 
 async function vasos(p, js) {
-  const N = 4, MS = 15000;
+  const N = p.infantil ? 3 : 4, MS = 15000;
   const pos = Array.from({ length: N }, (_, i) => i); // pos[vaso] = lugar en la mesa
   const bola = p.azar(0, N - 1);
   const estados = {};
@@ -212,24 +213,25 @@ async function vasos(p, js) {
   await p.io.pausa(2500);
   pinta({ texto: "¡Ojo!" });
   await p.io.pausa(700);
-  for (let k = 0; k < 12; k++) {
+  for (let k = 0; k < (p.infantil ? 6 : 12); k++) {
     const [a, b] = p.baraja(pos.keys());
     [pos[a], pos[b]] = [pos[b], pos[a]];
-    const ms = 620 - k * 25;
+    const ms = p.infantil ? 1000 - k * 40 : 620 - k * 25;
     pinta({ texto: "¡Ojo!", ms });
     await p.io.pausa(ms + 40);
   }
   const fin = Date.now() + MS;
-  pinta({ fin, texto: "Elige en tu teléfono, contando de izquierda a derecha" });
+  p.voz("¿Dónde quedó la moneda?");
+  pinta({ fin, texto: p.infantil ? "Toca el vaso en tu teléfono" : "Elige en tu teléfono, contando de izquierda a derecha" });
   const elegidos = await Promise.all(js.map(async (j) => {
     const v = await p.pedir(j, {
-      titulo: "¿En qué vaso está?", cols: N, botones: pos.map((_, i) => ({ v: i, t: String(i + 1) })),
+      titulo: "¿En qué vaso está?", cols: N, gigante: p.infantil, botones: pos.map((_, i) => ({ v: i, t: p.infantil ? "🥤" : String(i + 1) })),
     }, MS, { v: pos[bola], acierto: 0.5, demora: [1500, 5000] });
     estados[j.id] = "✋";
     pinta({ fin });
     return v;
   }));
-  js.forEach((j, i) => (estados[j.id] = `${elegidos[i] === null ? "–" : elegidos[i] + 1} ${elegidos[i] === pos[bola] ? "✅" : "❌"}`));
+  js.forEach((j, i) => (estados[j.id] = `${p.infantil ? "" : elegidos[i] === null ? "–" : elegidos[i] + 1} ${elegidos[i] === pos[bola] ? "✅" : "❌"}`));
   pinta({ abre: true });
   await p.io.pausa(4000);
   return elegidos.map((v) => (v === pos[bola] ? 1 : 0));
@@ -269,7 +271,7 @@ async function bomba(p, js) {
 }
 
 async function colores(p, js) {
-  const COLORES = ["🔴", "🔵", "🟢", "🟡"], PARTE = 3;
+  const COLORES = ["🔴", "🔵", "🟢", "🟡"], PARTE = p.infantil ? 2 : 3;
   const tope = js.length > 1 ? 10 : 6; // rondas: jugando solo, 6 ya es el premio completo
   const superadas = js.map(() => 0);
   const serie = Array.from({ length: PARTE - 1 }, () => p.azar(0, 3));
@@ -285,12 +287,13 @@ async function colores(p, js) {
     await p.io.pausa(1300);
     for (const c of serie) {
       pinta({ texto: "Mira bien…" }, c);
-      await p.io.pausa(Math.max(350, 650 - r * 35));
+      await p.io.pausa(p.infantil ? 850 : Math.max(350, 650 - r * 35));
       pinta({ texto: "Mira bien…" });
       await p.io.pausa(180);
     }
     const ms = 6000 + serie.length * 1500, fin = Date.now() + ms;
     const pide = { texto: "¡Repítelos en tu teléfono!", fin };
+    p.voz("¡Ahora tú!");
     pinta(pide);
     const bien = await Promise.all(vivos.map(async (i) => {
       const v = await p.pedir(js[i], {

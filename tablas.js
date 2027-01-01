@@ -157,3 +157,36 @@ export const EJEMPLOS = {
     { icono: "🐸", tam: 8, titulo: "¡Era una rana!", texto: "Mientras antes la toques, más ganas. Pero hay un solo intento" },
   ],
 };
+
+// Carrera infantil. Solo llevan `sonido` los que no se confunden entre si.
+export const ANIMALES = [
+  ["🐄", "La vaca", "Muuu"], ["🐖", "El chancho", "Oinc oinc"], ["🐓", "El gallo", "Quiquiriquí"], ["🐎", "El caballo"],
+  ["🐑", "La oveja", "Beee"], ["🦆", "El pato", "Cuac cuac"], ["🐇", "El conejo"], ["🐕", "El perro", "Guau guau"],
+  ["🐈", "El gato", "Miau"], ["🐐", "La cabra"], ["🦃", "El pavo"], ["🐥", "El pollito", "Pío pío"],
+].map(([e, nombre, sonido]) => ({ e, nombre, sonido }));
+export const EJEMPLOS_INFANTIL = {
+  memorice: [
+    { titulo: "En tu turno das vuelta dos cartas", cols: 4, grande: true, celdas: c("🐄,❔,❔,🐖", { 0: "sel", 3: "sel" }), texto: "Son distintas: se tapan y sigue el otro" },
+    { titulo: "¡Son iguales!", cols: 4, grande: true, celdas: c("🐄,❔,🐄,❔", { 0: "bien", 2: "bien" }), texto: "Te las quedas y juegas de nuevo" },
+  ],
+  vasos: [
+    ...EJEMPLOS.vasos.slice(0, 3),
+    { titulo: "¡Aquí estaba!", vasos: [2, 0, 1], bola: 0, abre: true, texto: "Toca ese vaso en tu teléfono" },
+  ],
+  quien: [
+    { icono: "🔊", titulo: "LA VACA", texto: "La pantalla dice un animal" },
+    { titulo: "Tócalo en tu teléfono", cols: 2, grande: true, celdas: c("🐖,🐄,🐑,🦆", { 1: "bien" }) },
+  ],
+  sonidos: [
+    { icono: "🔊", titulo: "¡Muuu!", texto: "La pantalla hace un sonido" },
+    { titulo: "Toca quién lo hace", cols: 2, grande: true, celdas: c("🐖,🐄,🐑,🦆", { 1: "bien" }) },
+  ],
+  sombra: [
+    { sombra: "🐄", titulo: "¿De quién es esta sombra?" },
+    { titulo: "Tócalo en tu teléfono", cols: 2, grande: true, celdas: c("🐖,🐄,🐑,🦆", { 1: "bien" }) },
+  ],
+  juntar: [
+    { icono: "🦆", titulo: "La pantalla muestra un animal" },
+    { titulo: "Toca todos los iguales", cols: 3, grande: true, celdas: c("🦆,🐄,🦆,🐖,🦆,🐑", { 0: "bien", 2: "bien", 4: "bien" }), texto: "¡Lo más rápido que puedas!" },
+  ],
+};

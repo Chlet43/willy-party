@@ -5,8 +5,8 @@
 // io.escena(e)            -> lo que se ve al centro de la pantalla
 // io.pintar(partida)      -> cambio algo del tablero o del marcador
 // io.pausa(ms)
-import { JUEGOS, PARA_TODOS, PARA_UNO, PARA_DUELO } from "./juegos.js?v=6";
-import { EJEMPLOS } from "./tablas.js?v=6";
+import { JUEGOS, PARA_TODOS, PARA_UNO, PARA_DUELO } from "./juegos.js?v=7";
+import { EJEMPLOS } from "./tablas.js?v=7";
 
 export const CASILLAS = [..."SMCGRQMTAGDMCRMBQGTCAMDRGQCTMA"];
 export const TIPOS = {
@@ -36,10 +36,12 @@ export class Partida {
     }));
     this.bolsas = {};
     this.explicados = new Set();
+    Object.assign(this, { juegos: JUEGOS, ejemplos: EJEMPLOS }); // la carrera infantil trae los suyos
     this.moverEstrella(0);
   }
 
   // ---- utiles ----
+  voz() {} // solo habla la carrera infantil
   azar(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   uno(lista) { return lista[this.azar(0, lista.length - 1)]; }
   baraja(lista) {
@@ -307,7 +309,7 @@ export class Partida {
 
   // ---- minijuegos: cada uno devuelve un puntaje de 0 a 1 por jugador ----
   async presentar(id, texto) {
-    const m = JUEGOS[id];
+    const m = this.juegos[id];
     await this.decir(m.icono, m.nombre, `${texto} · ${m.que}`, 4200);
     if (this.explicados.has(id)) return;
     this.explicados.add(id);
@@ -319,17 +321,18 @@ export class Partida {
     const estados = {};
     let cuadro, listos = false;
     const pinta = () => this.io.escena({ ...cuadro, ejemplo: true, estados });
-    [cuadro] = EJEMPLOS[id];
+    const cuadros = this.ejemplos[id];
+    [cuadro] = cuadros;
     const todos = Promise.all(this.js.map(async (j) => {
       await this.pedir(j, {
-        titulo: JUEGOS[id].nombre, ayuda: "Mira el ejemplo en la pantalla", cols: 1,
+        titulo: this.juegos[id].nombre, ayuda: "Mira el ejemplo en la pantalla", cols: 1,
         botones: [{ v: "listo", t: "👍 Entendido", c: "principal" }],
       }, 40000, { v: "listo", acierto: 1 });
       estados[j.id] = "👍";
       pinta();
     })).then(() => (listos = true));
     for (let k = 0; !listos; k++) {
-      cuadro = EJEMPLOS[id][k % EJEMPLOS[id].length];
+      cuadro = cuadros[k % cuadros.length];
       pinta();
       await Promise.race([todos, this.io.pausa(cuadro.dura ?? 4500)]);
     }

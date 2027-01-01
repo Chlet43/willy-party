@@ -19,6 +19,11 @@ y cada uno juega desde su teléfono.
 Si un teléfono se corta, vuelve a entrar solo. Mientras tanto aparece 📵 y el juego sigue.
 Recargar la pantalla grande sí pierde la partida.
 
+## Modo infantil
+
+En la sala se elige **🐄 Infantil** (o se abre directo con `?infantil`). Es una carrera de 10 pasos sin dados y sin leer:
+la pantalla habla. Después de cada juego el primero avanza 2 y el segundo 1; los empatados avanzan lo mismo.
+
 ## Qué hay adentro
 
 | Archivo | Para qué |
@@ -27,6 +32,7 @@ Recargar la pantalla grande sí pierde la partida.
 | `control.html` | El teléfono. Solo muestra botones; no conoce las respuestas |
 | `motor.js` | Reglas: casillas, premios, estrellas, tienda y duelos |
 | `juegos.js` | Los 16 minijuegos y las tablas de El intruso |
+| `infantil.js` | La carrera infantil y sus juegos |
 | `tablas.js` | Preguntas de El mentiroso, Más o menos y La mayoría, y el ejemplo de cada minijuego |
 | `datos/` | Preguntas y listas para ordenar, copiadas del Jeopardy |
 | `red.js` | Los mensajes entre la pantalla y los teléfonos |
