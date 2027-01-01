@@ -29,6 +29,9 @@
   #yo{ display:flex; justify-content:space-between; gap:10px; background:var(--carta); border:2px solid var(--c); border-radius:14px; padding:10px 14px; font-weight:700; }
   #botones{ display:grid; gap:10px; }
   .corto button{ font-size:30px; padding:10px 0; min-height:64px; }
+  .c0{ background:#ef4444; } .c1{ background:#3b82f6; } .c2{ background:#22c55e; } .c3{ background:#facc15; }
+  .c0,.c1,.c2,.c3{ min-height:24vh; font-size:44px; }
+  .c0:active,.c1:active,.c2:active,.c3:active{ filter:brightness(1.5); }
   #ayuda{ text-align:center; opacity:.85; white-space:pre-line; line-height:1.4; }
   #espera{ margin:auto; text-align:center; font-size:22px; font-weight:700; }
   #barra{ height:8px; border-radius:9px; background:var(--carta); overflow:hidden; }
@@ -54,7 +57,7 @@
 <p id="aviso" role="status"></p>
 
 <script type="module">
-import { abrirRed } from "./red.js?v=3";
+import { abrirRed } from "./red.js?v=4";
 
 const $ = (id) => document.getElementById(id);
 const memoria = {
@@ -151,9 +154,10 @@ function recibir(m) {
 }
 
 function dibujar(v) {
+  const toques = []; // solo se usa cuando v.largo pide una serie
   $("titulo").textContent = v.titulo;
-  $("ayuda").textContent = v.ayuda || "";
-  $("ayuda").hidden = !v.ayuda;
+  $("ayuda").textContent = v.largo ? `0 de ${v.largo}` : v.ayuda || "";
+  $("ayuda").hidden = !v.ayuda && !v.largo;
   $("botones").style.gridTemplateColumns = `repeat(${v.cols},minmax(0,1fr))`;
   $("botones").className = v.cols > 2 ? "corto" : "";
   $("botones").replaceChildren(...v.botones.map((b) => {
@@ -163,9 +167,14 @@ function dibujar(v) {
     x.textContent = b.t;
     if (b.d) x.append(Object.assign(document.createElement("small"), { textContent: b.d }));
     x.onclick = () => {
-      elegido = b.v;
-      red.enviar("pc", { n: v.n, v: b.v });
-      x.classList.add("sel");
+      if (v.largo) {
+        toques.push(b.v);
+        navigator.vibrate?.(30);
+        $("ayuda").textContent = `${toques.length} de ${v.largo}`;
+        if (toques.length < v.largo) return;
+      } else x.classList.add("sel");
+      elegido = v.largo ? toques : b.v;
+      red.enviar("pc", { n: v.n, v: elegido });
       $("botones").querySelectorAll("button").forEach((o) => (o.disabled = true));
     };
     return x;

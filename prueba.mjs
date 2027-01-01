@@ -33,7 +33,9 @@ function crear(n, rondas, elegir) {
   const jugadores = Array.from({ length: n }, (_, i) => ({ id: "j" + i, nombre: "J" + i, ficha: "🐷" }));
   return new Partida({ jugadores, rondas, io, banco: crearBanco(preguntas, sets) });
 }
-const alAzar = (_, __, libres) => (Math.random() < 0.05 ? null : libres[Math.floor(Math.random() * libres.length)].v);
+const unoDe = (libres) => libres[Math.floor(Math.random() * libres.length)].v;
+const alAzar = (_, vista, libres) => (Math.random() < 0.05 ? null
+  : vista.largo ? Array.from({ length: vista.largo }, () => unoDe(libres)) : unoDe(libres));
 
 for (let k = 0; k < 300; k++) {
   const p = crear(2 + (k % 5), 12, alAzar);
@@ -72,6 +74,17 @@ for (const id of ["pregunta", "ordenar", "iguales"]) {
   const p = crear(4, 1, alAzar);
   const pts = await JUEGOS.bomba.jugar(p, p.js);
   assert.deepEqual([...pts].sort(), [0, 0.25, 0.5, 1]);
+}
+{ // Los colores: quien repite lo que se encendio en la pantalla gana; quien no responde queda en 0
+  for (const n of [1, 2]) {
+    let serie = [], turnos = 0;
+    const p = crear(2, 1, (j) => { turnos++; const v = serie; if (j === "j0") serie = []; return j === "j0" ? v : null; });
+    p.js.sort((a, b) => a.id.localeCompare(b.id));
+    p.io.escena = (e) => { const i = e.celdas.findIndex((c) => c.c.includes("luz")); if (i >= 0) serie.push(i); };
+    const pts = await JUEGOS.colores.jugar(p, p.js.slice(0, n));
+    assert.deepEqual(pts, n === 1 ? [1] : [0.1, 0]);
+    assert.equal(turnos, n === 1 ? 6 : 2);
+  }
 }
 { // dos mensajes pegados que llegan de a pedacitos
   const a = { m: "ñandú 🐷" }, b = { m: "x".repeat(20000) }, listos = [];

@@ -24,7 +24,7 @@ Recargar la pantalla grande sí pierde la partida.
 | `index.html` | La pantalla grande: sala, tablero y conexión con los teléfonos |
 | `control.html` | El teléfono. Solo muestra botones; no conoce las respuestas |
 | `motor.js` | Reglas: casillas, premios, estrellas, tienda y duelos |
-| `juegos.js` | Los siete minijuegos y las tablas de El intruso |
+| `juegos.js` | Los ocho minijuegos y las tablas de El intruso |
 | `datos/` | Preguntas y listas para ordenar, copiadas del Jeopardy |
 | `red.js` | Los mensajes entre la pantalla y los teléfonos |
 | `lib/` | qrcode-generator 2.0.4, licencia MIT |

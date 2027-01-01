@@ -68,6 +68,9 @@
   .celda small{ opacity:.85; }
   .grande .celda{ font-size:2.5em; padding:.2em; }
   .celdas.grande{ width:70%; }
+  .c0{ --k:#ef4444; } .c1{ --k:#3b82f6; } .c2{ --k:#22c55e; } .c3{ --k:#facc15; }
+  .c0,.c1,.c2,.c3{ background:var(--k); opacity:.3; }
+  .luz{ opacity:1; box-shadow:0 0 1em var(--k); outline:4px solid #fff; }
   .bien{ background:var(--bien); } .mal{ background:var(--mal); } .sel{ background:rgba(255,212,94,.35); border-color:var(--oro); }
   .estados{ display:flex; gap:.6em; flex-wrap:wrap; justify-content:center; }
   .estados span{ background:var(--carta); border:2px solid var(--c); border-radius:9em; padding:.25em .9em; font-size:1.1em; font-weight:700; }
@@ -113,10 +116,10 @@
 <script type="module">
 import { Partida, CASILLAS, TIPOS, PREMIOS } from "./motor.js";
 import { crearBanco } from "./juegos.js";
-import { abrirRed } from "./red.js?v=3";
+import { abrirRed } from "./red.js?v=4";
 
 // Subirla en cada publicacion, aqui y en los import de red.js: los telefonos guardan 10 minutos la pagina vieja.
-const VERSION = 3;
+const VERSION = 4;
 const MAX = 6, SILENCIO = 9000; // ms sin señales para dar un telefono por desconectado
 const FICHAS = [..."🐷🐢🦊🐸🐼🦁🐙🦄🐵🐧"];
 const COLORES = ["#ff6b6b", "#4dabf7", "#51cf66", "#ffa94d", "#e599f7", "#3bc9db"];
@@ -169,7 +172,10 @@ function recibir(id, m) {
   if (!/^\w{1,40}$/.test(id)) return;
   if (m.hola) return entrar(id, m.hola);
   const e = pendientes.get(id);
-  if (e?.n === m.n && e.vista.botones.some((b) => b.v === m.v && !b.off)) e.resolver(m.v);
+  if (!e || e.n !== m.n) return;
+  const vale = (v) => e.vista.botones.some((b) => b.v === v && !b.off);
+  const { largo } = e.vista; // con largo, el telefono junta varios toques y los manda de una vez
+  if (largo ? Array.isArray(m.v) && m.v.length === largo && m.v.every(vale) : vale(m.v)) e.resolver(m.v);
 }
 
 // El telefono saluda cada 2,5 s: sirve para entrar, para volver y para recuperar un mensaje perdido.

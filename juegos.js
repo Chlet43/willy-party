@@ -262,6 +262,49 @@ async function bomba(p, js) {
   return puntos;
 }
 
+async function colores(p, js) {
+  const COLORES = ["🔴", "🔵", "🟢", "🟡"], PARTE = 3;
+  const tope = js.length > 1 ? 10 : 6; // rondas: jugando solo, 6 ya es el premio completo
+  const superadas = js.map(() => 0);
+  const serie = Array.from({ length: PARTE - 1 }, () => p.azar(0, 3));
+  let vivos = js.map((_, i) => i);
+  for (let r = 0; r < tope && vivos.length && (r === 0 || js.length === 1 || vivos.length > 1); r++) {
+    serie.push(p.azar(0, 3));
+    const estados = Object.fromEntries(js.map((j, i) => [j.id, vivos.includes(i) ? "🙂" : "💥"]));
+    const pinta = (mas, luz) => p.io.escena({
+      titulo: `${serie.length} colores`, cols: 2, grande: true, estados,
+      celdas: COLORES.map((t, i) => ({ t, c: `c${i}${i === luz ? " luz" : ""}` })), ...mas,
+    });
+    pinta({ texto: "Mira bien…" });
+    await p.io.pausa(1300);
+    for (const c of serie) {
+      pinta({ texto: "Mira bien…" }, c);
+      await p.io.pausa(Math.max(350, 650 - r * 35));
+      pinta({ texto: "Mira bien…" });
+      await p.io.pausa(180);
+    }
+    const ms = 6000 + serie.length * 1500, fin = Date.now() + ms;
+    const pide = { texto: "¡Repítelos en tu teléfono!", fin };
+    pinta(pide);
+    const bien = await Promise.all(vivos.map(async (i) => {
+      const v = await p.pedir(js[i], {
+        titulo: "Repite los colores", cols: 2, largo: serie.length, botones: COLORES.map((t, n) => ({ v: n, t, c: "c" + n })),
+      }, ms);
+      estados[js[i].id] = "✋";
+      pinta(pide);
+      return !!v && serie.every((c, n) => c === v[n]);
+    }));
+    vivos.forEach((i, n) => {
+      if (bien[n]) superadas[i]++;
+      estados[js[i].id] = bien[n] ? "✅" : "💥";
+    });
+    vivos = vivos.filter((_, n) => bien[n]);
+    pinta({ texto: "Era " + serie.map((c) => COLORES[c]).join(" ") });
+    await p.io.pausa(2800);
+  }
+  return superadas.map((n) => n / tope);
+}
+
 export const JUEGOS = {
   pregunta: { icono: "⚡", nombre: "Pregunta relámpago", que: "acierta y sé el más rápido", jugar: pregunta },
   ordenar: { icono: "📏", nombre: "A ordenar", que: "pon los cinco en su lugar", jugar: ordenar },
@@ -270,10 +313,11 @@ export const JUEGOS = {
   memorice: { icono: "🧠", nombre: "Memorice", que: "por turnos; si haces un par, sigues", jugar: memorice },
   vasos: { icono: "🥤", nombre: "¿Dónde quedó?", que: "no pierdas de vista la moneda", jugar: vasos },
   bomba: { icono: "💣", nombre: "La bomba", que: "abre cajas y no explotes", jugar: bomba },
+  colores: { icono: "🎨", nombre: "Los colores", que: "repite la serie, que crece cada vez", jugar: colores },
 };
 export const PARA_TODOS = Object.keys(JUEGOS);
-export const PARA_UNO = ["pregunta", "ordenar", "intruso", "iguales", "vasos"];
-export const PARA_DUELO = ["pregunta", "intruso", "iguales", "bomba"];
+export const PARA_UNO = ["pregunta", "ordenar", "intruso", "iguales", "vasos", "colores"];
+export const PARA_DUELO = ["pregunta", "intruso", "iguales", "bomba", "colores"];
 
 // `vistas` es un Set con los id ya usados; `guardar` lo deja en el navegador.
 export function crearBanco(preguntas, sets, vistas = new Set(), guardar = () => {}) {
