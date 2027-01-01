@@ -1,10 +1,10 @@
 // node prueba.mjs — juega partidas completas con jugadores automaticos y revisa las reglas.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { Partida, CASILLAS, PREMIOS, MAX_PREMIOS } from "./motor.js?v=7";
-import { JUEGOS, crearBanco } from "./juegos.js?v=7";
-import { EJEMPLOS } from "./tablas.js?v=7";
-import { Carrera, INFANTILES, META } from "./infantil.js?v=7";
+import { Partida, CASILLAS, PREMIOS, MAX_PREMIOS } from "./motor.js?v=8";
+import { JUEGOS, crearBanco } from "./juegos.js?v=8";
+import { EJEMPLOS } from "./tablas.js?v=8";
+import { Carrera, INFANTILES, META } from "./infantil.js?v=8";
 import { publicacion, separar, leerPublicacion } from "./red.js";
 
 const leer = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
@@ -166,6 +166,13 @@ for (const [id, x] of Object.entries(JUEGOS)) for (let k = 0; k < 100; k++) {
   assert.deepEqual(await avanza(0.4, 0), [2, 1]);
   assert.deepEqual(await avanza(1, 1, 0.3), [2, 2, 1]);
   assert.deepEqual(await avanza(0, 0), [1, 1]);
+  { // en el juego de lectura la voz no dice el animal antes de que respondan
+    let dicho = [];
+    const p = crear(3, 0, (j, v, libres) => { assert.deepEqual(dicho.splice(0).slice(-1), j === "j0" ? ["¿Qué dice aquí?"] : []); return libres[0].v; }, Carrera);
+    p.js.sort((a, b) => a.id.localeCompare(b.id));
+    p.io.voz = (t) => dicho.push(t);
+    await INFANTILES.quien.jugar(p, p.js);
+  }
   // j0 toca los cinco correctos; j1, cinco veces el mismo
   const p = crear(2, 0, (j, v, libres) => {
     const van = libres.filter((b) => v.titulo.endsWith(b.t)).map((b) => b.v);

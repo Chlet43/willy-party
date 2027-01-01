@@ -174,7 +174,7 @@ export const EJEMPLOS_INFANTIL = {
     { titulo: "¡Aquí estaba!", vasos: [2, 0, 1], bola: 0, abre: true, texto: "Toca ese vaso en tu teléfono" },
   ],
   quien: [
-    { icono: "🔊", titulo: "LA VACA", texto: "La pantalla dice un animal" },
+    { icono: "📖", cols: 1, grande: true, celdas: c("LA VACA"), texto: "Lee la palabra" },
     { titulo: "Tócalo en tu teléfono", cols: 2, grande: true, celdas: c("🐖,🐄,🐑,🦆", { 1: "bien" }) },
   ],
   sonidos: [

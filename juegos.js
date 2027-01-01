@@ -1,6 +1,6 @@
 // Los minijuegos. jugar(p, js) devuelve un puntaje de 0 a 1 por jugador, en el mismo orden.
 // El ultimo dato de p.pedir dice como juega el jugador virtual (ver Partida.pedir en motor.js).
-import { NUMEROS, MENTIRAS, DILEMAS, ANIMALES } from "./tablas.js?v=7";
+import { NUMEROS, MENTIRAS, DILEMAS, ANIMALES } from "./tablas.js?v=8";
 
 const EMOJIS = [..."🍎🍌🍇🍉🍓🍍🥑🌽🍕🍔🌭🍩🍪🎂🍿🚗🚲🚀🚁⛵🎸🎺🥁🎨🎯⚽🏀🎾🌵🌻🍄🌈⚡🔥🐶🐱🐸🐵🐧🐙🦋🐝🐢🦖"];
 

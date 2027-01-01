@@ -21,8 +21,8 @@ Recargar la pantalla grande sí pierde la partida.
 
 ## Modo infantil
 
-En la sala se elige **🐄 Infantil** (o se abre directo con `?infantil`). Es una carrera de 10 pasos sin dados y sin leer:
-la pantalla habla. Después de cada juego el primero avanza 2 y el segundo 1; los empatados avanzan lo mismo.
+En la sala se elige **🐄 Infantil** (o se abre directo con `?infantil`). Es una carrera de 10 pasos sin dados y la pantalla habla.
+Solo "¿Quién es?" pide leer, y ahí la voz no dice el nombre hasta que todos respondan. Después de cada juego el primero avanza 2 y el segundo 1; los empatados avanzan lo mismo.
 
 ## Qué hay adentro
 

@@ -5,8 +5,8 @@
 // io.escena(e)            -> lo que se ve al centro de la pantalla
 // io.pintar(partida)      -> cambio algo del tablero o del marcador
 // io.pausa(ms)
-import { JUEGOS, PARA_TODOS, PARA_UNO, PARA_DUELO } from "./juegos.js?v=7";
-import { EJEMPLOS } from "./tablas.js?v=7";
+import { JUEGOS, PARA_TODOS, PARA_UNO, PARA_DUELO } from "./juegos.js?v=8";
+import { EJEMPLOS } from "./tablas.js?v=8";
 
 export const CASILLAS = [..."SMCGRQMTAGDMCRMBQGTCAMDRGQCTMA"];
 export const TIPOS = {

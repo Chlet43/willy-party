@@ -1,7 +1,7 @@
-// Carrera infantil: sin dados ni lectura. Despues de cada juego el primero avanza 2 y el segundo 1.
-import { Partida } from "./motor.js?v=7";
-import { JUEGOS, rapidez } from "./juegos.js?v=7";
-import { ANIMALES, EJEMPLOS, EJEMPLOS_INFANTIL } from "./tablas.js?v=7";
+// Carrera infantil: sin dados, y solo "¿Quién es?" pide leer. Despues de cada juego el primero avanza 2 y el segundo 1.
+import { Partida } from "./motor.js?v=8";
+import { JUEGOS, rapidez } from "./juegos.js?v=8";
+import { ANIMALES, EJEMPLOS, EJEMPLOS_INFANTIL } from "./tablas.js?v=8";
 
 export const META = 10;
 const VUELTAS = 3, MS = 20000;
@@ -56,8 +56,10 @@ export const INFANTILES = {
   memorice: { ...JUEGOS.memorice, que: "busca los animales que son iguales" },
   vasos: { ...JUEGOS.vasos, nombre: "La moneda", que: "no pierdas de vista la moneda" },
   quien: {
-    icono: "🐄", nombre: "¿Quién es?", que: "escucha el nombre y toca el animal",
-    jugar: adivina(ANIMALES, (a) => ({ escena: { icono: "🔊", titulo: a.nombre.toUpperCase() }, voz: `${a.nombre}. ¿Dónde está ${a.nombre.toLowerCase()}?` })),
+    icono: "📖", nombre: "¿Quién es?", que: "lee la palabra y toca el animal",
+    jugar: adivina(ANIMALES, (a) => ({ // la voz no dice el nombre hasta que todos respondan: es para practicar la lectura
+      escena: { icono: "📖", cols: 1, grande: true, celdas: [{ t: a.nombre.toUpperCase() }] }, voz: "¿Qué dice aquí?",
+    })),
   },
   sonidos: {
     icono: "🔊", nombre: "¿Quién suena así?", que: "escucha el sonido y toca el animal",
