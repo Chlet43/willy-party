@@ -77,3 +77,83 @@ Con piña,Sin piña|Navidad,Año Nuevo|Cumpleaños con fiesta,Cumpleaños tranqu
 Un mes sin celular,Un mes sin dulces|Hablar con animales,Hablar todos los idiomas|Parque de diversiones,Museo|Fútbol,Tenis
 Vivir sin música,Vivir sin películas|Ser famoso,Ser millonario|Juegos de mesa,Videojuegos|Desayuno,Once`
   .split(/[|\n]/).map((d) => d.split(","));
+
+// Cuadros que se muestran en la pantalla la primera vez que sale cada minijuego. `dura` en ms.
+const c = (textos, marcas = {}) => textos.split(",").map((t, i) => ({ t, c: marcas[i] ?? "" }));
+const SERIE = (luz, mas) => ({
+  titulo: "Se encienden colores", texto: "Memoriza el orden", cols: 2, grande: true, dura: 900,
+  celdas: ["🔴", "🔵", "🟢", "🟡"].map((t, i) => ({ t, c: `c${i}${i === luz ? " luz" : ""}` })), ...mas,
+});
+export const EJEMPLOS = {
+  pregunta: [
+    { titulo: "¿Cuál es la capital de Chile?", cols: 3, celdas: c("Lima,Santiago,Quito"), texto: "Toca la respuesta en tu teléfono" },
+    { titulo: "¿Cuál es la capital de Chile?", cols: 3, celdas: c("Lima,Santiago,Quito", { 1: "bien" }), texto: "Ana acertó en 3 segundos y Beto en 9: gana Ana" },
+  ],
+  ordenar: [
+    { titulo: "Del más liviano al más pesado", cols: 3, celdas: c("🐘 Elefante,🐭 Ratón,🐶 Perro"), texto: "En tu teléfono, toca primero el que va primero" },
+    { titulo: "Del más liviano al más pesado", cols: 3, celdas: c("1. 🐭 Ratón,2. 🐶 Perro,3. 🐘 Elefante", { 0: "bien", 1: "bien", 2: "bien" }), texto: "Cada uno en su lugar suma. Al final aprieta ¡Listo!" },
+  ],
+  intruso: [
+    { titulo: "¿Cuál no pertenece?", cols: 2, celdas: c("Perro,Gato,Silla,Vaca"), texto: "Todos tienen algo en común, menos uno" },
+    { titulo: "¿Cuál no pertenece?", cols: 2, celdas: c("Perro,Gato,Silla,Vaca", { 2: "bien" }), texto: "Silla: los demás son animales. Son 3 tablas, ¡rápido!" },
+  ],
+  iguales: [
+    { titulo: "Busca los dos iguales", cols: 3, grande: true, celdas: c("🍎,🚗,🐸,🎸,🍕,🚗") },
+    { titulo: "Toca los dos en tu teléfono", cols: 3, grande: true, celdas: c("🍎,🚗,🐸,🎸,🍕,🚗", { 1: "bien", 5: "bien" }), texto: "Son 3 tablas, ¡rápido!" },
+  ],
+  memorice: [
+    { titulo: "En tu turno das vuelta dos cartas", cols: 4, grande: true, celdas: c("🍎,❔,❔,🐸", { 0: "sel", 3: "sel" }), texto: "Son distintas: se tapan y sigue otro" },
+    { titulo: "Recuerda dónde estaban", cols: 4, grande: true, celdas: c("🍎,❔,🍎,❔", { 0: "bien", 2: "bien" }), texto: "¡Par! Te lo quedas y juegas de nuevo" },
+  ],
+  vasos: [
+    { titulo: "Mira dónde está la moneda", vasos: [0, 1, 2], bola: 0, abre: true, dura: 2500 },
+    { titulo: "Los vasos se mueven", vasos: [1, 0, 2], bola: 0, ms: 900, dura: 1300 },
+    { titulo: "Los vasos se mueven", vasos: [2, 0, 1], bola: 0, ms: 900, dura: 1300 },
+    { titulo: "Estaba en el 3", vasos: [2, 0, 1], bola: 0, abre: true, texto: "Toca ese número en tu teléfono, contando desde la izquierda" },
+  ],
+  bomba: [
+    { titulo: "Por turnos, cada uno abre una caja", cols: 4, grande: true, celdas: c("✔️,🎁,🎁,✔️", { 0: "bien", 3: "bien" }), texto: "Una esconde la bomba" },
+    { titulo: "¡BUM!", cols: 4, grande: true, celdas: c("✔️,🎁,💣,✔️", { 0: "bien", 2: "mal", 3: "bien" }), texto: "El que la abre queda fuera. Gana el último que queda" },
+  ],
+  colores: [
+    SERIE(-1, { dura: 1500 }), SERIE(1), SERIE(-1, { dura: 300 }), SERIE(3), SERIE(-1, { dura: 300 }), SERIE(0),
+    SERIE(-1, { titulo: "Repite en tu teléfono: 🔵 🟡 🔴", texto: "Cada vez se agrega un color. El que falla queda fuera", dura: 4500 }),
+  ],
+  reflejos: [
+    { icono: "🔴", titulo: "El teléfono está rojo: espera", texto: "Si tocas antes de tiempo, esa vuelta vale 0", dura: 3500 },
+    { icono: "🟢", titulo: "¡Se puso verde! Toca el teléfono", texto: "Gana el más rápido. Son 3 vueltas" },
+  ],
+  mentiroso: [
+    { titulo: "¿Qué animal duerme de pie?", texto: "1. Cada uno escribe una respuesta falsa que parezca verdad" },
+    { titulo: "¿Qué animal duerme de pie?", cols: 2, texto: "2. Después todos votan por la que creen verdadera", celdas: c("Foca,Caballo") },
+    {
+      titulo: "Así se suman los puntos", cols: 2, texto: "2 puntos por acertar y 1 por cada uno que engañaste",
+      celdas: [{ t: "Foca", d: "La inventó Ana y Beto le creyó: 1 para Ana" }, { t: "Caballo", d: "La verdad: 2 para quien la votó", c: "bien" }], dura: 6000,
+    },
+  ],
+  masomenos: [
+    { titulo: "¿Cuántos días tiene un año?", cols: 2, celdas: c("Ana dice 300,Beto dice 400"), texto: "Escribe un número en tu teléfono. No tiene que ser exacto" },
+    { titulo: "Son 365", cols: 2, celdas: c("Ana: lejos por 65,Beto: lejos por 35", { 1: "bien" }), texto: "Gana Beto, el más cercano" },
+  ],
+  mayoria: [
+    { titulo: "¿Qué elegirá la mayoría?", cols: 2, grande: true, celdas: c("Perro,Gato"), texto: "No elijas lo que te gusta a ti: adivina qué elegirán los demás" },
+    { titulo: "Ganó Perro", cols: 2, grande: true, celdas: [{ t: "Perro", d: "3 votos", c: "bien" }, { t: "Gato", d: "1 voto" }], texto: "Suman los que eligieron Perro" },
+  ],
+  cuantos: [
+    { titulo: "¡Cuenta rápido!", cols: 5, grande: true, celdas: c("🐸,🍕,🐸,🚗,🍕,🚗,🐸,🍕,🐸,🚗"), texto: "Los dibujos se ven solo unos segundos", dura: 3500 },
+    { icono: "🐸", titulo: "¿Cuántos 🐸 había?", texto: "Recién ahí sabes cuál contar. Eran 4: toca el 4" },
+  ],
+  engano: [
+    { titulo: "¿De qué color está escrito?", cols: 1, grande: true, celdas: c("ROJO", { 0: "tinta1" }), texto: "No leas la palabra: mira el color de las letras" },
+    { titulo: "Está escrito en azul", cols: 1, grande: true, celdas: c("ROJO", { 0: "tinta1" }), texto: "Tocas Azul, aunque diga ROJO. Son 8 seguidas" },
+  ],
+  globo: [
+    { icono: "🎈", tam: 4, titulo: "El globo vale 2 puntos", texto: "En cada vuelta eliges: inflar o plantarte" },
+    { icono: "🎈", tam: 6, titulo: "Aguantó: ahora vale 3", texto: "Ana se planta y guarda 3 puntos. Beto sigue inflando" },
+    { icono: "💥", tam: 8, titulo: "¡Reventó!", cols: 2, celdas: [{ t: "Ana: 3 puntos", d: "Se plantó a tiempo", c: "bien" }, { t: "Beto: 0 puntos", d: "Seguía inflando", c: "mal" }], texto: "Puede reventar en cualquier momento" },
+  ],
+  foto: [
+    { titulo: "¿Qué es?", foto: { t: "🐸", ms: 4500 }, texto: "El dibujo se va aclarando" },
+    { icono: "🐸", tam: 8, titulo: "¡Era una rana!", texto: "Mientras antes la toques, más ganas. Pero hay un solo intento" },
+  ],
+};

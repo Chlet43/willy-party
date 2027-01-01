@@ -5,11 +5,12 @@
 // io.escena(e)            -> lo que se ve al centro de la pantalla
 // io.pintar(partida)      -> cambio algo del tablero o del marcador
 // io.pausa(ms)
-import { JUEGOS, PARA_TODOS, PARA_UNO, PARA_DUELO } from "./juegos.js?v=5";
+import { JUEGOS, PARA_TODOS, PARA_UNO, PARA_DUELO } from "./juegos.js?v=6";
+import { EJEMPLOS } from "./tablas.js?v=6";
 
 export const CASILLAS = [..."SMCGRQMTAGDMCRMBQGTCAMDRGQCTMA"];
 export const TIPOS = {
-  S: ["🏁", "Salida"], M: ["🪙", "Monedas"], C: ["🎁", "Cofre"], A: ["⏩", "Avanza"],
+  S: ["🏁", "Meta"], M: ["🪙", "Monedas"], C: ["🎁", "Cofre"], A: ["⏩", "Avanza"],
   R: ["⏪", "Retrocede"], T: ["💀", "Trampa"], G: ["🎮", "Minijuego"],
   D: ["⚔️", "Duelo"], Q: ["❓", "Sorpresa"], B: ["🛒", "Tienda"],
 };
@@ -31,9 +32,10 @@ export class Partida {
   constructor({ jugadores, rondas, banco, io }) {
     Object.assign(this, { rondas, banco, io, ronda: 0, turno: null, cascaras: new Set() });
     this.js = this.baraja(jugadores).map((j) => ({
-      ...j, pos: 0, monedas: 10, estrellas: 0, premios: [], dadoChico: false,
+      ...j, pos: 0, monedas: 10, estrellas: 0, premios: [], dadoChico: false, atras: 0,
     }));
     this.bolsas = {};
+    this.explicados = new Set();
     this.moverEstrella(0);
   }
 
@@ -140,8 +142,13 @@ export class Partida {
       j.monedas += n;
       return this.decir("🧲", `${j.nombre} le robó ${n} monedas a ${r.nombre}`);
     }
-    [j.pos, r.pos] = [r.pos, j.pos];
+    this.cambiar(j, r);
     return this.decir("🔄", `¡${j.nombre} y ${r.nombre} cambiaron de lugar!`);
+  }
+
+  cambiar(j, r) {
+    [j.pos, r.pos] = [r.pos, j.pos];
+    [j.atras, r.atras] = [r.atras, j.atras];
   }
 
   async seProtege(j) {
@@ -169,17 +176,26 @@ export class Partida {
     return dados.reduce((a, b) => a + b, 0);
   }
 
-  // La estrella se ofrece al pasar en cualquier sentido; la salida y la tienda, solo hacia adelante.
+  // La estrella se ofrece al pasar en cualquier sentido; la meta y la tienda, solo hacia adelante.
   async mover(j, pasos) {
     const s = Math.sign(pasos);
     for (let k = Math.abs(pasos); k > 0; k--) {
       j.pos = (j.pos + s + N) % N;
-      if (j.pos === 0 && s > 0) j.monedas += 10;
       this.io.pintar(this);
       await this.io.pausa(330);
+      if (j.pos === 0 && s > 0) await this.meta(j);
+      if (j.pos === N - 1 && s < 0) j.atras++;
       if (j.pos === this.estrella) await this.ofrecerEstrella(j);
       if (k > 1 && s > 0 && CASILLAS[j.pos] === "B") await this.tienda(j);
     }
+  }
+
+  // `atras`: veces que cruzo la meta retrocediendo. Volver a pasarla no regala otra estrella.
+  async meta(j) {
+    if (j.atras) { j.atras--; return; }
+    j.estrellas++;
+    j.monedas += 10;
+    await this.decir("🏁", `¡${j.nombre} pasó por la meta!`, "Gana una ⭐ y 10 monedas", 3000);
   }
 
   async ofrecerEstrella(j) {
@@ -278,7 +294,7 @@ export class Partida {
     const cual = this.uno(["cambio", "lluvia", "estrella"]);
     if (cual === "cambio") {
       const r = this.uno(this.rivales(j));
-      [j.pos, r.pos] = [r.pos, j.pos];
+      this.cambiar(j, r);
       return this.decir("🌀", `¡${j.nombre} y ${r.nombre} cambiaron de lugar!`);
     }
     if (cual === "lluvia") {
@@ -293,6 +309,31 @@ export class Partida {
   async presentar(id, texto) {
     const m = JUEGOS[id];
     await this.decir(m.icono, m.nombre, `${texto} · ${m.que}`, 4200);
+    if (this.explicados.has(id)) return;
+    this.explicados.add(id);
+    await this.ejemplo(id);
+  }
+
+  // La primera vez en la partida: el ejemplo se repite hasta que todos aprieten Entendido.
+  async ejemplo(id) {
+    const estados = {};
+    let cuadro, listos = false;
+    const pinta = () => this.io.escena({ ...cuadro, ejemplo: true, estados });
+    [cuadro] = EJEMPLOS[id];
+    const todos = Promise.all(this.js.map(async (j) => {
+      await this.pedir(j, {
+        titulo: JUEGOS[id].nombre, ayuda: "Mira el ejemplo en la pantalla", cols: 1,
+        botones: [{ v: "listo", t: "👍 Entendido", c: "principal" }],
+      }, 40000, { v: "listo", acierto: 1 });
+      estados[j.id] = "👍";
+      pinta();
+    })).then(() => (listos = true));
+    for (let k = 0; !listos; k++) {
+      cuadro = EJEMPLOS[id][k % EJEMPLOS[id].length];
+      pinta();
+      await Promise.race([todos, this.io.pausa(cuadro.dura ?? 4500)]);
+    }
+    await this.decir("🎮", "¡Ahora en serio!", "", 1500);
   }
 
   async minijuegoDeTodos() {

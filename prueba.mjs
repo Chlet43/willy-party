@@ -1,8 +1,9 @@
 // node prueba.mjs — juega partidas completas con jugadores automaticos y revisa las reglas.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { Partida, CASILLAS, PREMIOS, MAX_PREMIOS } from "./motor.js?v=5";
-import { JUEGOS, crearBanco } from "./juegos.js?v=5";
+import { Partida, CASILLAS, PREMIOS, MAX_PREMIOS } from "./motor.js?v=6";
+import { JUEGOS, crearBanco } from "./juegos.js?v=6";
+import { EJEMPLOS } from "./tablas.js?v=6";
 import { publicacion, separar, leerPublicacion } from "./red.js";
 
 const leer = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
@@ -45,6 +46,8 @@ for (let k = 0; k < 300; k++) {
   let estrellas = 0;
   const comprar = p.ofrecerEstrella.bind(p);
   p.ofrecerEstrella = async (j) => { const a = j.estrellas; await comprar(j); estrellas += j.estrellas - a; };
+  const meta = p.meta.bind(p);
+  p.meta = async (j) => { const a = j.estrellas; await meta(j); estrellas += j.estrellas - a; };
   await p.jugar();
   assert.equal(p.js.reduce((s, j) => s + j.estrellas, 0), estrellas, "las estrellas no se roban");
 }
@@ -118,6 +121,30 @@ for (const [id, x] of Object.entries(JUEGOS)) for (let k = 0; k < 100; k++) {
   await p.jugar();
   assert.equal(p.js.length, 3);
   assert.equal(juegos, 3, "un minijuego despues de cada turno");
+}
+{ // la meta regala una estrella al pasar, y retroceder por ella no sirve para ganar otra
+  const p = crear(3, 1, () => "no"), [j, r] = p.js;
+  p.estrella = 15;
+  j.pos = 28;
+  await p.mover(j, 4);
+  assert.deepEqual([j.pos, j.estrellas, j.monedas], [2, 1, 20]);
+  await p.mover(j, -4);
+  await p.mover(j, 4);
+  assert.equal(j.estrellas, 1);
+  await p.mover(j, 30);
+  assert.equal(j.estrellas, 2);
+  await p.mover(j, -4);
+  p.cambiar(j, r);
+  await p.mover(r, 4);
+  assert.equal(r.estrellas, 0, "el que toma ese lugar tampoco");
+}
+{ // cada minijuego se explica una sola vez por partida
+  assert.deepEqual(Object.keys(EJEMPLOS).sort(), Object.keys(JUEGOS).sort());
+  const p = crear(3, 15, alAzar), veces = [];
+  const de = p.ejemplo.bind(p);
+  p.ejemplo = (id) => { veces.push(id); return de(id); };
+  await p.jugar();
+  assert.deepEqual([...veces].sort(), Object.keys(JUEGOS).sort());
 }
 { // dos mensajes pegados que llegan de a pedacitos
   const a = { m: "ñandú 🐷" }, b = { m: "x".repeat(20000) }, listos = [];

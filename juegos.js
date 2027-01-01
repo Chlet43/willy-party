@@ -1,6 +1,6 @@
 // Los minijuegos. jugar(p, js) devuelve un puntaje de 0 a 1 por jugador, en el mismo orden.
 // El ultimo dato de p.pedir dice como juega el jugador virtual (ver Partida.pedir en motor.js).
-import { NUMEROS, MENTIRAS, DILEMAS } from "./tablas.js?v=5";
+import { NUMEROS, MENTIRAS, DILEMAS } from "./tablas.js?v=6";
 
 const EMOJIS = [..."🍎🍌🍇🍉🍓🍍🥑🌽🍕🍔🌭🍩🍪🎂🍿🚗🚲🚀🚁⛵🎸🎺🥁🎨🎯⚽🏀🎾🌵🌻🍄🌈⚡🔥🐶🐱🐸🐵🐧🐙🦋🐝🐢🦖"];
 
@@ -487,24 +487,26 @@ async function globo(p, js) {
   const TOPE = 10, MS = 9000;
   const puntos = js.map(() => 0);
   let dentro = js.map((_, i) => i), n = 1;
-  const estados = () => Object.fromEntries(js.map((j, i) => [j.id, dentro.includes(i) ? "🎈" : `✋ ${puntos[i]}`]));
+  const estados = () => Object.fromEntries(js.map((j, i) => [j.id, dentro.includes(i) ? "🎈 sigue" : `✋ guardó ${puntos[i]}`]));
   while (dentro.length && n < TOPE) {
     const fin = Date.now() + MS;
-    p.io.escena({ icono: "🎈", tam: 3 + n * 0.6, titulo: `Vale ${n}`, texto: "¿Inflas o te plantas?", fin, estados: estados() });
+    p.io.escena({ icono: "🎈", tam: 3 + n * 0.6, titulo: `El globo vale ${n} ${n === 1 ? "punto" : "puntos"}`, texto: "Infla para sumar 1 más, o plántate y guarda los puntos.\nSi revienta, el que siga inflando queda en 0", fin, estados: estados() });
     const v = await Promise.all(dentro.map((i) => p.pedir(js[i], {
-      titulo: `El globo vale ${n}`, ayuda: "Si revienta, pierdes todo", cols: 1,
-      botones: [{ v: "inflar", t: "🎈 Inflar", c: "principal" }, { v: "plantar", t: `✋ Plantarme con ${n}` }],
+      titulo: `El globo vale ${n} ${n === 1 ? "punto" : "puntos"}`, ayuda: "Si revienta y sigues inflando, quedas en 0", cols: 1,
+      botones: [{ v: "inflar", t: "🎈 Inflar", d: `Por ${n + 1} puntos, si no revienta`, c: "principal" }, { v: "plantar", t: "✋ Plantarme", d: `Guardo ${n} y dejo de jugar` }],
     }, MS, { v: p.azar(2, 7) > n ? "inflar" : "plantar", acierto: 1, demora: [1000, 3500] })));
     const siguen = dentro.filter((_, k) => v[k] === "inflar");
     dentro.forEach((i) => { if (!siguen.includes(i)) puntos[i] = n; });
     dentro = siguen;
     if (!dentro.length) break;
-    if (Math.random() < 0.06 + n * 0.035) {
-      p.io.escena({ icono: "💥", tam: 9, titulo: "¡Reventó!", estados: { ...estados(), ...Object.fromEntries(dentro.map((i) => [js[i].id, "💥 0"])) } });
+    if (n > 1 && Math.random() < 0.06 + n * 0.035) { // la primera inflada siempre aguanta
+      p.io.escena({ icono: "💥", tam: 9, titulo: "¡Reventó!", texto: "Los que seguían inflando quedan en 0", estados: { ...estados(), ...Object.fromEntries(dentro.map((i) => [js[i].id, "💥 0"])) } });
       await p.io.pausa(3000);
       return puntos.map((x) => x / TOPE);
     }
     n++;
+    p.io.escena({ icono: "🎈", tam: 3 + n * 0.6, titulo: "¡Aguantó!", texto: `Ahora vale ${n}`, estados: estados() });
+    await p.io.pausa(1800);
   }
   dentro.forEach((i) => (puntos[i] = n));
   dentro = [];
@@ -550,7 +552,7 @@ export const JUEGOS = {
   mayoria: { icono: "👥", nombre: "La mayoría", que: "elige lo mismo que los demás", jugar: mayoria },
   cuantos: { icono: "👀", nombre: "¿Cuántos hay?", que: "cuenta antes de que desaparezcan", jugar: cuantos },
   engano: { icono: "🌈", nombre: "El color engañoso", que: "toca el color de la letra, no lo que dice", jugar: engano },
-  globo: { icono: "🎈", nombre: "El globo", que: "infla y plántate antes de que reviente", jugar: globo },
+  globo: { icono: "🎈", nombre: "El globo", que: "cada inflada suma 1 punto; si revienta, quedas en 0", jugar: globo },
   foto: { icono: "🔍", nombre: "Foto borrosa", que: "reconócela antes que los demás", jugar: foto },
 };
 export const PARA_TODOS = Object.keys(JUEGOS);

@@ -71,6 +71,8 @@
   .c0{ --k:#ef4444; } .c1{ --k:#3b82f6; } .c2{ --k:#22c55e; } .c3{ --k:#facc15; }
   .c0,.c1,.c2,.c3{ background:var(--k); opacity:.3; }
   .luz{ opacity:1; box-shadow:0 0 1em var(--k); outline:4px solid #fff; }
+  .tinta1{ color:#5aa2ff; }
+  .cinta{ background:var(--oro); color:#241c00; border-radius:9em; padding:.2em 1.2em; font-size:1.2em; font-weight:800; }
   .foto{ overflow:hidden; border-radius:.3em; background:#fff; font-size:8em; line-height:1; padding:.25em .4em; }
   .foto i{ display:block; font-style:normal; animation:aclara linear both; }
   @keyframes aclara{ from{ filter:blur(.55em); } to{ filter:blur(0); } }
@@ -99,10 +101,10 @@
     <div id="sala"></div>
     <div class="fila">
       <select id="rondas" aria-label="Rondas">
-        <option value="3">3 rondas</option>
-        <option value="5" selected>5 rondas</option>
-        <option value="8">8 rondas</option>
-        <option value="12">12 rondas</option>
+        <option value="5">5 rondas</option>
+        <option value="10" selected>10 rondas</option>
+        <option value="15">15 rondas</option>
+        <option value="20">20 rondas</option>
       </select>
       <button id="empezar" disabled>Empezar</button>
     </div>
@@ -118,12 +120,12 @@
 
 <script src="lib/qrcode.js"></script>
 <script type="module">
-import { Partida, CASILLAS, TIPOS, PREMIOS } from "./motor.js?v=5";
-import { crearBanco } from "./juegos.js?v=5";
-import { abrirRed } from "./red.js?v=5";
+import { Partida, CASILLAS, TIPOS, PREMIOS } from "./motor.js?v=6";
+import { crearBanco } from "./juegos.js?v=6";
+import { abrirRed } from "./red.js?v=6";
 
 // Subirla en cada publicacion, aqui y en los import de red.js: los telefonos guardan 10 minutos la pagina vieja.
-const VERSION = 5;
+const VERSION = 6;
 const MAX = 6, SILENCIO = 9000; // ms sin señales para dar un telefono por desconectado
 const FICHAS = [..."🐷🐢🦊🐸🐼🦁🐙🦄🐵🐧"];
 const COLORES = ["#ff6b6b", "#4dabf7", "#51cf66", "#ffa94d", "#e599f7", "#3bc9db"];
@@ -311,9 +313,10 @@ function escena(e) {
       <button id="otra">Otra partida</button>`;
     enviarATodos();
   } else {
+    if (e.ejemplo) h += `<span class="cinta">EJEMPLO</span>`;
     if (e.icono) h += `<div class="icono"${e.tam ? ` style="font-size:${e.tam}em"` : ""}>${e.icono}</div>`;
     // La escena se redibuja con cada respuesta: la demora negativa retoma el enfoque donde iba.
-    if (e.foto) h += `<div class="foto"><i style="animation-duration:${e.foto.ms}ms;animation-delay:${e.foto.desde - Date.now()}ms">${e.foto.t}</i></div>`;
+    if (e.foto) h += `<div class="foto"><i style="animation-duration:${e.foto.ms}ms;animation-delay:${(e.foto.desde ?? Date.now()) - Date.now()}ms">${e.foto.t}</i></div>`;
     if (e.titulo) h += `<h2 class="${e.titulo.length > 60 ? "largo" : ""}">${esc(e.titulo)}</h2>`;
     if (e.dados) h += `<div>${e.dados.map((d) => `<span class="dado">${d}</span>`).join("")}</div>`;
     if (e.vasos) h += `<div class="mesa"></div>`;

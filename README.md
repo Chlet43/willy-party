@@ -11,8 +11,9 @@ y cada uno juega desde su teléfono.
    oculta, el navegador la frena.
 2. Cada jugador escanea el QR, pone su nombre y elige su ficha.
 3. Por turnos tiran el dado, y después de cada turno hay un minijuego para todos.
+   La primera vez que sale cada uno se muestra un ejemplo.
    Si son solo dos, se suma Robi 🤖, un jugador virtual.
-4. Las monedas compran estrellas (20 cada una). **Gana quien tenga más estrellas**; si empatan,
+4. Las monedas compran estrellas (20 cada una), y pasar por la meta regala una. **Gana quien tenga más estrellas**; si empatan,
    deciden las monedas.
 
 Si un teléfono se corta, vuelve a entrar solo. Mientras tanto aparece 📵 y el juego sigue.
@@ -26,7 +27,7 @@ Recargar la pantalla grande sí pierde la partida.
 | `control.html` | El teléfono. Solo muestra botones; no conoce las respuestas |
 | `motor.js` | Reglas: casillas, premios, estrellas, tienda y duelos |
 | `juegos.js` | Los 16 minijuegos y las tablas de El intruso |
-| `tablas.js` | Preguntas de El mentiroso, Más o menos y La mayoría |
+| `tablas.js` | Preguntas de El mentiroso, Más o menos y La mayoría, y el ejemplo de cada minijuego |
 | `datos/` | Preguntas y listas para ordenar, copiadas del Jeopardy |
 | `red.js` | Los mensajes entre la pantalla y los teléfonos |
 | `lib/` | qrcode-generator 2.0.4, licencia MIT |
